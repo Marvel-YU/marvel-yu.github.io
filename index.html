@@ -1337,13 +1337,17 @@ function tmdbGet(path){
 }
 function tmdbClean(s){return s.replace(/\(.*?\)/g,"").replace(/…/g,"...").replace(/\*/g,"").replace(/\s+/g," ").trim()}
 function tmdbSame(a,b){a=tmdbClean(a).toLowerCase();b=(b||"").toLowerCase();return a.split(/[^a-z0-9]+/).filter(function(w){return w.length>2}).some(function(w){return b.indexOf(w)>-1})}
-function loadPoster(id,x,done){
-  var ck=x[0];if(TMDB_CACHE[ck]){done(TMDB_CACHE[ck]);return}
+function loadPoster(id,x,done,fresh){
+  var ck=x[0];if(TMDB_CACHE[ck]&&!fresh){done(TMDB_CACHE[ck]);return}
   if(!TMDB_KEY)return;
   var kind=TMDB_IDS[x[0]]?TMDB_IDS[x[0]][0]:(x[3]==="s"?"t":"m"),ep=kind==="t"?"tv":"movie",name=tmdbClean(x[0]);
+  var ALT={"VisionQuest":["Vision Quest","VisionQuest Marvel","Marvel VisionQuest 2026"]};
   function bySearch(){
-    return tmdbGet("/search/"+ep+"?query="+encodeURIComponent(name)+"&include_adult=false").then(function(r){
-      var hit=(r.results||[]).filter(function(i){return i.poster_path})[0];return hit?hit.poster_path:null});
+    return [name].concat(ALT[x[0]]||[]).reduce(function(pr,n){
+      return pr.then(function(found){if(found)return found;
+        return tmdbGet("/search/"+ep+"?query="+encodeURIComponent(n)+"&include_adult=false").then(function(r){
+          var hit=(r.results||[]).filter(function(i){return i.poster_path})[0];return hit?hit.poster_path:null}).catch(function(){return null})});
+    },Promise.resolve(null));
   }
   var p=TMDB_IDS[x[0]]?tmdbGet("/"+ep+"/"+TMDB_IDS[x[0]][1]).then(function(r){
       return(r.poster_path&&tmdbSame(x[0],r.title||r.name))?r.poster_path:bySearch()}).catch(bySearch):bySearch();
@@ -2010,9 +2014,16 @@ function setSrc(img,path,size,after){img.onload=function(){img.style.visibility=
 Array.prototype.forEach.call(imgs,function(img){
   var x=L[Number(img.getAttribute("data-tm"))-1];if(!x||!window.loadPoster)return;
   loadPoster(null,x,function(path){
-    setSrc(img,path,"w500",function(){
+    var after=function(){
       if(img.closest(".poster-two")){var b=document.querySelector(".cinema-banner-art");if(b){b.removeAttribute("onerror");setSrc(b,path,"w780")}}
-    });
+    };
+    setSrc(img,path,"w500",after);
+    img.onerror=function(){
+      if(img._r){img.style.display="none";return}
+      img._r=1;delete TMDB_CACHE[x[0]];
+      try{localStorage.setItem("myu-tmdb2",JSON.stringify(TMDB_CACHE))}catch(e){}
+      loadPoster(null,x,function(p2){setSrc(img,p2,"w500",after)},true);
+    };
   });
 });
 })();
