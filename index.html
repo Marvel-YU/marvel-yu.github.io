@@ -907,6 +907,16 @@ nav button.sopen b{background:linear-gradient(145deg,#ff4650,#c81f2b)!important;
 .doom-ov .it .act-row .act-btn.active{background:rgba(46,191,113,.22)!important;border-color:rgba(74,222,128,.65)!important}
 .doom-ov .it .entry.pcard .pa a.w .play,.doom-ov .pcard .pa a.w svg{stroke:#03140a}
 </style>
+<style id="ytCss">
+.yt-wrap{padding:0 18px 22px}
+.yt-box{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0b0708;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 34px rgba(0,0,0,.4);max-width:680px;margin:auto}
+.yt-box iframe,.yt-play{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-play{all:unset;cursor:pointer;display:block;position:absolute;inset:0}
+.yt-play img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-btn{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#f0343f;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(240,52,63,.5)}
+.yt-btn svg{width:34px;height:34px;margin-left:3px}
+.yt-play:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+</style>
 </head>
 <body>
 <div id="watchNotice" class="watch-notice" role="status" aria-live="polite"></div>
@@ -928,6 +938,8 @@ nav button.sopen b{background:linear-gradient(145deg,#ff4650,#c81f2b)!important;
       <div class="cinema-banner-content"><span class="banner-kicker">MARVEL YU · TAVSIYA</span><h2>YANGI OLAM.<br>AFSONAVIY HIKOYA.</h2><p>Marvel olamini xronologik tartibda kashf eting.</p><button type="button" data-go="1" class="banner-cta">Ko‘rish tartibini ochish <span>↗</span></button></div>
       <span class="banner-chip">CINEMATIC UNIVERSE</span>
     </section>
+    <div class="featured-heading"><div><b>Doomsday: yakuniy treyler</b><span>Qasoskorlar: Doomsday</span></div></div>
+    <div class="yt-wrap"><div class="yt-box" id="ytBox"><button type="button" class="yt-play" aria-label="Doomsday yakuniy treylerini ijro etish" onclick="var b=document.getElementById('ytBox');b.innerHTML='<iframe src=&quot;https://www.youtube.com/embed/10WD-MaB1iM?autoplay=1&amp;rel=0&amp;playsinline=1&quot; title=&quot;Doomsday yakuniy treyler&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allow=&quot;autoplay; encrypted-media; fullscreen; picture-in-picture&quot; allowfullscreen></iframe>'"><img src="https://i.ytimg.com/vi/10WD-MaB1iM/hqdefault.jpg" alt="Doomsday yakuniy treyleri" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="yt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
     <div class="featured-heading"><div><b>Marvel olamidan</b><span>Tanlangan filmlar</span></div><button type="button" data-go="1">Barchasi <span>›</span></button></div>
     <div class="featured-row" aria-label="Marvel filmlari posterlari">
       <button class="poster poster-vijin" data-ser="51" aria-label="Vijin serialini ochish"><img referrerpolicy="no-referrer" class="poster-image" data-tm="51" style="visibility:hidden" alt="VisionQuest (Vijin) serial posteri" loading="lazy" onerror="this.style.display='none'"><span class="poster-top"><i>MY</i><em>2026 · SERIAL</em></span><span class="poster-bottom"><strong>VIJIN</strong><small>Visionquest</small></span></button>
