@@ -848,19 +848,37 @@ nav button.sopen b{background:linear-gradient(145deg,#ff4650,#c81f2b)!important;
 #helpOverlay .hp-thread{flex:1;max-height:none;margin:0;padding:14px;align-content:start;overflow-y:auto}
 #helpOverlay .hp-msg{font-size:15px}
 #helpOverlay .st-msg{margin:0;padding:0 14px 6px}
-#helpOverlay .hp-thread.ow-mode{padding:0;display:block;overflow:hidden}
-.ow-rail{display:flex;gap:14px;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 calc((100% - min(74vw,360px))/2);box-sizing:border-box;align-items:center;scrollbar-width:none}
-.ow-rail::-webkit-scrollbar{display:none}
-.ow-card{flex:0 0 min(74vw,360px);height:auto;min-height:230px;max-height:min(78%,520px);box-sizing:border-box;scroll-snap-align:center;display:flex;flex-direction:column;padding:16px;border-radius:26px;background:linear-gradient(160deg,#202026,#121216);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.55);cursor:pointer;transition:transform .12s,opacity .12s;-webkit-tap-highlight-color:transparent}
-.ow-top{display:flex;align-items:center;gap:10px}
-.ow-av{flex:none;width:42px;min-width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#c9252d;font-weight:800;font-size:18px}
-.ow-top>div:not(.ow-av){min-width:0;flex:1}.ow-top b{display:flex;align-items:center;gap:8px;font-size:16px;overflow:hidden;white-space:nowrap}.ow-top small{display:block;margin-top:2px;opacity:.6;font-size:12px}
-.ow-body{margin-top:14px;flex:1;overflow:hidden;font-size:15px;line-height:1.45;opacity:.92;word-break:break-word;display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical}
-.ow-foot{margin-top:12px;text-align:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.08);font-weight:700;font-size:14px}
+#helpOverlay .hp-thread.ow-mode{padding:0;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ow-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;align-content:start}
+.ow-card{box-sizing:border-box;min-height:150px;display:flex;flex-direction:column;padding:13px;border-radius:20px;background:linear-gradient(160deg,#202026,#121216);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.ow-card:active{transform:scale(.97)}
+.ow-top{display:flex;align-items:center;gap:9px;min-width:0}
+.ow-av{flex:none;width:36px;min-width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#c9252d;font-weight:800;font-size:16px}
+.ow-top>div:not(.ow-av){min-width:0;flex:1}
+.ow-top b{display:flex;align-items:center;gap:6px;font-size:14.5px;overflow:hidden;white-space:nowrap}
+.ow-top b span:first-child{overflow:hidden;text-overflow:ellipsis}
+.ow-top small{display:block;margin-top:2px;opacity:.6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ow-body{margin-top:10px;flex:1;overflow:hidden;font-size:14px;line-height:1.4;opacity:.92;word-break:break-word;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
 .ow-new{background:#c9252d;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;flex:none}
 #ownLogin{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);padding:20px}
 #ownLogin[hidden]{display:none}
 #ownDel[hidden]{display:none!important}
+#fkOv .sx-body{padding-left:0;padding-right:0}
+#fkOv #modLogin{padding:0 14px}
+.fk-item{display:flex;gap:12px;padding:14px 14px;border-bottom:1px solid rgba(255,255,255,.06);transition:opacity .2s,transform .2s}
+.fk-item.gone{opacity:0;transform:translateX(30px)}
+.fk-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff}
+.fk-main{flex:1;min-width:0}
+.fk-meta{font-size:13px;color:#9d9da6;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fk-meta b{color:#e8e8ec;font-weight:600}
+.fk-film{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:8px;background:rgba(201,37,45,.18);color:#ff8d95;font-size:12px;font-weight:700}
+.fk-stars{color:#ffb84d;font-size:13px;letter-spacing:1px;margin-top:4px}
+.fk-text{margin-top:5px;font-size:15.5px;line-height:1.45;word-break:break-word;white-space:pre-wrap}
+.fk-del{all:unset;flex:none;align-self:flex-start;display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;background:rgba(255,80,90,.12);color:#ff7a84;font-size:12.5px;font-weight:700;cursor:pointer}
+.fk-del svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fk-empty{padding:30px 14px;text-align:center;opacity:.6}
+.fk-out{margin:14px;display:block}
+
 .ow-lg{width:100%;max-width:340px;padding:18px;border-radius:20px;background:#17171b;border:1px solid rgba(255,255,255,.12);display:grid;gap:10px}
 .ow-lg b{font-size:17px}.ow-lg input{padding:12px;border-radius:12px;border:1px solid rgba(239,131,140,.35);background:rgba(0,0,0,.3);color:inherit;font-size:16px;font-family:inherit}
 .ow-lg small{min-height:16px;color:#ef838c;font-size:13px}
@@ -1701,12 +1719,6 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
   <button type="button" id="drawerShare"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></svg></i> Saytni ulashish</button>
   <div class="drawer-panel" id="favoritesPanel"><b>Sevimli kinolar</b><div id="favoriteItems" style="margin-top:8px">Hozircha sevimli kino yoʻq.</div></div>
   <div class="drawer-panel" id="laterPanel"><b>Keyin koʻraman</b><div id="laterItems" style="margin-top:8px">Hozircha boʻsh.</div></div>
-  <div class="drawer-panel" id="statsPanel"><b>Statistika</b>
-    <div id="statsLogin"><div class="st-row"><input type="password" id="statsPass" placeholder="Parol" autocomplete="off"><button type="button" class="st-btn" id="statsGo">Kirish</button></div><small class="st-msg" id="statsMsg"></small></div>
-    <div id="statsBody" hidden></div></div>
-  <div class="drawer-panel" id="modPanel"><b>Fikrlarni o‘chirish</b>
-    <div id="modLogin"><div class="st-row"><input type="password" id="modPass" placeholder="Kod" autocomplete="off"><button type="button" class="st-btn" id="modGo">Kirish</button></div><small class="st-msg" id="modMsg"></small></div>
-    <div id="modBody" hidden></div></div>
   <div class="drawer-panel" id="inboxPanel"><b>Yordam xabarlari</b>
     <div id="inbLogin"><div class="st-row"><input type="password" id="inbPass" placeholder="Kod" autocomplete="off" style="flex:1;min-width:0;padding:11px 12px;border-radius:11px;border:1px solid rgba(239,131,140,.3);background:rgba(0,0,0,.25);color:inherit;font-size:15px;font-family:inherit"><button type="button" class="st-btn" id="inbGo">Kirish</button></div><small class="st-msg" id="inbMsg"></small></div>
     <div id="inbBody" hidden></div></div>
@@ -1728,6 +1740,20 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
       <button type="button" class="sx-row" id="sxShare"><span class="sx-t"><b>Saytni ulashish</b><small>Do‘stlarga havola yuborish</small></span><i>›</i></button>
       <button type="button" class="sx-row" id="sxReset"><span class="sx-t"><b>Belgilarni tozalash</b><small>Ko‘rilgan belgilarni o‘chirish</small></span><i>›</i></button>
     </div>
+  </div>
+</div>
+<div id="stOv" class="sx-ov" hidden role="dialog" aria-modal="true" aria-label="Statistika">
+  <div class="sx-hd"><button type="button" id="stBack" aria-label="Orqaga">‹</button><div><b>Statistika</b><small>Faqat sayt egasi uchun</small></div></div>
+  <div class="sx-body">
+    <div id="statsLogin"><div class="st-row"><input type="password" id="statsPass" placeholder="Parol" autocomplete="off"><button type="button" class="st-btn" id="statsGo">Kirish</button></div><small class="st-msg" id="statsMsg"></small></div>
+    <div id="statsBody" hidden></div>
+  </div>
+</div>
+<div id="fkOv" class="sx-ov" hidden role="dialog" aria-modal="true" aria-label="Fikrlar">
+  <div class="sx-hd"><button type="button" id="fkBack" aria-label="Orqaga">‹</button><div><b>Fikrlar</b><small id="fkCount">Faqat sayt egasi uchun</small></div></div>
+  <div class="sx-body" id="fkScroll">
+    <div id="modLogin"><div class="st-row"><input type="password" id="modPass" placeholder="Kod" autocomplete="off"><button type="button" class="st-btn" id="modGo">Kirish</button></div><small class="st-msg" id="modMsg"></small></div>
+    <div id="modBody" hidden></div>
   </div>
 </div>
 <div id="spShade" class="sx-shade" hidden></div>
@@ -2447,7 +2473,7 @@ movieSearch.addEventListener("input",renderSearch);
 var drawer=document.getElementById("drawer"),shade=document.getElementById("drawerShade");
 function openDrawer(){document.body.classList.add("menu-open");drawer.setAttribute("aria-hidden","false")}
 function closeDrawer(){document.body.classList.remove("menu-open");drawer.setAttribute("aria-hidden","true")}
-function showDrawerPanel(id){["favoritesPanel","laterPanel","statsPanel","modPanel","inboxPanel"].forEach(function(x){document.getElementById(x).classList.toggle("show",x===id)})}
+function showDrawerPanel(id){["favoritesPanel","laterPanel","inboxPanel"].forEach(function(x){document.getElementById(x).classList.toggle("show",x===id)})}
 document.getElementById("menuOpen").onclick=openDrawer;shade.onclick=closeDrawer;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
 document.getElementById("drawerFavorites").onclick=function(){showDrawerPanel("favoritesPanel");renderFavorites()};
@@ -2483,9 +2509,17 @@ function admRender(d){
     "<div class=\"st-h\">Oxirgi 14 kun (kirishlar)</div><div class=\"st-bars\">"+(bars||"")+"</div>"+
     "<div class=\"st-h\">Kunlar boʻyicha</div><div class=\"st-list\">"+(rows||"<div><span>Hozircha ma‘lumot yo‘q</span></div>")+"</div>"+
     "<div class=\"st-h\">Eng koʻp «Koʻrish» bosilgan filmlar</div><div class=\"st-list\">"+(films||"<div><span>Hozircha ma‘lumot yo‘q</span></div>")+"</div>"+
+    "<div class=\"st-row\"><button type=\"button\" class=\"st-btn\" id=\"statsReset\">Kinolar statistikasini 0 ga tushirish</button></div>"+
     "<div class=\"st-row\"><button type=\"button\" class=\"st-btn\" id=\"statsRefresh\">Yangilash</button><button type=\"button\" class=\"st-btn\" id=\"statsOut\">Chiqish</button></div>";
-  document.getElementById("statsRefresh").onclick=function(){admLoad(ADM_MEM||"",false)};
-  document.getElementById("statsOut").onclick=function(){ADM_MEM="";admSet(ADM_PW,null);document.getElementById("drawerStats").hidden=true;body.hidden=true;body.innerHTML="";document.getElementById("statsLogin").hidden=false;document.getElementById("statsPass").value=""};
+  document.getElementById("statsRefresh").onclick=function(){admLoad(ADM_MEM||"",false);toast("Yangilandi")};
+  document.getElementById("statsReset").onclick=function(){
+    if(!ADM_MEM)return;
+    if(!confirm("Hamma kinolar bo‘yicha «Ko‘rish» bosilganlar soni 0 ga tushirilsinmi? Saytga kirishlar statistikasi o‘zgarmaydi."))return;
+    sb("rpc/reset_movie_stats",{p_pass:ADM_MEM}).then(function(r){
+      if(r&&r.ok){toast("Kinolar statistikasi 0 ga tushirildi");admLoad(ADM_MEM,false)}
+      else toast("Kod noto‘g‘ri yoki tushirib bo‘lmadi.")
+    }).catch(function(){toast("Bazada bu funksiya hali yo‘q. Avval SQL ishga tushiring.")})};
+  document.getElementById("statsOut").onclick=function(){ADM_MEM="";admSet(ADM_PW,null);document.getElementById("drawerStats").hidden=true;body.hidden=true;body.innerHTML="";document.getElementById("statsLogin").hidden=false;document.getElementById("statsPass").value="";closeStatsWin()};
   document.getElementById("statsLogin").hidden=true;body.hidden=false;
 }
 function admLoad(pass,remember){
@@ -2499,9 +2533,20 @@ function admLoad(pass,remember){
     else{ADM_MEM="";document.getElementById("statsLogin").hidden=false;document.getElementById("statsBody").hidden=true;msg.textContent="Parol notoʻgʻri."}
   }).catch(function(){go.disabled=false;go.textContent="Kirish";msg.textContent="Yuklab boʻlmadi. SQL ishga tushirilganini va internetni tekshiring."});
 }
-document.getElementById("drawerStats").onclick=function(){
-  showDrawerPanel("statsPanel");
-  };
+function openStatsWin(){
+  try{closeDrawer()}catch(e){}
+  var ov=document.getElementById("stOv");
+  ov.hidden=false;document.body.style.overflow="hidden";
+  requestAnimationFrame(function(){ov.classList.add("on");if(!ADM_MEM)setTimeout(function(){document.getElementById("statsPass").focus()},300)});
+}
+function closeStatsWin(){
+  var ov=document.getElementById("stOv");ov.classList.remove("on");document.body.style.overflow="";
+  ADM_MEM="";var b=document.getElementById("statsBody");b.hidden=true;b.innerHTML="";
+  document.getElementById("statsLogin").hidden=false;document.getElementById("statsPass").value="";document.getElementById("statsMsg").textContent="";
+  setTimeout(function(){if(!ov.classList.contains("on"))ov.hidden=true},300);
+}
+document.getElementById("stBack").onclick=closeStatsWin;
+document.getElementById("drawerStats").onclick=openStatsWin;
 document.getElementById("statsGo").onclick=function(){admLoad(document.getElementById("statsPass").value,false)};
 document.getElementById("statsPass").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("statsGo").click()});
 
@@ -2515,25 +2560,49 @@ function modLock(){
   var b=document.getElementById("modBody");b.hidden=true;b.innerHTML="";
   document.getElementById("modLogin").hidden=false;
   document.getElementById("modPass").value="";document.getElementById("modMsg").textContent="";
-  document.getElementById("modPanel").classList.remove("show");
+  document.getElementById("fkCount").textContent="Faqat sayt egasi uchun";
+  closeFkWin();
 }
 function modMovieNo(r){var v=r.movie!=null?r.movie:(r.movie_id!=null?r.movie_id:(r.film_id!=null?r.film_id:(r.film!=null?r.film:r.movie_no)));return fromDb(Number(v)||0)}
+function fkAgo(s){var d=new Date(s);if(isNaN(d))return"";var t=Math.max(0,(Date.now()-d.getTime())/1000);
+  if(t<60)return"hozirgina";if(t<3600)return Math.floor(t/60)+" daqiqa oldin";if(t<86400)return Math.floor(t/3600)+" soat oldin";
+  if(t<604800)return Math.floor(t/86400)+" kun oldin";if(t<2592000)return Math.floor(t/604800)+" hafta oldin";
+  if(t<31536000)return Math.floor(t/2592000)+" oy oldin";return Math.floor(t/31536000)+" yil oldin"}
+function fkColor(n){var c=["#c9252d","#2a7de1","#1f9d55","#a259e6","#e07b1a","#0f8f9d","#d6477f"],h=0;n=String(n||"");for(var i=0;i<n.length;i++)h+=n.charCodeAt(i);return c[h%c.length]}
+function fkUpdateCount(){var n=document.querySelectorAll("#modBody .fk-item").length;document.getElementById("fkCount").textContent=n+" ta fikr"}
 function modRender(rows){
   var body=document.getElementById("modBody");body.innerHTML="";
-  if(!rows||!rows.length){var e=document.createElement("small");e.textContent="Hozircha fikr yo‘q.";body.appendChild(e)}
+  if(!rows||!rows.length){var e=document.createElement("div");e.className="fk-empty";e.textContent="Hozircha fikr yo‘q.";body.appendChild(e)}
   (rows||[]).forEach(function(r){
-    var box=document.createElement("div");box.className="mod-item";
-    var no=modMovieNo(r),it=L[no-1];
-    var h=document.createElement("b");h.textContent=it?it[1]:(no?"Film "+no:"Fikr");box.appendChild(h);
-    var rt=Math.max(0,Math.min(5,Number(r.rating)||0)),dt=new Date(r.created_at);
-    var meta=document.createElement("small");meta.textContent=(rt?"★".repeat(rt)+" · ":"")+(isNaN(dt)?"":dt.toLocaleString("uz-UZ"));box.appendChild(meta);
-    var t=document.createElement("div");t.className="mod-text";t.textContent=r.body||"";box.appendChild(t);
-    var del=document.createElement("button");del.type="button";del.className="st-btn mod-del";del.textContent="O‘chirish";
-    del.onclick=function(){modDelete(r.id)};box.appendChild(del);
-    body.appendChild(box);
-  });
-  var out=document.createElement("button");out.type="button";out.className="st-btn";out.style.marginTop="10px";out.textContent="Chiqish";out.onclick=modLock;body.appendChild(out);
-  document.getElementById("modLogin").hidden=true;body.hidden=false;
+    var no=modMovieNo(r),it=L[no-1],nm=String(r.name||r.device_name||"Foydalanuvchi");
+    var box=document.createElement("div");box.className="fk-item";
+    var av=document.createElement("div");av.className="fk-av";av.style.background=fkColor(nm);av.textContent=(nm.trim().charAt(0)||"F").toUpperCase();
+    var main=document.createElement("div");main.className="fk-main";
+    var meta=document.createElement("div");meta.className="fk-meta";
+    var b=document.createElement("b");b.textContent="@"+nm;var ago=document.createElement("span");ago.textContent="· "+fkAgo(r.created_at);
+    meta.appendChild(b);meta.appendChild(ago);main.appendChild(meta);
+    var chip=document.createElement("span");chip.className="fk-film";chip.textContent=it?it[1]:(no?"Film "+no:"Fikr");main.appendChild(chip);
+    var rt=Math.max(0,Math.min(5,Number(r.rating)||0));
+    if(rt){var st=document.createElement("div");st.className="fk-stars";st.textContent="★".repeat(rt)+"☆".repeat(5-rt);main.appendChild(st)}
+    var t=document.createElement("div");t.className="fk-text";t.textContent=r.body||"";main.appendChild(t);
+    var del=document.createElement("button");del.type="button";del.className="fk-del";
+    del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>O‘chirish';
+    del.onclick=function(){modDelete(r.id,box)};
+    box.appendChild(av);box.appendChild(main);box.appendChild(del);body.appendChild(box)});
+  var out=document.createElement("button");out.type="button";out.className="st-btn fk-out";out.textContent="Chiqish";out.onclick=modLock;body.appendChild(out);
+  document.getElementById("modLogin").hidden=true;body.hidden=false;fkUpdateCount();
+}
+function openFkWin(){
+  try{closeDrawer()}catch(e){}
+  var ov=document.getElementById("fkOv");ov.hidden=false;document.body.style.overflow="hidden";
+  requestAnimationFrame(function(){ov.classList.add("on");if(MOD_PASS===null)setTimeout(function(){document.getElementById("modPass").focus()},300)});
+}
+function closeFkWin(){
+  var ov=document.getElementById("fkOv");ov.classList.remove("on");document.body.style.overflow="";
+  MOD_PASS=null;var b=document.getElementById("modBody");b.hidden=true;b.innerHTML="";
+  document.getElementById("modLogin").hidden=false;document.getElementById("modPass").value="";document.getElementById("modMsg").textContent="";
+  document.getElementById("fkCount").textContent="Faqat sayt egasi uchun";
+  setTimeout(function(){if(!ov.classList.contains("on"))ov.hidden=true},300);
 }
 function modLoad(){
   var msg=document.getElementById("modMsg"),go=document.getElementById("modGo"),pass=document.getElementById("modPass").value;
@@ -2547,15 +2616,20 @@ function modLoad(){
     else{msg.textContent="Kod noto‘g‘ri."}
   }).catch(function(){go.disabled=false;go.textContent="Kirish";msg.textContent="Yuklab bo‘lmadi. SQL ishga tushirilganini va internetni tekshiring."});
 }
-function modDelete(id){
+function modDelete(id,row){
   if(MOD_PASS===null||id==null)return;
   if(!confirm("Bu fikr butunlay o‘chirilsinmi?"))return;
   sb("rpc/admin_remove_review",{p_pass:MOD_PASS,p_id:String(id)}).then(function(d){
-    if(d&&d.ok){modLock();closeDrawer();toast("Fikr o‘chirildi");try{renderComments()}catch(e){}try{loadStats()}catch(e){}}
+    if(d&&d.ok){
+      toast("Fikr o‘chirildi");
+      if(row){row.classList.add("gone");setTimeout(function(){if(row.parentNode)row.parentNode.removeChild(row);fkUpdateCount();
+        if(!document.querySelector("#modBody .fk-item")){var e=document.createElement("div");e.className="fk-empty";e.textContent="Hozircha fikr yo‘q.";document.getElementById("modBody").insertBefore(e,document.getElementById("modBody").firstChild)}},220)}
+      try{renderComments()}catch(e){}try{loadStats()}catch(e){}}
     else{modLock();toast("O‘chirilmadi. Qayta kirib ko‘ring.")}
   }).catch(function(){toast("O‘chirilmadi. Internetni tekshiring.")});
 }
-document.getElementById("drawerMod").onclick=function(){showDrawerPanel("modPanel")};
+document.getElementById("drawerMod").onclick=openFkWin;
+document.getElementById("fkBack").onclick=closeFkWin;
 document.getElementById("modGo").onclick=modLoad;
 document.getElementById("modPass").addEventListener("keydown",function(e){if(e.key==="Enter")modLoad()});
 
@@ -2640,7 +2714,7 @@ var INB_PASS=null;
 var OWN_TH=null;
 function ownerHdr(title,sub){var b=document.querySelector("#helpOverlay .hp-hd b");if(b)b.textContent=title;if(sub)hEl("helpHello").textContent=sub}
 function ownerLock(){
-  INB_PASS=null;OWN_TH=null;clearInterval(window.__inbT);window.__inbT=0;
+  INB_PASS=null;OWN_TH=null;OW_CACHE={};clearInterval(window.__inbT);window.__inbT=0;
   hEl("ownLogin").hidden=true;hEl("ownDel").hidden=true;hEl("ownPass").value="";hEl("ownMsg").textContent="";
   var th=hEl("helpThread");th.classList.remove("ow-mode");th.innerHTML="";
   hEl("helpBar").hidden=false;hEl("helpText").placeholder="Savolingizni yozing...";ownerHdr("Yordam","Taklif, yordam va savollaringiz uchun")}
@@ -2648,32 +2722,42 @@ function ownerFail(d){
   var locked=d&&d.status==="locked";
   if(!locked){ownerLock();hEl("helpMsg").textContent="Kod eskirgan. Qayta kiring.";helpLoad(true)}
   else hEl("helpMsg").textContent="Juda ko‘p xato urinish. 10 daqiqadan keyin qayta urinib ko‘ring."}
+var OW_CACHE={};
+function ownerQs(msgs){return (msgs||[]).filter(function(m){return !m.from_owner})}
+function ownerFillCard(card,t,msgs){
+  var qs=ownerQs(msgs),last=qs.slice(-2);
+  card.querySelector(".ow-body").textContent=last.length?last.map(function(m){return m.body}).join("\n\n"):String(t.last_body||"");
+  if(qs.length)card.querySelector(".ow-top small").textContent=hTime(qs[qs.length-1].created_at)}
 function ownerRenderList(threads){
-  var box=hEl("helpThread"),prev=box.querySelector(".ow-rail"),sl=prev?prev.scrollLeft:0;
+  var box=hEl("helpThread"),st=box.scrollTop;
   box.innerHTML="";
   if(!threads||!threads.length){box.classList.remove("ow-mode");var e=document.createElement("small");e.textContent="Hozircha savol yo‘q.";box.appendChild(e);return}
   box.classList.add("ow-mode");
-  var rail=document.createElement("div");rail.className="ow-rail";
+  var grid=document.createElement("div");grid.className="ow-grid";
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);en.target.__load()}})},{root:box,rootMargin:"250px"}):null;
   threads.forEach(function(t){
     var c=document.createElement("div");c.className="ow-card";
     var nm=String(t.name||"Mehmon");
     var top=document.createElement("div");top.className="ow-top";
     var av=document.createElement("div");av.className="ow-av";av.textContent=(nm.trim().charAt(0)||"M").toUpperCase();
     var mid=document.createElement("div");
-    var b=document.createElement("b");b.textContent=nm;
+    var b=document.createElement("b");var bn=document.createElement("span");bn.textContent=nm;b.appendChild(bn);
     if(t.unread){var nw=document.createElement("span");nw.className="ow-new";nw.textContent="YANGI";b.appendChild(nw)}
     var sm=document.createElement("small");sm.textContent=hTime(t.last_at);
     mid.appendChild(b);mid.appendChild(sm);top.appendChild(av);top.appendChild(mid);
-    var body=document.createElement("div");body.className="ow-body";body.textContent=String(t.last_body||"");
-    var foot=document.createElement("div");foot.className="ow-foot";foot.textContent="Ochish va javob yozish";
-    c.appendChild(top);c.appendChild(body);c.appendChild(foot);
-    c.onclick=function(){ownerThread(t)};rail.appendChild(c)});
-  box.appendChild(rail);rail.scrollLeft=sl;
-  function fit(){var rc=rail.getBoundingClientRect(),cx=rc.left+rc.width/2;
-    [].forEach.call(rail.children,function(c){var r=c.getBoundingClientRect(),k=Math.min(1,Math.abs((r.left+r.width/2)-cx)/Math.max(1,r.width));
-      c.style.transform="scale("+(1-.1*k).toFixed(3)+")";c.style.opacity=String(1-.35*k)})}
-  rail.addEventListener("scroll",function(){requestAnimationFrame(fit)},{passive:true});
-  requestAnimationFrame(fit)}
+    var body=document.createElement("div");body.className="ow-body";body.textContent="…";
+    c.appendChild(top);c.appendChild(body);
+    c.onclick=function(){ownerThread(t)};
+    var ck=OW_CACHE[t.token];
+    if(ck&&ck.at===t.last_at){ownerFillCard(c,t,ck.msgs)}
+    else{
+      c.__load=function(){
+        sb("rpc/admin_support_thread",{p_pass:INB_PASS,p_token:t.token}).then(function(d){
+          if(d&&d.ok){OW_CACHE[t.token]={at:t.last_at,msgs:d.messages};ownerFillCard(c,t,d.messages)}
+        }).catch(function(){body.textContent=String(t.last_body||"")})};
+      if(io)io.observe(c);else c.__load()}
+    grid.appendChild(c)});
+  box.appendChild(grid);box.scrollTop=st}
 function ownerList(){
   OWN_TH=null;hEl("helpBar").hidden=true;hEl("ownDel").hidden=true;ownerHdr("Yordam xabarlari","Suring va suhbatni tanlang");
   sb("rpc/admin_support_list",{p_pass:INB_PASS}).then(function(d){
