@@ -863,6 +863,10 @@ nav button.sopen b{background:linear-gradient(145deg,#ff4650,#c81f2b)!important;
 #ownLogin{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);padding:20px}
 #ownLogin[hidden]{display:none}
 #ownDel[hidden]{display:none!important}
+#updPill{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:990;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:#c9252d;color:#fff;font:700 13.5px/1 -apple-system,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw}
+#updPill[hidden]{display:none}
+#updPill button{all:unset;cursor:pointer;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.2)}
+#updPill button+button{padding:7px 9px;background:transparent;opacity:.8}
 #fkOv .sx-body{padding-left:0;padding-right:0}
 #fkOv #modLogin{padding:0 14px}
 .fk-item{display:flex;gap:12px;padding:14px 14px;border-bottom:1px solid rgba(255,255,255,.06);transition:opacity .2s,transform .2s}
@@ -1664,6 +1668,7 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
     <div class="box"><h3><svg class="line-icon inline-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 1 4 3 4-3"/></svg> Seriallar</h3><p>Disney+ va boshqa platformalarda. Disney+ sizning mintaqangizda ishlashini obuna oldidan tekshiring.</p></div>
     <div class="sec">Kanal va botlar</div>
     <a class="lk" href="https://t.me/Marvel_YU_bot" target="_blank" rel="noopener"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#2AABEE"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3.2 1 .4 3.1.2 4.8-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.100 2.6-19.100 1.8-1.800 32.5-29.8 33.1-32.3.1-.3.1-1.500-.6-2.100-.7-.6-1.700-.4-2.500-.2-1.100.2-17.900 11.400-50.600 33.500-4.800 3.300-9.100 4.900-13 4.800-4.300-.1-12.500-2.400-18.700-4.400-7.500-2.400-13.500-3.700-13-7.900.3-2.200 3.300-4.400 8.900-6.700z"/></svg><div><b>Telegram bot</b></div><i>›</i></a>
+    <a class="lk" href="https://t.me/Marvel_YU" target="_blank" rel="noopener"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#2AABEE"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3.2 1 .4 3.1.2 4.8-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.100 2.6-19.100 1.8-1.800 32.5-29.8 33.1-32.3.1-.3.1-1.500-.6-2.100-.7-.6-1.700-.4-2.500-.2-1.100.2-17.900 11.400-50.600 33.500-4.800 3.300-9.100 4.900-13 4.800-4.300-.1-12.500-2.400-18.700-4.400-7.500-2.400-13.500-3.700-13-7.900.3-2.200 3.300-4.400 8.900-6.700z"/></svg><div><b>Telegram kanal</b></div><i>›</i></a>
     <a class="lk" href="https://youtube.com/@marvel_yu?si=_F7Z4XSHSRc2tVf9" target="_blank" rel="noopener"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="0" y="0" width="52" height="52" rx="14" fill="#fff"/><rect x="4" y="11" width="44" height="30" rx="9" fill="#FF0000"/><path d="M22 18.500l11.500 7.500-11.500 7.500z" fill="#fff"/></svg><div><b>YouTube kanal</b></div><i>›</i></a>
     <a class="lk" href="https://www.instagram.com/marvel__yu/" target="_blank" rel="noopener"><svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="igG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="0" y="0" width="52" height="52" rx="14" fill="url(#igG)"/><rect x="12" y="12" width="28" height="28" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="26" cy="26" r="6.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="34.2" cy="17.8" r="1.9" fill="#fff"/></svg><div><b>Instagram</b></div><i>›</i></a>
   </div>
@@ -1711,6 +1716,7 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
   <button type="button" id="drawerLater"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></i> Keyin koʻraman <span class="later-count" id="laterCount" hidden></span></button>
   <button type="button" id="drawerSettings"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></i> Sozlamalar</button>
   <button type="button" id="drawerAbout"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg></i> Sayt haqida</button>
+  <button type="button" id="drawerSocial"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L11.500 20l3-4.500L19 19z"/></svg></i> Bizni kuzating</button>
   <button type="button" id="drawerSupport"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5 3 3.9 6.2-1.7 4.7-9.2 9.3-9.2 9.3Z"/></svg></i> Loyihani qo‘llab-quvvatlash</button>
   <button type="button" id="drawerStats" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i> Statistika</button>
   <button type="button" id="drawerMod" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></i> Fikrlarni o‘chirish</button>
@@ -1737,6 +1743,7 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
     <div class="sx-sec">Qo‘shimcha</div>
     <div class="sx-card">
       <button type="button" class="sx-row" id="sxInstall"><span class="sx-t"><b>Ilovani oʻrnatish</b><small>Bosh ekranga qo‘shish</small></span><i>›</i></button>
+      <button type="button" class="sx-row" id="sxUpdate"><span class="sx-t"><b>Yangilash</b><small id="sxVer">Eng yangi versiyani yuklash</small></span><i>›</i></button>
       <button type="button" class="sx-row" id="sxShare"><span class="sx-t"><b>Saytni ulashish</b><small>Do‘stlarga havola yuborish</small></span><i>›</i></button>
       <button type="button" class="sx-row" id="sxReset"><span class="sx-t"><b>Belgilarni tozalash</b><small>Ko‘rilgan belgilarni o‘chirish</small></span><i>›</i></button>
     </div>
@@ -1756,6 +1763,16 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
     <div id="modBody" hidden></div>
   </div>
 </div>
+<div id="snSheet" class="sx-sheet" hidden role="dialog" aria-modal="true" aria-label="Bizni kuzating">
+  <div class="sx-grab"></div>
+  <b class="sx-sh-t">Bizni kuzating</b>
+  <p class="sx-sh-p">Yangi filmlar va yangiliklar shu sahifalarda birinchi bo‘lib chiqadi.</p>
+  <a class="sup" href="https://t.me/Marvel_YU_bot" target="_blank" rel="noopener"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#229ed9"/><path d="M40.500 13.500 11.500 24.800c-1.400.6-1.300 1.400-.2 1.800l7.300 2.300 2.900 8.800c.4 1 .2 1.400 1.300 1.400.8 0 1.200-.4 1.700-.9l3.500-3.400 7.200 5.300c1.300.7 2.300.3 2.600-1.200l4.700-22.200c.5-1.900-.7-2.800-2.200-2.100Zm-5.600 5.400-14.600 13.200-.6 5-1.900-6.500 17-11.600c.8-.5 1.500-.2.900.5Z" fill="#fff"/></svg><span><strong>Telegram bot</strong><small>Filmlarni ko‘rish uchun</small></span><em>›</em></a>
+  <a class="sup" href="https://t.me/Marvel_YU" target="_blank" rel="noopener"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#229ed9"/><path d="M40.500 13.500 11.500 24.800c-1.400.6-1.300 1.400-.2 1.800l7.300 2.300 2.900 8.800c.4 1 .2 1.400 1.300 1.400.8 0 1.200-.4 1.700-.9l3.500-3.400 7.200 5.300c1.300.7 2.300.3 2.600-1.200l4.700-22.200c.5-1.900-.7-2.800-2.200-2.100Zm-5.600 5.400-14.600 13.200-.6 5-1.900-6.500 17-11.600c.8-.5 1.500-.2.900.5Z" fill="#fff"/></svg><span><strong>Telegram kanal</strong><small>Yangi filmlar va yangiliklar</small></span><em>›</em></a>
+  <a class="sup" href="https://youtube.com/@marvel_yu" target="_blank" rel="noopener"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#ff0000"/><rect x="9" y="15" width="34" height="22" rx="7" fill="#fff"/><path d="M22 20.500v11l10-5.500z" fill="#ff0000"/></svg><span><strong>YouTube</strong><small>Videolar</small></span><em>›</em></a>
+  <a class="sup" href="https://www.instagram.com/marvel__yu/" target="_blank" rel="noopener"><svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="igG2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fdc468"/><stop offset=".45" stop-color="#df4996"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="52" height="52" rx="14" fill="url(#igG2)"/><rect x="12" y="12" width="28" height="28" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="26" cy="26" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="34.500" cy="17.500" r="2" fill="#fff"/></svg><span><strong>Instagram</strong><small>Yangiliklar va qisqa videolar</small></span><em>›</em></a>
+</div>
+<div id="updPill" hidden><span>Yangi versiya bor</span><button type="button" id="updGo">Yangilash</button><button type="button" id="updX" aria-label="Yopish">✕</button></div>
 <div id="spShade" class="sx-shade" hidden></div>
 <div id="abSheet" class="sx-sheet" hidden role="dialog" aria-modal="true" aria-label="Sayt haqida">
   <div class="sx-grab"></div>
@@ -1821,16 +1838,20 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
     <div class="pf-list">
       <button type="button" data-p="settingsPanel">Sozlamalar<i>›</i></button>
       <button type="button" data-p="aboutPanel">Sayt haqida<i>›</i></button>
+      <button type="button" data-p="socialPanel">Bizni kuzating<i>›</i></button>
       <button type="button" data-p="supportPanel">Loyihani qoʻllab-quvvatlash<i>›</i></button>
       <button type="button" data-p="help">Yordam<i>›</i></button>
     </div>
   </div>
 </section>
 <script>
-var L=[["Captain America: The First Avenger","Kapitan Amerika: Birinchi qasoskor","1943–1945","f"],["Captain Marvel","Kapitan Marvel","1995","f"],["Iron Man","Temir odam","2008","f"],["Iron Man 2","Temir odam 2","2010","f"],["The Incredible Hulk","Ajoyib Xalk","2010","f"],["Thor","Tor","2011","f"],["The Avengers","Qasoskorlar","2012","f"],["Iron Man 3","Temir odam 3","2012","f"],["Thor: The Dark World","Tor: Qorongʻu dunyo","2013","f"],["Captain America: The Winter Soldier","Kapitan Amerika: Qishki askar","2014","f"],["Guardians of the Galaxy","Galaktika Qoʻriqchilari","2014","f"],["Guardians of the Galaxy Vol. 2","Galaktika Qoʻriqchilari 2-qismi","2017","f"],["Avengers: Age of Ultron","Qasoskorlar: Ultron davri","2015","f"],["Ant-Man","Qarishqachaqoʻngʻiz","2015","f"],["Captain America: Civil War","Kapitan Amerika: Fuqarolar urushi","2016","f"],["Black Widow","Qora beva","2021","f"],["Black Panther","Qora pantera","2018","f"],["Spider-Man: Homecoming","Oʻrgimchak-odam: Uyga qaytish","2017","f"],["Doctor Strange","Doktor Strenj","2017","f"],["Thor: Ragnarok","Tor: Ragnarok","2017","f"],["Ant-Man and the Wasp","Qarishqachaqoʻngʻiz va Osa","2018","f"],["Avengers: Infinity War","Qasoskorlar: Cheksizlik urushi","2018","f"],["Avengers: Endgame","Qasoskorlar: Yakun","2019","f"],["Loki","Loki","2021–2023","s","Multikoinot boshlanishi"],["WandaVision","VandaVizion","2021","s"],["Shang-Chi and the Legend of the Ten Rings","Shang-Chi va oʻn uzuk afsonasi","2021","f"],["The Falcon and the Winter Soldier","Lochin va Qishki askar","2021","s"],["Spider-Man: Far From Home","Oʻrgimchak-odam: Uydan uzoqda","2019","f"],["Eternals","Abadiylar","2019","f"],["Spider-Man: No Way Home","Oʻrgimchak-odam: Yoʻl yoʻq","2021","f"],["Hawkeye","Xoukey","2021","s"],["Moon Knight","Oy ritsari","2022","s"],["Doctor Strange in the Multiverse of Madness","Doktor Strenj: Moʻjizalar olamida","2022","f"],["Ms. Marvel","Ms. Marvel","2022","s"],["Thor: Love and Thunder","Tor: Sevgi va chaqmoq","2022","f"],["Black Panther: Wakanda Forever","Qora pantera: Vakanda abadiy","2022","f"],["The Guardians of the Galaxy Holiday Special","Galaktika Qoʻriqchilari: Bayram maxsus soni","2022","f"],["Guardians of the Galaxy Vol. 3","Galaktika Qoʻriqchilarining 3-qismi","2023","f"],["The Marvels","Kapitan Marvel: Moʻjizalar","2023","f"],["Ant-Man and the Wasp: Quantumania","Qarishqachaqoʻngʻiz va Osa: Kvantumaniya","2023","f"],["Secret Invasion","Maxfiy bosqin","2023","s"],["What If…? (Season 1)","Agar nima boʻlsa…? (1-mavsum)","2023","s"],["Echo","Echo (Aks-sado)","2024","s"],["Deadpool & Wolverine","Dedpul va Vulverin","2024","f"],["Agatha All Along","Agata hammasida aybdor","2024","s"],["Daredevil: Born Again (Season 1)","Daredevil: Born Again, Mardonavor: Qaytadan tugʻilish (2015–2025)","2015–2025","s"],["Captain America: Brave New World","Kapitan Amerika: Jasur yangi dunyo","2025","f"],["Thunderbolts*","Makkorlar / Yashinlar guruhi","2025","f"],["The Fantastic Four: First Steps","Fantastik toʻrtlik: Birinchi qadamlar","2025","f"],["Spider-Man: Brand New Day","Oʻrgimchak-odam: Yangi kun","2026","f"],["VisionQuest","Vijin","2026","s"],["X-Men","Gʻaroyib odamlar","2000","f"],["X2: X-Men United","Gʻaroyib odamlar 2","2003","f"],["X-Men: First Class","Gʻaroyib odamlar: Birinchi sinf","2011","f"],["X-Men: Days of Future Past","Gʻaroyib odamlar: Kelajak kunlari","2014","f"],["X-Men: The Last Stand","Gʻaroyib odamlar: Oxirgi jang","2006","f"],["Deadpool","Dedpul","2016","f"],["Deadpool 2","Dedpul 2","2018","f"],["Spider-Noir","Oʻrgimchak-odam Noir","2026","s"],["Ironheart","Temir yurak","2025","s"],["She-Hulk: Attorney at Law","Ayol Xalk","2022","s"],["The Punisher","Jazolovchi","2017–2019","s"],["Werewolf by Night","Tungi boʻri","2022","f"],["Marvel Zombies","Marvel Zombilari","2025","s"],["The Amazing Spider-Man","Yangi Oʻrgimchak-odam","2012","f"],["The Amazing Spider-Man 2","Yangi Oʻrgimchak-odam 2","2014","f"]];
+var L=[["Captain America: The First Avenger","Kapitan Amerika: Birinchi qasoskor","1943–1945","f"],["Captain Marvel","Kapitan Marvel","1995","f"],["Iron Man","Temir odam","2008","f"],["Iron Man 2","Temir odam 2","2010","f"],["The Incredible Hulk","Ajoyib Xalk","2010","f"],["Thor","Tor","2011","f"],["The Avengers","Qasoskorlar","2012","f"],["Iron Man 3","Temir odam 3","2012","f"],["Thor: The Dark World","Tor: Qorongʻu dunyo","2013","f"],["Captain America: The Winter Soldier","Kapitan Amerika: Qishki askar","2014","f"],["Guardians of the Galaxy","Galaktika Qoʻriqchilari","2014","f"],["Guardians of the Galaxy Vol. 2","Galaktika Qoʻriqchilari 2-qismi","2017","f"],["Avengers: Age of Ultron","Qasoskorlar: Ultron davri","2015","f"],["Ant-Man","Qarishqachaqoʻngʻiz","2015","f"],["Captain America: Civil War","Kapitan Amerika: Fuqarolar urushi","2016","f"],["Black Widow","Qora beva","2021","f"],["Black Panther","Qora pantera","2018","f"],["Spider-Man: Homecoming","Oʻrgimchak-odam: Uyga qaytish","2017","f"],["Doctor Strange","Doktor Strenj","2017","f"],["Thor: Ragnarok","Tor: Ragnarok","2017","f"],["Ant-Man and the Wasp","Qarishqachaqoʻngʻiz va Osa","2018","f"],["Avengers: Infinity War","Qasoskorlar: Cheksizlik urushi","2018","f"],["Avengers: Endgame","Qasoskorlar: Yakun","2019","f"],["Loki","Loki","2021–2023","s","Multikoinot boshlanishi"],["WandaVision","VandaVizion","2021","s"],["Shang-Chi and the Legend of the Ten Rings","Shang-Chi va oʻn uzuk afsonasi","2021","f"],["The Falcon and the Winter Soldier","Lochin va Qishki askar","2021","s"],["Spider-Man: Far From Home","Oʻrgimchak-odam: Uydan uzoqda","2019","f"],["Eternals","Abadiylar","2019","f"],["Spider-Man: No Way Home","Oʻrgimchak-odam: Yoʻl yoʻq","2021","f"],["Hawkeye","Xoukey","2021","s"],["Moon Knight","Oy ritsari","2022","s"],["Doctor Strange in the Multiverse of Madness","Doktor Strenj: Moʻjizalar olamida","2022","f"],["Ms. Marvel","Ms. Marvel","2022","s"],["Thor: Love and Thunder","Tor: Sevgi va chaqmoq","2022","f"],["Black Panther: Wakanda Forever","Qora pantera: Vakanda abadiy","2022","f"],["The Guardians of the Galaxy Holiday Special","Galaktika Qoʻriqchilari: Bayram maxsus soni","2022","f"],["Guardians of the Galaxy Vol. 3","Galaktika Qoʻriqchilarining 3-qismi","2023","f"],["The Marvels","Kapitan Marvel: Moʻjizalar","2023","f"],["Ant-Man and the Wasp: Quantumania","Qarishqachaqoʻngʻiz va Osa: Kvantumaniya","2023","f"],["Secret Invasion","Maxfiy bosqin","2023","s"],["What If…? (Season 1)","Agar nima boʻlsa…? (1-mavsum)","2023","s"],["Echo","Echo (Aks-sado)","2024","s"],["Deadpool & Wolverine","Dedpul va Vulverin","2024","f"],["Agatha All Along","Agata hammasida aybdor","2024","s"],["Daredevil: Born Again (Season 1)","Daredevil: Born Again, Mardonavor: Qaytadan tugʻilish (2015–2025)","2015–2025","s"],["Captain America: Brave New World","Kapitan Amerika: Jasur yangi dunyo","2025","f"],["Thunderbolts*","Makkorlar / Yashinlar guruhi","2025","f"],["The Fantastic Four: First Steps","Fantastik toʻrtlik: Birinchi qadamlar","2025","f"],["Spider-Man: Brand New Day","Oʻrgimchak-odam: Yangi kun","2026","f"],["VisionQuest","Vijin","2026","s"],["X-Men","Gʻaroyib odamlar","2000","f"],["X2: X-Men United","Gʻaroyib odamlar 2","2003","f"],["X-Men: First Class","Gʻaroyib odamlar: Birinchi sinf","2011","f"],["X-Men: Days of Future Past","Gʻaroyib odamlar: Kelajak kunlari","2014","f"],["X-Men: The Last Stand","Gʻaroyib odamlar: Oxirgi jang","2006","f"],["Deadpool","Dedpul","2016","f"],["Deadpool 2","Dedpul 2","2018","f"],["Spider-Noir","Oʻrgimchak-odam Noir","2026","s"],["Ironheart","Temir yurak","2025","s"],["She-Hulk: Attorney at Law","Ayol Xalk","2022","s"],["The Punisher","Jazolovchi","2017–2019","s"],["Werewolf by Night","Tungi boʻri","2022","f"],["Marvel Zombies","Marvel Zombilari","2025","s"],["The Amazing Spider-Man","Yangi Oʻrgimchak-odam","2012","f"],["The Amazing Spider-Man 2","Yangi Oʻrgimchak-odam 2","2014","f"],["Venom","Venom","2018","f"],["Venom: Let There Be Carnage","Venom 2","2021","f"],["Logan","Logan","2017","f"],["The Wolverine","Rosomaxa","2013","f"],["Morbius","Morbius","2022","f"],["Spider-Man","Oʻrgimchak-odam","2002","f"],["Spider-Man 2","Oʻrgimchak-odam 2","2004","f"],["Spider-Man 3","Oʻrgimchak-odam 3","2007","f"]];
 // Ro'yxat (Tartib)dagi filmlar soni. Undan keyingilar (52-59) faqat "Doomsdaydan oldin" bo'limida, raqamsiz. (Tartib)dagi filmlar soni. Undan keyingilar (52-59) faqat "Doomsdaydan oldin" bo'limida, raqamsiz.
 L[41][5]="anim";L[63][5]="anim";
 var LN=51;
+/* QOIDA (sayt egasi talabi): bosh sahifadagi "Filmlar" qatorida YANGI qo‘shilgan filmlar har doim BOSHIDA turadi.
+   Yangi film qo‘shilganda uning id raqami shu ro‘yxatning ENG BOSHIGA yoziladi (eng yangi partiya birinchi). */
+var HOME_FIRST=[58,67,68,69,70,52,71,72,73,74,65,66];
 var MO=["yan","fev","mar","apr","may","iyun","iyul","avg","sen","okt","noy","dek"];
 var F=[["Avengers: Doomsday","Qasoskorlar: Qiyomat kuni",2026,11,18],["Avengers: Secret Wars","Qasoskorlar: Maxfiy urushlar",2027,11,17]];
 var NEWS=[
@@ -1860,9 +1881,9 @@ function myuTg(url){
 function myuOpen(url){if(myuStandalone()&&myuTg(url))return;window.open(url,"_blank","noopener")}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!myuStandalone())return;var h=a.getAttribute("href")||"";if(/^https:\/\/t\.me\//.test(h)&&myuTg(h))e.preventDefault()},true);
 // Marvel_YU boti (kod = kanaldagi post raqami)
-LINK[65]=MYU_BOT+"244";LINK[66]=MYU_BOT+"243";LINK[1]=MYU_BOT+"5";LINK[2]=MYU_BOT+"6";LINK[63]=MYU_BOT+"238";
+LINK[65]=MYU_BOT+"244";LINK[67]=MYU_BOT+"263";LINK[68]=MYU_BOT+"267";LINK[69]=MYU_BOT+"268";LINK[70]=MYU_BOT+"269";LINK[71]=MYU_BOT+"271";LINK[72]=MYU_BOT+"264";LINK[73]=MYU_BOT+"265";LINK[74]=MYU_BOT+"266";LINK[52]=MYU_BOT+"270";LINK[58]=MYU_BOT+"262";LINK[66]=MYU_BOT+"243";LINK[1]=MYU_BOT+"5";LINK[2]=MYU_BOT+"6";LINK[63]=MYU_BOT+"238";
 // Yangi: kanal postlari (kod = post raqami), Marvel_YU boti orqali
-LINK[57]=MYU_BOT+"97";LINK[54]=MYU_BOT+"98";LINK[55]=MYU_BOT+"99";LINK[56]=MYU_BOT+"100";LINK[3]=MYU_BOT+"69";LINK[4]=MYU_BOT+"68";LINK[5]=MYU_BOT+"57";LINK[7]=MYU_BOT+"79";LINK[8]=MYU_BOT+"67";LINK[10]=MYU_BOT+"46";LINK[11]=MYU_BOT+"82";LINK[12]=MYU_BOT+"81";LINK[13]=MYU_BOT+"78";LINK[14]=MYU_BOT+"74";LINK[15]=MYU_BOT+"77";LINK[16]=MYU_BOT+"49";LINK[19]=MYU_BOT+"71";LINK[21]=MYU_BOT+"73";LINK[22]=MYU_BOT+"76";LINK[23]=MYU_BOT+"75";LINK[29]=MYU_BOT+"83";LINK[33]=MYU_BOT+"70";LINK[38]=MYU_BOT+"80";LINK[39]=MYU_BOT+"66";LINK[40]=MYU_BOT+"72";LINK[44]=MYU_BOT+"48";LINK[47]=MYU_BOT+"47";LINK[48]=MYU_BOT+"96";LINK[49]=MYU_BOT+"56";LINK[52]=MYU_BOT+"64";LINK[53]=MYU_BOT+"65";LINK[6]=MYU_BOT+"95";LINK[9]=MYU_BOT+"94";LINK[17]=MYU_BOT+"93";LINK[18]=MYU_BOT+"92";LINK[20]=MYU_BOT+"91";LINK[26]=MYU_BOT+"90";LINK[28]=MYU_BOT+"89";LINK[30]=MYU_BOT+"88";LINK[35]=MYU_BOT+"87";LINK[36]=MYU_BOT+"86";LINK[37]=MYU_BOT+"85";LINK[50]=MYU_BOT+"84";
+LINK[57]=MYU_BOT+"97";LINK[54]=MYU_BOT+"98";LINK[55]=MYU_BOT+"99";LINK[56]=MYU_BOT+"100";LINK[3]=MYU_BOT+"69";LINK[4]=MYU_BOT+"68";LINK[5]=MYU_BOT+"57";LINK[7]=MYU_BOT+"79";LINK[8]=MYU_BOT+"67";LINK[10]=MYU_BOT+"46";LINK[11]=MYU_BOT+"82";LINK[12]=MYU_BOT+"81";LINK[13]=MYU_BOT+"78";LINK[14]=MYU_BOT+"74";LINK[15]=MYU_BOT+"77";LINK[16]=MYU_BOT+"49";LINK[19]=MYU_BOT+"71";LINK[21]=MYU_BOT+"73";LINK[22]=MYU_BOT+"76";LINK[23]=MYU_BOT+"75";LINK[29]=MYU_BOT+"83";LINK[33]=MYU_BOT+"70";LINK[38]=MYU_BOT+"80";LINK[39]=MYU_BOT+"66";LINK[40]=MYU_BOT+"72";LINK[44]=MYU_BOT+"48";LINK[47]=MYU_BOT+"47";LINK[48]=MYU_BOT+"96";LINK[49]=MYU_BOT+"56";LINK[53]=MYU_BOT+"65";LINK[6]=MYU_BOT+"95";LINK[9]=MYU_BOT+"94";LINK[17]=MYU_BOT+"93";LINK[18]=MYU_BOT+"92";LINK[20]=MYU_BOT+"91";LINK[26]=MYU_BOT+"90";LINK[28]=MYU_BOT+"89";LINK[30]=MYU_BOT+"88";LINK[35]=MYU_BOT+"87";LINK[36]=MYU_BOT+"86";LINK[37]=MYU_BOT+"85";LINK[50]=MYU_BOT+"84";
 // Seriallar: "Ko'rish" qism tanlash oynasini ochadi (havola kerak emas)
 LINK[24]="#";LINK[25]="#";
 LINK[59]="#";
@@ -2081,7 +2102,7 @@ var POSTER={};
    Kalitni shu yerga yozing yoki saytni ?tmdb=KALIT bilan bir marta oching (brauzerda saqlanadi). */
 var TMDB_KEY="dd8c296bd656c423d190a0b327505a5a";
 try{var _q=new URLSearchParams(location.search).get("tmdb");if(_q){localStorage.setItem("myu-tmdbkey",_q)}if(!TMDB_KEY)TMDB_KEY=localStorage.getItem("myu-tmdbkey")||""}catch(e){}
-var TMDB_IDS={"The Amazing Spider-Man":["m",1930],"The Amazing Spider-Man 2":["m",102382],"Breaking Bad":["t",1396],"Interstellar":["m",157336],"Captain America: The First Avenger":["m",1771],"Captain Marvel":["m",299537],"Iron Man":["m",1726],"Iron Man 2":["m",10138],"The Incredible Hulk":["m",1724],"Thor":["m",10195],"The Avengers":["m",24428],"Iron Man 3":["m",68721],"Thor: The Dark World":["m",76338],"Captain America: The Winter Soldier":["m",100402],"Guardians of the Galaxy":["m",118340],"Guardians of the Galaxy Vol. 2":["m",283995],"Avengers: Age of Ultron":["m",99861],"Ant-Man":["m",102899],"Captain America: Civil War":["m",271110],"Black Widow":["m",497698],"Black Panther":["m",284054],"Spider-Man: Homecoming":["m",315635],"Doctor Strange":["m",284052],"Thor: Ragnarok":["m",284053],"Ant-Man and the Wasp":["m",363088],"Avengers: Infinity War":["m",299536],"Avengers: Endgame":["m",299534],"Loki":["t",84958],"WandaVision":["t",85271],"The Falcon and the Winter Soldier":["t",88396],"Shang-Chi and the Legend of the Ten Rings":["m",566525],"Spider-Man: No Way Home":["m",634649],"Hawkeye":["t",88329],"Moon Knight":["t",92749],"Doctor Strange in the Multiverse of Madness":["m",453395],"Ms. Marvel":["t",92782],"Thor: Love and Thunder":["m",616037],"Black Panther: Wakanda Forever":["m",505642],"Guardians of the Galaxy Vol. 3":["m",447365],"The Marvels":["m",609681],"Ant-Man and the Wasp: Quantumania":["m",640146],"Secret Invasion":["t",114472],"What If…? (Season 1)":["t",91363],"Echo":["t",122226],"Deadpool & Wolverine":["m",533535],"Agatha All Along":["t",138502],"Daredevil: Born Again (Season 1)":["t",202555],"Captain America: Brave New World":["m",822119],"Thunderbolts*":["m",986056],"The Fantastic Four: First Steps":["m",617126],"VisionQuest":["t",213375],"X-Men":["m",36657],"X2: X-Men United":["m",36658],"X-Men: First Class":["m",49538],"X-Men: Days of Future Past":["m",127585],"X-Men: The Last Stand":["m",36668],"Deadpool":["m",293660],"Deadpool 2":["m",383498],"She-Hulk: Attorney at Law":["t",92783],"The Punisher":["t",61889],"Werewolf by Night":["m",894205],"Marvel Zombies":["t",138505]};
+var TMDB_IDS={"Venom":["m",335983],"Venom: Let There Be Carnage":["m",580489],"Logan":["m",263115],"The Wolverine":["m",76170],"Morbius":["m",526896],"Spider-Man":["m",557],"Spider-Man 2":["m",558],"Spider-Man 3":["m",559],"The Amazing Spider-Man":["m",1930],"The Amazing Spider-Man 2":["m",102382],"Breaking Bad":["t",1396],"Interstellar":["m",157336],"Captain America: The First Avenger":["m",1771],"Captain Marvel":["m",299537],"Iron Man":["m",1726],"Iron Man 2":["m",10138],"The Incredible Hulk":["m",1724],"Thor":["m",10195],"The Avengers":["m",24428],"Iron Man 3":["m",68721],"Thor: The Dark World":["m",76338],"Captain America: The Winter Soldier":["m",100402],"Guardians of the Galaxy":["m",118340],"Guardians of the Galaxy Vol. 2":["m",283995],"Avengers: Age of Ultron":["m",99861],"Ant-Man":["m",102899],"Captain America: Civil War":["m",271110],"Black Widow":["m",497698],"Black Panther":["m",284054],"Spider-Man: Homecoming":["m",315635],"Doctor Strange":["m",284052],"Thor: Ragnarok":["m",284053],"Ant-Man and the Wasp":["m",363088],"Avengers: Infinity War":["m",299536],"Avengers: Endgame":["m",299534],"Loki":["t",84958],"WandaVision":["t",85271],"The Falcon and the Winter Soldier":["t",88396],"Shang-Chi and the Legend of the Ten Rings":["m",566525],"Spider-Man: No Way Home":["m",634649],"Hawkeye":["t",88329],"Moon Knight":["t",92749],"Doctor Strange in the Multiverse of Madness":["m",453395],"Ms. Marvel":["t",92782],"Thor: Love and Thunder":["m",616037],"Black Panther: Wakanda Forever":["m",505642],"Guardians of the Galaxy Vol. 3":["m",447365],"The Marvels":["m",609681],"Ant-Man and the Wasp: Quantumania":["m",640146],"Secret Invasion":["t",114472],"What If…? (Season 1)":["t",91363],"Echo":["t",122226],"Deadpool & Wolverine":["m",533535],"Agatha All Along":["t",138502],"Daredevil: Born Again (Season 1)":["t",202555],"Captain America: Brave New World":["m",822119],"Thunderbolts*":["m",986056],"The Fantastic Four: First Steps":["m",617126],"VisionQuest":["t",213375],"X-Men":["m",36657],"X2: X-Men United":["m",36658],"X-Men: First Class":["m",49538],"X-Men: Days of Future Past":["m",127585],"X-Men: The Last Stand":["m",36668],"Deadpool":["m",293660],"Deadpool 2":["m",383498],"She-Hulk: Attorney at Law":["t",92783],"The Punisher":["t",61889],"Werewolf by Night":["m",894205],"Marvel Zombies":["t",138505]};
 var TMDB_CACHE={};try{TMDB_CACHE=JSON.parse(localStorage.getItem("myu-tmdb2")||"{}")}catch(e){}
 function tmdbGet(path){
   var h={},u="https://api.themoviedb.org/3"+path;
@@ -2435,7 +2456,7 @@ var searchResults=document.getElementById("searchResults");
 function normalizeSearch(value){
   return String(value||"").toLocaleLowerCase("uz").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[ʻʼ‘’`']/g,"").replace(/x/g,"h").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 }
-var SEARCH_EXTRA={"The Amazing Spider-Man":"amazing spider man spiderman andrew garfield orgimchak odam","The Amazing Spider-Man 2":"amazing spider man 2 spiderman andrew garfield orgimchak odam 2","Loki":"season 1 season 2 1-mavsum 2-mavsum 1 mavsum 2 mavsum"};
+var SEARCH_EXTRA={"Venom":"venom veno tom hardy","Venom: Let There Be Carnage":"venom 2 karnaj carnage tom hardy","Logan":"logan loygan vulverin xyu jekman","The Wolverine":"wolverine vulverin rosomaha rosomaxa xyu jekman","Morbius":"morbius morbiyus jared leto","Spider-Man":"spider man spiderman orgimchak odam toby maguire","Spider-Man 2":"spider man 2 spiderman orgimchak odam toby maguire","Spider-Man 3":"spider man 3 spiderman orgimchak odam toby maguire","The Amazing Spider-Man":"amazing spider man spiderman andrew garfield orgimchak odam","The Amazing Spider-Man 2":"amazing spider man 2 spiderman andrew garfield orgimchak odam 2","Loki":"season 1 season 2 1-mavsum 2-mavsum 1 mavsum 2 mavsum"};
 function renderSearch(){
   var q=normalizeSearch(movieSearch.value);
   searchResults.innerHTML="";
@@ -2864,6 +2885,7 @@ document.getElementById("drawerShare").onclick=function(){
 };
 document.getElementById("drawerSettings").onclick=function(){openSettings()};
 document.getElementById("drawerAbout").onclick=function(){openAbout()};document.getElementById("drawerSupport").onclick=function(){openSupport()};
+document.getElementById("drawerSocial").onclick=function(){openSocial()};
 document.getElementById("greenSetting").onchange=function(e){document.body.classList.toggle("plain-theme",!e.target.checked)};
 document.getElementById("motionSetting").onchange=function(e){document.documentElement.style.setProperty("--user-motion",e.target.checked?"auto":"none");document.querySelectorAll("* ").forEach(function(el){el.style.scrollBehavior=e.target.checked?"":"auto"})};
 
@@ -2888,22 +2910,50 @@ function openSheetX(id){
 }
 function openSupport(){openSheetX("spSheet")}
 function openAbout(){openSheetX("abSheet")}
+function openSocial(){openSheetX("snSheet")}
 function closeSupport(){
-  var sd=document.getElementById("spShade"),shs=[document.getElementById("spSheet"),document.getElementById("abSheet")];
+  var sd=document.getElementById("spShade"),shs=[document.getElementById("spSheet"),document.getElementById("abSheet"),document.getElementById("snSheet")];
   shs.forEach(function(sh){sh.classList.remove("on")});sd.classList.remove("on");
   setTimeout(function(){if(!sd.classList.contains("on")){shs.forEach(function(sh){sh.hidden=true});sd.hidden=true}},320);
 }
 document.getElementById("sxBack").onclick=closeSettings;
+/* ===== Yangilash: eng yangi versiyani yuklash ===== */
+var SITE_VERSION="2026-12-06.1";
+if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+function myuUpdate(){
+  try{toast("Yangilanmoqda…")}catch(e){}
+  var jobs=[];
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
+  try{if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}
+  var done=false;function go(){if(done)return;done=true;location.replace(location.pathname+"?u="+Date.now()+location.hash)}
+  Promise.all(jobs.map(function(p){return p.catch(function(){})})).then(go);
+  setTimeout(go,2500)}
+function myuCheckUpdate(){
+  if(!/^https?:$/.test(location.protocol)||!navigator.onLine)return;
+  fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
+    var m=/var SITE_VERSION="([^"]+)"/.exec(t||"");
+    if(m&&m[1]!==SITE_VERSION){var p=document.getElementById("updPill");if(p&&!p.dataset.x)p.hidden=false;var v=document.getElementById("sxVer");if(v)v.textContent="Yangi versiya bor — bosing"}
+  }).catch(function(){})}
+(function(){
+  var v=document.getElementById("sxVer");if(v)v.textContent="Eng yangi versiyani yuklash · v"+SITE_VERSION;
+  document.getElementById("sxUpdate").onclick=myuUpdate;
+  document.getElementById("updGo").onclick=myuUpdate;
+  document.getElementById("updX").onclick=function(){var p=document.getElementById("updPill");p.hidden=true;p.dataset.x="1"};
+  setTimeout(myuCheckUpdate,3000);
+  var last=Date.now();
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();myuCheckUpdate()}});
+})();
+
 document.getElementById("spShade").onclick=closeSupport;
 document.querySelectorAll(".sx-sheet .sx-grab").forEach(function(g){g.onclick=closeSupport});
-document.getElementById("spSheet").addEventListener("click",function(e){if(e.target.closest("a.sup"))setTimeout(closeSupport,200)});
+["spSheet","snSheet"].forEach(function(id){document.getElementById(id).addEventListener("click",function(e){if(e.target.closest("a.sup"))setTimeout(closeSupport,200)})});
 document.getElementById("sxInstall").onclick=function(){
   closeSettings();
   setTimeout(function(){if(window.myuOpenGuide)window.myuOpenGuide()},250);
 };
 document.getElementById("sxShare").onclick=function(){document.getElementById("drawerShare").click()};
 document.getElementById("sxReset").onclick=function(){document.getElementById("rs").click()};
-document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var sh=document.getElementById("spSheet"),ab=document.getElementById("abSheet");if(!sh.hidden||!ab.hidden)closeSupport();else if(!document.getElementById("sxOv").hidden)closeSettings()});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var sh=document.getElementById("spSheet"),ab=document.getElementById("abSheet"),sn=document.getElementById("snSheet");if(!sh.hidden||!ab.hidden||!sn.hidden)closeSupport();else if(!document.getElementById("sxOv").hidden)closeSettings()});
 renderFavorites();
 function renderProfile(){
   var n="";try{n=hGetName()||""}catch(e){}
@@ -2919,6 +2969,7 @@ document.getElementById("tProf").addEventListener("click",function(e){
   var b=e.target.closest("[data-p]");if(!b)return;var k=b.getAttribute("data-p");
   if(k==="help"){helpOpen(false);return}
   if(k==="settingsPanel"){openSettings();return}
+  if(k==="socialPanel"){openSocial();return}
   if(k==="supportPanel"){openSupport();return}
   if(k==="aboutPanel"){openAbout();return}
   if(k==="rated"){toast("Bahoyingizni kino sahifasidagi Sharhlar boʻlimida oʻzgartirasiz");return}
@@ -3183,7 +3234,7 @@ var last=0;try{last=Number(localStorage.getItem(KEY))||0}catch(e){}
    r.setAttribute("aria-label",cat.label);
    var ids=[];
    L.forEach(function(x,i){if(group(x)===cat.key)ids.push(i+1)});
-   if(cat.key==="f"){var first=[65,66].filter(function(v){return ids.indexOf(v)>-1});ids=first.concat(ids.filter(function(v){return first.indexOf(v)<0}))}
+   if(cat.key==="f"){var first=HOME_FIRST.filter(function(v){return ids.indexOf(v)>-1});ids=first.concat(ids.filter(function(v){return first.indexOf(v)<0}))}
    if(titleWrap){var count=document.createElement("span");count.className="catalog-count";count.textContent=cat.label+" · "+ids.length+" ta";titleWrap.appendChild(count)}
    ids.forEach(function(id){r.appendChild(makeCard(id))});
    if(!ids.length){h.hidden=true;r.hidden=true}
