@@ -1924,8 +1924,20 @@ function myuTg(url){
   document.addEventListener("visibilitychange",h);
   location.href=tg;return true;
 }
-function myuOpen(url){if(myuStandalone()&&myuTg(url))return;window.open(url,"_blank","noopener")}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!myuStandalone())return;var h=a.getAttribute("href")||"";if(/^https:\/\/t\.me\//.test(h)&&myuTg(h))e.preventDefault()},true);
+/* Telegram mini ilova ichida: bot havolasi bosilsa, ilova yopilib bot chatiga o‘tadi */
+function myuInMini(){try{return!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)}catch(e){return false}}
+function myuMini(url){
+  var w=Telegram.WebApp;url=String(url||"");
+  try{
+    if(/^https:\/\/t\.me\//.test(url)){w.openTelegramLink(url);setTimeout(function(){try{w.close()}catch(e){}},450)}
+    else w.openLink(url);
+    return true
+  }catch(e){return false}
+}
+function myuOpen(url){if(myuInMini()&&myuMini(url))return;if(myuStandalone()&&myuTg(url))return;window.open(url,"_blank","noopener")}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
+  if(myuInMini()){if(/^https?:\/\//.test(h)&&h.indexOf(location.origin)!==0&&myuMini(h))e.preventDefault();return}
+  if(!myuStandalone())return;if(/^https:\/\/t\.me\//.test(h)&&myuTg(h))e.preventDefault()},true);
 // Marvel_YU boti (kod = kanaldagi post raqami)
 LINK[65]=MYU_BOT+"244";LINK[75]=MYU_BOT+"283";LINK[67]=MYU_BOT+"281";LINK[68]=MYU_BOT+"282";LINK[69]=MYU_BOT+"268";LINK[70]=MYU_BOT+"269";LINK[71]=MYU_BOT+"271";LINK[72]=MYU_BOT+"264";LINK[73]=MYU_BOT+"265";LINK[74]=MYU_BOT+"266";LINK[52]=MYU_BOT+"270";LINK[58]=MYU_BOT+"278";LINK[66]=MYU_BOT+"243";LINK[1]=MYU_BOT+"5";LINK[2]=MYU_BOT+"6";LINK[63]=MYU_BOT+"238";
 // Yangi: kanal postlari (kod = post raqami), Marvel_YU boti orqali
