@@ -1312,7 +1312,7 @@ nav button b svg{width:26px!important;height:26px!important}
 /* Poster tezligi: kesh/seed bo‘yicha bosh sahifa posterlarini sahifa yuklanishidan oldin yuklashni boshlaydi */
 window.TMDB_SEED={};
 (function(){try{
-var H={1:"Captain America: The First Avenger",24:"Loki",42:"What If…? (Season 1)",51:"VisionQuest",59:"Spider-Noir",60:"Ironheart",61:"She-Hulk: Attorney at Law",62:"The Punisher",63:"Werewolf by Night",64:"Marvel Zombies",23:"Avengers: Endgame"};
+var H={1:"Captain America: The First Avenger",24:"Loki",42:"What If…? (Season 1)",51:"VisionQuest",59:"Spider-Noir",60:"Ironheart",61:"She-Hulk: Attorney at Law",62:"The Punisher",63:"Werewolf by Night",64:"Marvel Zombies",78:"Wonder Man",79:"Agents of S.H.I.E.L.D.",84:"Eyes of Wakanda",23:"Avengers: Endgame"};
 var c={};try{c=JSON.parse(localStorage.getItem("myu-tmdb2")||"{}")}catch(e){}
 function pre(u){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=u;l.referrerPolicy="no-referrer";document.head.appendChild(l)}
 for(var id in H){var p=c[H[id]]||window.TMDB_SEED[H[id]];if(p)pre("https://image.tmdb.org/t/p/"+(id==="23"?"w780":"w342")+p);if(id==="23"&&p)pre("https://image.tmdb.org/t/p/w342"+p)}
@@ -1669,6 +1669,9 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
     <div class="yt-wrap"><div class="yt-box" id="ytBox"><button type="button" class="yt-play" aria-label="Doomsday yakuniy treylerini ijro etish" onclick="var b=document.getElementById('ytBox');b.innerHTML='<iframe src=&quot;https://www.youtube.com/embed/10WD-MaB1iM?autoplay=1&amp;rel=0&amp;playsinline=1&quot; title=&quot;Doomsday yakuniy treyler&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allow=&quot;autoplay; encrypted-media; fullscreen; picture-in-picture&quot; allowfullscreen></iframe>'"><img src="https://i.ytimg.com/vi/10WD-MaB1iM/hqdefault.jpg" alt="Doomsday yakuniy treyleri" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span class="yt-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div></div>
     <div class="featured-heading"><div><b>Filmlar</b></div><button type="button" data-go="1">Hammasini koʻrish <span>›</span></button></div>
     <div class="featured-row" aria-label="Marvel filmlari posterlari">
+      <button class="poster poster-one" data-ser="84" aria-label="Vakanda koʻzlari serialini ochish"><img referrerpolicy="no-referrer" class="poster-image" data-tm="84" style="visibility:hidden" alt="Vakanda koʻzlari (Eyes of Wakanda) animatsion serial posteri" loading="lazy" onerror="this.style.display='none'"><span class="poster-top"><i>MY</i><em>SERIAL</em></span><span class="poster-bottom"><strong>VAKANDA KOʻZLARI</strong><small>Eyes of Wakanda</small></span></button>
+      <button class="poster poster-one" data-ser="78" aria-label="Garoyib odam serialini ochish"><img referrerpolicy="no-referrer" class="poster-image" data-tm="78" style="visibility:hidden" alt="Garoyib odam (Wonder Man) serial posteri" loading="lazy" onerror="this.style.display='none'"><span class="poster-top"><i>MY</i><em>SERIAL</em></span><span class="poster-bottom"><strong>GAROYIB ODAM</strong><small>Wonder Man</small></span></button>
+      <button class="poster poster-one" data-ser="79" aria-label="Qalqon agentlari serialini ochish"><img referrerpolicy="no-referrer" class="poster-image" data-tm="79" style="visibility:hidden" alt="Qalqon agentlari (Agents of S.H.I.E.L.D.) serial posteri" loading="lazy" onerror="this.style.display='none'"><span class="poster-top"><i>MY</i><em>SERIAL</em></span><span class="poster-bottom"><strong>QALQON AGENTLARI</strong><small>Agents of S.H.I.E.L.D.</small></span></button>
       <button class="poster poster-vijin" data-ser="51" aria-label="Vijin serialini ochish"><img referrerpolicy="no-referrer" class="poster-image" data-tm="51" style="visibility:hidden" alt="VisionQuest (Vijin) serial posteri" loading="lazy" onerror="this.style.display='none'"><span class="poster-top"><i>MY</i><em>SERIAL</em></span><span class="poster-bottom"><strong>VIJIN</strong><small>Visionquest</small></span></button>
       <button class="poster poster-one" data-ser="61" aria-label="Ayol Xalk serialini ochish"><img referrerpolicy="no-referrer" class="poster-image" data-tm="61" style="visibility:hidden" alt="Ayol Xalk (She-Hulk) seriali posteri" loading="lazy" onerror="this.style.display='none'"><span class="poster-top"><i>MY</i><em>SERIAL</em></span><span class="poster-bottom"><strong>AYOL XALK</strong><small>She-Hulk: Attorney at Law</small></span></button>
       <button class="poster poster-one" data-ser="62" aria-label="Jazolovchi serialini ochish"><img referrerpolicy="no-referrer" class="poster-image" data-tm="62" style="visibility:hidden" alt="Jazolovchi (The Punisher) seriali posteri" loading="lazy" onerror="this.style.display='none'"><span class="poster-top"><i>MY</i><em>SERIAL</em></span><span class="poster-bottom"><strong>JAZOLOVCHI</strong><small>The Punisher</small></span></button>
@@ -1911,10 +1914,20 @@ L[41][5]="anim";L[63][5]="anim";
 // Yangi qoʻshilgan asarlar: YUK 54 seriali va Kapalak effekti filmi.
 L.push(["YUK 54","YUK 54","Yangi serial","s"]);
 L.push(["The Butterfly Effect","Kapalak effekti","2004","f"]);
+L.push(["Wonder Man","Garoyib odam","2026","s"]);
+L.push(["Agents of S.H.I.E.L.D.","Qalqon agentlari","2013–2020","s"]);
+L.push(["X-Men Origins: Wolverine","X-Odamlar: Wolverine kelib chiqishi","2009","f"]);
+L.push(["X-Men: Apocalypse","X-Odamlar: Apokalipsis","2016","f"]);
+L.push(["Dark Phoenix","X-Odamlar: Qora Feniks","2019","f"]);
+L.push(["The New Mutants","Yangi mutantlar","2020","f"]);
+L.push(["Eyes of Wakanda","Vakanda koʻzlari","2025","s"]);
+L.push(["Kraven the Hunter","Ovchi Kraven","2024","f"]);
+L.push(["Spider-Man: Into the Spider-Verse","Oʻrgimchak-odam: Oʻrgimchak olami","2018","f"]);
+L.push(["Spider-Man: Across the Spider-Verse","Oʻrgimchak-odam: Olamlar aro","2023","f"]);
 var LN=51;
 /* QOIDA (sayt egasi talabi): bosh sahifadagi "Filmlar" qatorida YANGI qo‘shilgan filmlar har doim BOSHIDA turadi.
    Yangi film qo‘shilganda uning id raqami shu ro‘yxatning ENG BOSHIGA yoziladi (eng yangi partiya birinchi). */
-var HOME_FIRST=[76,77,58,67,68,75,57,44,51,69,70,52,71,72,73,74,65,66];
+var HOME_FIRST=[85,86,87,80,81,82,83,76,77,58,67,68,75,57,44,51,69,70,52,71,72,73,74,65,66];
 var MO=["yan","fev","mar","apr","may","iyun","iyul","avg","sen","okt","noy","dek"];
 var F=[["Avengers: Doomsday","Qasoskorlar: Qiyomat kuni",2026,11,18],["Avengers: Secret Wars","Qasoskorlar: Maxfiy urushlar",2027,11,17]];
 var NEWS=[
@@ -1956,9 +1969,20 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   if(myuInMini()){if(/^https?:\/\//.test(h)&&h.indexOf(location.origin)!==0&&myuMini(h))e.preventDefault();return}
   if(!myuStandalone())return;if(/^https:\/\/t\.me\//.test(h)&&myuTg(h))e.preventDefault()},true);
 // Marvel_YU boti (kod = kanaldagi post raqami)
-LINK[65]=MYU_BOT+"244";LINK[75]=MYU_BOT+"283";LINK[67]=MYU_BOT+"281";LINK[68]=MYU_BOT+"282";LINK[69]=MYU_BOT+"268";LINK[70]=MYU_BOT+"269";LINK[71]=MYU_BOT+"271";LINK[72]=MYU_BOT+"264";LINK[73]=MYU_BOT+"265";LINK[74]=MYU_BOT+"266";LINK[52]=MYU_BOT+"270";LINK[58]=MYU_BOT+"278";LINK[66]=MYU_BOT+"243";LINK[1]=MYU_BOT+"316";LINK[2]=MYU_BOT+"317";LINK[63]=MYU_BOT+"238";
+LINK[63]=MYU_BOT+"238";
 // Yangi: kanal postlari (kod = post raqami), Marvel_YU boti orqali
-LINK[57]=MYU_BOT+"284";LINK[54]=MYU_BOT+"98";LINK[55]=MYU_BOT+"99";LINK[56]=MYU_BOT+"100";LINK[3]=MYU_BOT+"69";LINK[4]=MYU_BOT+"68";LINK[5]=MYU_BOT+"57";LINK[7]=MYU_BOT+"79";LINK[8]=MYU_BOT+"67";LINK[10]=MYU_BOT+"46";LINK[11]=MYU_BOT+"82";LINK[12]=MYU_BOT+"81";LINK[13]=MYU_BOT+"78";LINK[14]=MYU_BOT+"74";LINK[15]=MYU_BOT+"77";LINK[16]=MYU_BOT+"49";LINK[19]=MYU_BOT+"71";LINK[21]=MYU_BOT+"73";LINK[22]=MYU_BOT+"76";LINK[23]=MYU_BOT+"75";LINK[29]=MYU_BOT+"83";LINK[33]=MYU_BOT+"70";LINK[38]=MYU_BOT+"80";LINK[39]=MYU_BOT+"66";LINK[40]=MYU_BOT+"72";LINK[44]=MYU_BOT+"285";LINK[47]=MYU_BOT+"47";LINK[48]=MYU_BOT+"96";LINK[49]=MYU_BOT+"56";LINK[53]=MYU_BOT+"65";LINK[6]=MYU_BOT+"95";LINK[9]=MYU_BOT+"94";LINK[17]=MYU_BOT+"93";LINK[18]=MYU_BOT+"92";LINK[20]=MYU_BOT+"91";LINK[26]=MYU_BOT+"90";LINK[28]=MYU_BOT+"89";LINK[30]=MYU_BOT+"88";LINK[35]=MYU_BOT+"87";LINK[36]=MYU_BOT+"86";LINK[37]=MYU_BOT+"85";LINK[50]=MYU_BOT+"84";
+
+// Xronologik tartib 1–23: kanal postlari ketma-ket (362 = Birinchi qasoskor ... 384 = Qasoskorlar: Yakun)
+LINK[1]=MYU_BOT+"362";LINK[2]=MYU_BOT+"363";LINK[4]=MYU_BOT+"365";LINK[5]=MYU_BOT+"366";LINK[6]=MYU_BOT+"367";LINK[10]=MYU_BOT+"371";LINK[11]=MYU_BOT+"372";LINK[12]=MYU_BOT+"373";LINK[13]=MYU_BOT+"374";LINK[14]=MYU_BOT+"375";LINK[15]=MYU_BOT+"376";LINK[16]=MYU_BOT+"377";LINK[17]=MYU_BOT+"378";LINK[18]=MYU_BOT+"379";LINK[19]=MYU_BOT+"380";LINK[20]=MYU_BOT+"381";LINK[21]=MYU_BOT+"382";LINK[22]=MYU_BOT+"383";LINK[23]=MYU_BOT+"384";
+// Yangi post raqamlari (kanal): Temir odam 2008, Shang-Chi va xronologik tartibdagi filmlar
+LINK[3]=MYU_BOT+"331";LINK[26]=MYU_BOT+"411";LINK[28]=MYU_BOT+"412";LINK[29]=MYU_BOT+"414";LINK[30]=MYU_BOT+"413";LINK[33]=MYU_BOT+"415";LINK[35]=MYU_BOT+"417";LINK[36]=MYU_BOT+"416";LINK[38]=MYU_BOT+"419";LINK[39]=MYU_BOT+"420";LINK[40]=MYU_BOT+"418";LINK[47]=MYU_BOT+"421";LINK[48]=MYU_BOT+"422";LINK[49]=MYU_BOT+"423";
+// Yangilash: Deadpool, Yangi kun; 8 va 9 havolalari almashtirildi
+LINK[37]=MYU_BOT+"444";LINK[44]=MYU_BOT+"443";LINK[50]=MYU_BOT+"442";LINK[7]=MYU_BOT+"368";LINK[8]=MYU_BOT+"370";LINK[9]=MYU_BOT+"369";
+LINK[57]=MYU_BOT+"515";LINK[58]=MYU_BOT+"516";
+// X-Men filmlari xronologik tartibda: postlar 585–595
+LINK[54]=MYU_BOT+"585";LINK[55]=MYU_BOT+"586";LINK[80]=MYU_BOT+"593";LINK[81]=MYU_BOT+"588";LINK[82]=MYU_BOT+"589";LINK[52]=MYU_BOT+"590";LINK[53]=MYU_BOT+"591";LINK[56]=MYU_BOT+"592";LINK[70]=MYU_BOT+"587";LINK[83]=MYU_BOT+"594";LINK[69]=MYU_BOT+"595";
+// Sony/Marvel filmlari (Morbius, Venom, Spider-Man, Kraven, Spider-Verse): postlar 646–657
+LINK[71]=MYU_BOT+"646";LINK[67]=MYU_BOT+"647";LINK[68]=MYU_BOT+"648";LINK[75]=MYU_BOT+"649";LINK[72]=MYU_BOT+"650";LINK[73]=MYU_BOT+"651";LINK[74]=MYU_BOT+"652";LINK[65]=MYU_BOT+"653";LINK[66]=MYU_BOT+"654";LINK[86]=MYU_BOT+"655";LINK[87]=MYU_BOT+"656";LINK[85]=MYU_BOT+"657";
 // Seriallar: "Ko'rish" qism tanlash oynasini ochadi (havola kerak emas)
 LINK[24]="#";LINK[25]="#";LINK[76]="#";LINK[77]=MYU_BOT+"325";
 LINK[59]="#";
@@ -1969,9 +1993,9 @@ var SER={};
 // YUK 54: 4 qism, Telegram postlari ketma-ket.
 SER[76]={seasons:[{name:"1-mavsum",eps:[319,320,321,324]}]};
 // Loki: 1-mavsum 6 qism (postlar 8,10,14,15,16,17) botga ulanadi. 1-mavsum to'liq.
-SER[24]={seasons:[{name:"1-mavsum",eps:[8,10,14,15,16,17]},{name:"2-mavsum",eps:[58,59,60,61,62,63]}]};
+SER[24]={seasons:[{name:"1-mavsum",eps:[385,386,387,388,389,390]},{name:"2-mavsum",eps:[391,392,393,394,395,396]}]};
 // Lochin va Qishki askar: 1-mavsum 6 qism (postlar 50-55)
-SER[27]={seasons:[{name:"1-mavsum",eps:[50,51,52,53,54,55]}]};
+SER[27]={seasons:[{name:"1-mavsum",eps:[405,406,407,408,409,410]}]};
 // WandaVision: 1-mavsum, 9 qism. Tugmalar Marvel_YU_bot orqali kanal postlarini yuboradi.
 // Botdagi start kodlari kanal post IDlari bilan mos: 22–30. 9-qism — FINAL.
 SER[25]={seasons:[{name:"1-mavsum",eps:[
@@ -1986,33 +2010,36 @@ SER[25]={seasons:[{name:"1-mavsum",eps:[
   ["9-qism · FINAL",30]
 ]}]};
 // Vijin (VisionQuest): 1-mavsum
-SER[51]={seasons:[{name:"1-mavsum",eps:[286,287,288,289,290,291,292,293]}]};
+SER[51]={seasons:[{name:"1-mavsum",eps:[397,398,399,400,401,402,403,404]}]};
 // Ayol Xalk (She-Hulk): 1-mavsum, 9 qism (Telegram postlari 216–224).
 SER[61]={seasons:[{name:"1-mavsum",eps:[216,217,218,219,220,221,222,223,224]}]};
 // Jazolovchi (The Punisher): 1-mavsum, 13 qism (Telegram postlari 225–237).
-SER[62]={seasons:[{name:"1-mavsum",eps:[225,226,227,228,229,230,231,232,233,234,235,236,237]}]};
+SER[62]={seasons:[{name:"1-mavsum",eps:[489,490,491,492,493,494,495,496,497,498,499,500,501]},{name:"2-mavsum",eps:[502,503,504,505,506,507,508,509,510,511,512,513,514]}]};
 // Tungi boʻri (Werewolf by Night): maxsus film (Telegram posti 238).
-// Marvel Zombilari (Marvel Zombies): 1-mavsum, 4 qism (Telegram postlari 239–242).
-SER[64]={seasons:[{name:"1-mavsum",eps:[239,240,241,242]}]};
+// Marvel Zombilari (Marvel Zombies): 1-mavsum, 4 qism (Telegram postlari 477–480).
+SER[84]={seasons:[{name:"1-mavsum",eps:[608,609,610,611]}]};
+SER[78]={seasons:[{name:"1-mavsum",eps:[481,482,483,484,485,486,487,488]}]};
+SER[79]={seasons:[{name:"1-mavsum",eps:[519,520,521,522,523,524,525,526,527,528,529,530,531,532,533,534,535,536,537,538,539,540]},{name:"2-mavsum",eps:[541,542,543,544,545,546,547,548,549,550,551,552,553,554,555,556,557,558,559,560,561,562]},{name:"3-mavsum",eps:[563,564,565,566,567,568,569,570,571,572,573,574,575,576,577,578,579,580,581,582,583,584]}]};
+SER[64]={seasons:[{name:"1-mavsum",eps:[477,478,479,480]}]};
 // Spider-Noir: 1-mavsum, 8 qism (kanal postlari 308–315)
 SER[59]={seasons:[{name:"1-mavsum",eps:[308,309,310,311,312,313,314,315]}]};
 // Maxfiy bosqin (Secret Invasion): 1-mavsum, 6 qism
-SER[41]={seasons:[{name:"1-mavsum",eps:[173,174,175,176,177,178]}]};
+SER[41]={seasons:[{name:"1-mavsum",eps:[435,436,437,438,439,440]}]};
 // What If…?: 2-mavsum (9 qism, postlar 245–253) va 3-mavsum (8 qism, postlar 254–261).
-SER[42]={seasons:[{name:"1-mavsum",eps:[294,295,296,297,298,299,300,301,302]},{name:"2-mavsum",eps:[245,246,247,248,249,250,251,252,253]},{name:"3-mavsum",eps:[254,255,256,257,258,259,260,261]}]};
+SER[42]={seasons:[{name:"1-mavsum",eps:[451,452,453,454,455,456,457,458,459]},{name:"2-mavsum",eps:[460,461,462,463,464,465,466,467,468]},{name:"3-mavsum",eps:[469,470,471,472,473,474,475,476]}]};
 // Daredevil (2015–2025): 13 qism, botdagi postlar 179–191
 SER[43]={seasons:[{name:"1-mavsum",eps:[303,304,305,306,307]}]};
-SER[46]={seasons:[{name:"1-mavsum",eps:[179,180,181,182,183,184,185,186,187,188,189,190,191]},{name:"2-mavsum",eps:[192,193,194,195,196,197,198,199,200,201,202,203,204]}]};
+SER[46]={seasons:[{name:"1-mavsum",eps:[612,613,614,615,616,617,618,619,620,621,622,623,624]},{name:"2-mavsum",eps:[625,626,627,628,629,630,631,632,633,634,635,636,637]},{name:"Qayta tugʻilish (2025) · 1-mavsum",eps:[638,639,640,641,642,643,644,645]}]};
 // Hawkeye (Lochin ko'z): 1-mavsum, Telegram qismlari
 SER[31]={seasons:[{name:"1-mavsum",eps:[161,162,163,164,165,166]}]};
 // Oy ritsari: 1-mavsum, Telegram qismlari
-SER[32]={seasons:[{name:"1-mavsum",eps:[272,273,274,275,276,277]}]};
+SER[32]={seasons:[{name:"1-mavsum",eps:[445,446,447,448,449,450]}]};
 // Ms. Marvel: 1-mavsum, Telegram qismlari
-SER[34]={seasons:[{name:"1-mavsum",eps:[167,168,169,170,171,172]}]};
+SER[34]={seasons:[{name:"1-mavsum",eps:[602,603,604,605,606,607]}]};
 // Agata hammasida aybdor: 1-mavsum, Telegram qismlari
 SER[45]={seasons:[{name:"1-mavsum",eps:[152,153,154,155,156,157,158,159,160]}]};
 // Temir yurak: 1-mavsum, yangi bo'lim
-SER[60]={seasons:[{name:"1-mavsum",eps:[146,147,148,149,150,151]}]};
+SER[60]={seasons:[{name:"1-mavsum",eps:[596,597,598,599,600,601]}]};
 
 Object.keys(SER).forEach(function(k){if(!LINK[k])LINK[k]="#"});
 var SER_BOT="https://t.me/Marvel_YU_bot?start=";
