@@ -1,10 +1,15 @@
 // Marvel YU service worker: ilova qobig'i offline ishlaydi, API/rasmlar tarmoqdan olinadi.
-const CACHE = "marvel-yu-v1";
+const CACHE = "marvel-yu-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
+  "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Bitta fayl topilmasa ham o'rnatish to'xtab qolmasligi uchun har birini alohida qo'shamiz
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", e => {
@@ -19,14 +24,21 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Sahifa: avval tarmoq (yangi versiya), yo'q bo'lsa keshdan
+  // Sahifalar: avval tarmoq (yangi versiya), yo'q bo'lsa keshdan
   if (req.mode === "navigate") {
+    const isHome = url.origin === location.origin &&
+      (url.pathname === "/" || url.pathname.endsWith("/index.html"));
     e.respondWith(
       fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put("./index.html", copy));
+        // Faqat bosh sahifani asosiy kesh sifatida saqlaymiz
+        if (isHome && res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put("./index.html", copy));
+        }
         return res;
-      }).catch(() => caches.match("./index.html"))
+      }).catch(() =>
+        caches.match(req).then(hit => hit || caches.match("./index.html"))
+      )
     );
     return;
   }
