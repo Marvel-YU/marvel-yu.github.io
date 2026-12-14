@@ -2001,23 +2001,23 @@ LINK[59]="#";
 // Qism nomini o'zgartirish kerak bo'lsa: eps:[["Maxsus qism",25],26]
 var SER={};
 // YUK 54: 4 qism, Telegram postlari ketma-ket.
-SER[76]={seasons:[{name:"1-mavsum",eps:[319,320,321,324]}]};
+SER[76]={seasons:[{name:"1-mavsum",eps:[["1-qism",804],["2-qism",805],["3-qism",808],["4-qism",806],["5-qism · Tez orada","soon"]]}]};
 // Loki: 1-mavsum 6 qism (postlar 8,10,14,15,16,17) botga ulanadi. 1-mavsum to'liq.
 SER[24]={seasons:[{name:"1-mavsum",eps:[385,386,387,388,389,390]},{name:"2-mavsum",eps:[391,392,393,394,395,396]}]};
 // Lochin va Qishki askar: 1-mavsum 6 qism (postlar 50-55)
 SER[27]={seasons:[{name:"1-mavsum",eps:[405,406,407,408,409,410]}]};
 // WandaVision: 1-mavsum, 9 qism. Tugmalar Marvel_YU_bot orqali kanal postlarini yuboradi.
-// Botdagi start kodlari kanal post IDlari bilan mos: 22–30. 9-qism — FINAL.
+// Botdagi start kodlari kanal post IDlari bilan mos: 795–803. 9-qism — FINAL.
 SER[25]={seasons:[{name:"1-mavsum",eps:[
-  ["1-qism",19],
-  ["2-qism",20],
-  ["3-qism",21],
-  ["4-qism",25],
-  ["5-qism",26],
-  ["6-qism",27],
-  ["7-qism",28],
-  ["8-qism",29],
-  ["9-qism · FINAL",30]
+  ["1-qism",795],
+  ["2-qism",796],
+  ["3-qism",797],
+  ["4-qism",798],
+  ["5-qism",799],
+  ["6-qism",800],
+  ["7-qism",801],
+  ["8-qism",802],
+  ["9-qism · FINAL",803]
 ]}]};
 // Vijin (VisionQuest): 1-mavsum
 SER[51]={seasons:[{name:"1-mavsum",eps:[397,398,399,400,401,402,403,404]}]};
@@ -2123,7 +2123,7 @@ function renderSeries(){
   if(!eps.length){box.innerHTML='<div class="cat-empty">Hozircha qismlar mavjud emas</div>';return}
   eps.forEach(function(e,k){
     var named=Array.isArray(e),post=named?e[1]:e,label=named?e[0]:(k+1)+"-qism";
-    var a=document.createElement("a");a.className="cat-ep";a.href=/^https?:\/\//.test(String(post))?post:SER_BOT+post;a.target="_blank";a.rel="noopener";
+    var a=document.createElement("a");a.className="cat-ep";a.href=/^https?:\/\//.test(String(post))?post:SER_BOT+post;a.target="_blank";a.rel="noopener";if(String(post)==="soon"){a.removeAttribute("href");a.removeAttribute("target");a.style.opacity=".55";a.style.pointerEvents="none";a.setAttribute("aria-disabled","true")}
     var em=document.createElement("em");if(named)em.innerHTML=SER_PLAY;else em.textContent=String(k+1);
     var b=document.createElement("b");b.textContent=label;
     var i=document.createElement("i");i.textContent="›";
@@ -3570,7 +3570,7 @@ function renderEps(id,src){
   if(!eps.length){w.innerHTML='<div class="mv-empty">Hozircha qismlar mavjud emas</div>';box.appendChild(w);return}
   eps.forEach(function(e,k){
     var named=Array.isArray(e),post=named?e[1]:e,label=named?e[0]:(k+1)+"-qism";
-    var a=document.createElement("a");a.className="mv-ep";a.href=epHref(post);a.target="_blank";a.rel="noopener";
+    var a=document.createElement("a");a.className="mv-ep";a.href=epHref(post);a.target="_blank";a.rel="noopener";if(String(post)==="soon"){a.removeAttribute("href");a.removeAttribute("target");a.style.opacity=".55";a.style.pointerEvents="none";a.setAttribute("aria-disabled","true")}
     a.addEventListener("click",function(){try{track("watch",id)}catch(x){}});
     var em=document.createElement("em");if(named)em.innerHTML=PLAY;else em.textContent=String(k+1);
     var b=document.createElement("b");b.textContent=label;
