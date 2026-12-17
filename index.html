@@ -1951,7 +1951,7 @@ var LN=51;
    Yangi film qo‘shilganda uning id raqami shu ro‘yxatning ENG BOSHIGA yoziladi (eng yangi partiya birinchi). */
 var HOME_FIRST=[89,88,84,79,78,85,86,87,80,81,82,83,76,77,58,67,68,75,57,44,51,69,70,52,71,72,73,74,65,66];
 var MO=["yan","fev","mar","apr","may","iyun","iyul","avg","sen","okt","noy","dek"];
-var F=[["Avengers: Doomsday","Qasoskorlar: Qiyomat kuni",2026,11,18],["Avengers: Secret Wars","Qasoskorlar: Maxfiy urushlar",2027,11,17]];
+var F=[["Avengers: Doomsday","Qasoskorlar: Qiyomat kuni",2027,0,7],["Avengers: Secret Wars","Qasoskorlar: Maxfiy urushlar",2027,11,17]];
 var NEWS=[
  [
   "MovieGo ilovasi endi saytimizda!",
@@ -2485,7 +2485,7 @@ var nx=document.getElementById("next");
 if(up.length){var u=up[0],n=days(u);nx.innerHTML='<div class="num"></div><div><h3></h3><p></p></div>';nx.children[0].innerHTML=n+"<small>kun qoldi</small>";nx.children[1].children[0].textContent=u[1];nx.children[1].children[1].textContent="Keyingi premyera: "+u[4]+"-"+MO[u[3]]+" "+u[2]}
 else{nx.style.display="none"}
 if(up.length&&up[0][0]==="Avengers: Doomsday"){nx.classList.add("dm","clk");
-nx.innerHTML='<div class="dm-k">Qiyomat kunigacha</div><h3></h3><div class="dm-grid"><div class="dm-b"><b id="dmD">0</b><span>KUN</span></div><div class="dm-b"><b id="dmH">0</b><span>SOAT</span></div><div class="dm-b"><b id="dmM">0</b><span>DAQ</span></div><div class="dm-b"><b id="dmS">0</b><span>SON</span></div></div><p class="dm-d">Premyera <em></em></p><p class="doom-cta">Doomsdaydan oldin nimalarni koʻrish kerak? <b>›</b></p>';
+nx.innerHTML='<div class="dm-k">Qiyomat kunigacha</div><h3></h3><div class="dm-grid"><div class="dm-b"><b id="dmD">0</b><span>KUN</span></div><div class="dm-b"><b id="dmH">0</b><span>SOAT</span></div><div class="dm-b"><b id="dmM">0</b><span>DAQ</span></div><div class="dm-b"><b id="dmS">0</b><span>SON</span></div></div><p class="dm-d">Premyera <em></em><br>Oʻzbekistonda</p><p class="doom-cta">Doomsdaydan oldin nimalarni koʻrish kerak? <b>›</b></p>';
 nx.querySelector("h3").textContent=u[1];nx.querySelector(".dm-d em").textContent=u[4]+"-"+MO[u[3]]+" "+u[2];
 (function(){var T=new Date(u[2],u[3],u[4],0,0,0).getTime();function tk(){var d=Math.max(0,T-Date.now()),g=function(i,v){var e=document.getElementById(i);if(e)e.textContent=v};g("dmD",Math.floor(d/864e5));g("dmH",Math.floor(d%864e5/36e5));g("dmM",Math.floor(d%36e5/6e4));g("dmS",Math.floor(d%6e4/1e3))}tk();setInterval(tk,1000)})();
 nx.setAttribute("role","button");nx.tabIndex=0;nx.onclick=function(){openDoom()};nx.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDoom()}}}
@@ -3614,6 +3614,27 @@ function sourceNotice(box,name){
   var n=document.createElement("span");n.className="source-notice";
   n.textContent=name+" havolasi yoʻq";box.appendChild(n);
 }
+/* Sifat tanlash: 89 = Avengers: Doomsday (chapda 720P, o'ngda 1080P) */
+var QUALITY={89:[["720P",MYU_BOT+"841"],["1080P",MYU_BOT+"842"]]};
+function qualityPick(id){
+  var q=QUALITY[id];if(!q)return;
+  var old=document.getElementById("qpOv");if(old)old.remove();
+  var o=document.createElement("div");o.id="qpOv";o.className="qp-ov";
+  o.innerHTML='<div class="qp-sheet" role="dialog" aria-modal="true" aria-label="Sifatni tanlang"><h3>Sifatni tanlang</h3><div class="qp-row"></div><button type="button" class="qp-x">Bekor qilish</button></div>';
+  var row=o.querySelector(".qp-row");
+  q.forEach(function(it){
+    var b=document.createElement("button");b.type="button";b.className="qp-btn";
+    b.innerHTML="<b>"+it[0]+"</b><span>"+(it[0]==="1080P"?"Full HD":"HD")+"</span>";
+    b.onclick=function(){close();myuOpen(it[1]);try{track("watch",id)}catch(e){}};
+    row.appendChild(b);
+  });
+  function close(){o.remove();document.removeEventListener("keydown",key,true)}
+  function key(e){if(e.key==="Escape"){e.stopPropagation();close()}}
+  o.addEventListener("click",function(e){if(e.target===o)close()});
+  o.querySelector(".qp-x").onclick=close;
+  document.addEventListener("keydown",key,true);
+  document.body.appendChild(o);
+}
 function epHref(post){var t=String(post);return /^https?:\/\//.test(t)?t:SER_BOT+t}
 function renderEps(id,src){
   var box=$(".mv-panel"),eps=(src.seasons&&src.seasons[mvSeason]||{}).eps||[];
@@ -3823,6 +3844,7 @@ function open(id,preferredSource){
     playOne.onclick=function(){
       var current=src.filter(function(s){return s.k===mvSrc&&s.available&&s.url})[0];
       if(!current){sourceNotice(srcBox,(src.filter(function(s){return s.k===mvSrc})[0]||{n:"Tanlangan manba"}).n);return}
+      if(QUALITY[id]&&current.k==="tg"){qualityPick(id);return}
       myuOpen(current.url);try{track("watch",id)}catch(e){}
     };
     acts.appendChild(playOne);
@@ -3857,6 +3879,17 @@ document.addEventListener("click",function(e){
 })();
 </script>
 
+<style id="quality-picker">
+.qp-ov{position:fixed;inset:0;z-index:2147483200;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.qp-sheet{width:100%;max-width:420px;background:#17171a;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.qp-sheet h3{margin:0 0 14px;text-align:center;font-size:17px;font-weight:700}
+.qp-row{display:flex;gap:12px}
+.qp-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#222226;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qp-btn b{font-size:22px;font-weight:800;letter-spacing:.3px}
+.qp-btn span{font-size:12px;color:#a9a9b2}
+.qp-btn:active{transform:scale(.97)}
+.qp-x{display:block;width:100%;margin-top:12px;padding:12px;border:0;background:transparent;color:#a9a9b2;font:inherit;font-size:14px;cursor:pointer}
+</style>
 <style id="compact-watch-fix">
 /* Ixcham Ko'rish tugmasi: barcha xronologiya va tavsiya kartalarida */
 .it .entry.pcard .pa button.w,
