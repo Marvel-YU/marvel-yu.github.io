@@ -1322,7 +1322,7 @@ nav button b svg{width:26px!important;height:26px!important}
 /* Poster tezligi: kesh/seed bo‘yicha bosh sahifa posterlarini sahifa yuklanishidan oldin yuklashni boshlaydi */
 window.TMDB_SEED={};
 (function(){try{
-var H={1:"Captain America: The First Avenger",24:"Loki",42:"What If…?",51:"VisionQuest",59:"Spider-Noir",60:"Ironheart",61:"She-Hulk: Attorney at Law",62:"The Punisher",63:"Werewolf by Night",64:"Marvel Zombies",78:"Wonder Man",79:"Agents of S.H.I.E.L.D.",84:"Eyes of Wakanda",88:"Breaking Bad",90:"Marvel's Daredevil",23:"Avengers: Endgame"};
+var H={1:"Captain America: The First Avenger",24:"Loki",42:"What If…?",51:"VisionQuest",59:"Spider-Noir",60:"Ironheart",61:"She-Hulk: Attorney at Law",62:"The Punisher",63:"Werewolf by Night",64:"Marvel Zombies",78:"Wonder Man",79:"Agents of S.H.I.E.L.D.",84:"Eyes of Wakanda",88:"Breaking Bad",90:"Marvel's Daredevil",91:"I Am Groot",23:"Avengers: Endgame"};
 var c={};try{c=JSON.parse(localStorage.getItem("myu-tmdb2")||"{}")}catch(e){}
 function pre(u){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=u;l.referrerPolicy="no-referrer";document.head.appendChild(l)}
 for(var id in H){var p=c[H[id]]||window.TMDB_SEED[H[id]];if(p)pre("https://image.tmdb.org/t/p/"+(id==="23"?"w780":"w342")+p);if(id==="23"&&p)pre("https://image.tmdb.org/t/p/w342"+p)}
@@ -1946,11 +1946,12 @@ L.push(["Spider-Man: Across the Spider-Verse","Oʻrgimchak-Odam: Olamlar Aro 2",
 L.push(["Breaking Bad","Mashaqqatlar Sari","2008–2013","s"]);
 L.push(["Avengers: Doomsday","Qasoskorlar: Qiyomat kuni","2026","f"]); // ID 89
 L.push(["Marvel's Daredevil","Daredevil","2015–2018","s"]); // ID 90
+L.push(["I Am Groot","Men Grutman","2022","s",null,"anim"]); // ID 91
 L[83][5]="anim";L[85][5]="anim";L[86][5]="anim"; // animatsion filmlar: Oʻrgimchak Olami, Olamlar Aro
 var LN=51;
 /* QOIDA (sayt egasi talabi): bosh sahifadagi "Filmlar" qatorida YANGI qo‘shilgan filmlar har doim BOSHIDA turadi.
    Yangi film qo‘shilganda uning id raqami shu ro‘yxatning ENG BOSHIGA yoziladi (eng yangi partiya birinchi). */
-var HOME_FIRST=[90,89,88,84,79,78,85,86,87,80,81,82,83,76,77,58,67,68,75,57,44,51,69,70,52,71,72,73,74,65,66];
+var HOME_FIRST=[91,90,89,88,84,79,78,85,86,87,80,81,82,83,76,77,58,67,68,75,57,44,51,69,70,52,71,72,73,74,65,66];
 var MO=["yan","fev","mar","apr","may","iyun","iyul","avg","sen","okt","noy","dek"];
 var F=[["Avengers: Doomsday","Qasoskorlar: Qiyomat kuni",2027,0,7],["Avengers: Secret Wars","Qasoskorlar: Maxfiy urushlar",2027,11,17]];
 var NEWS=[
@@ -2007,7 +2008,7 @@ LINK[54]=MYU_BOT+"585";LINK[55]=MYU_BOT+"586";LINK[80]=MYU_BOT+"593";LINK[81]=MY
 // Sony/Marvel filmlari (Morbius, Venom, Spider-Man, Kraven, Spider-Verse): postlar 646–657
 LINK[71]=MYU_BOT+"646";LINK[67]=MYU_BOT+"647";LINK[68]=MYU_BOT+"648";LINK[75]=MYU_BOT+"649";LINK[72]=MYU_BOT+"650";LINK[73]=MYU_BOT+"651";LINK[74]=MYU_BOT+"652";LINK[65]=MYU_BOT+"653";LINK[66]=MYU_BOT+"654";LINK[86]=MYU_BOT+"655";LINK[87]=MYU_BOT+"656";LINK[85]=MYU_BOT+"657";
 // Seriallar: "Ko'rish" qism tanlash oynasini ochadi (havola kerak emas)
-LINK[24]="#";LINK[25]="#";LINK[76]="#";LINK[77]=MYU_BOT+"834";LINK[89]=MYU_BOT+"841";
+LINK[24]="#";LINK[25]="#";LINK[76]="#";LINK[77]=MYU_BOT+"834";LINK[89]=MYU_BOT+"856";
 LINK[59]="#";
 // ===== Seriallar: "Koʻrish" bosilsa fasl/qismlar oynasi ochiladi =====
 // Har bir qism uchun kanaldagi POST RAQAMI yoziladi (qism tartibi = royxat tartibi).
@@ -2054,6 +2055,7 @@ SER[42]={seasons:[{name:"1-fasl",eps:[451,452,453,454,455,456,457,458,459]},{nam
 // Daredevil (2015–2025): 13 qism, botdagi postlar 179–191
 SER[43]={seasons:[{name:"1-fasl",eps:[721,722,723,724,725]}]};
 SER[46]={seasons:[{name:"1-fasl (2025)",eps:[638,639,640,641,642,643,644,645]}]};
+SER[91]={seasons:[{name:"1-fasl",eps:[857,858,859,860,861]}]};
 SER[90]={seasons:[{name:"1-fasl (2015)",eps:[612,613,614,615,616,617,618,619,620,621,622,623,624]},{name:"2-fasl (2016)",eps:[625,626,627,628,629,630,631,632,633,634,635,636,637]},{name:"3-fasl (2018)",eps:[843,844,845,846,847,848,849,850,851,852,853,854,855]}]};
 // Hawkeye (Lochin ko'z): 1-fasl, Telegram qismlari
 SER[31]={seasons:[{name:"1-fasl",eps:[695,696,697,698,699,700]}]};
@@ -2615,7 +2617,7 @@ var searchResults=document.getElementById("searchResults");
 function normalizeSearch(value){
   return String(value||"").toLocaleLowerCase("uz").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[ʻʼ‘’`']/g,"").replace(/x/g,"h").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 }
-var SEARCH_EXTRA={"Venom: The Last Dance":"venom 3 oxirgi raqs last dance tom hardy","Hawkeye":"xoukey hawkeye lochin koz clint barton","Venom":"venom veno tom hardy","Venom: Let There Be Carnage":"venom 2 karnaj carnage tom hardy","Logan":"logan loygan vulverin xyu jekman","The Wolverine":"wolverine vulverin rosomaha rosomaxa xyu jekman","Morbius":"morbius morbiyus jared leto","Spider-Man":"spider man spiderman orgimchak odam toby maguire","Spider-Man 2":"spider man 2 spiderman orgimchak odam toby maguire","Spider-Man 3":"spider man 3 spiderman orgimchak odam toby maguire","The Amazing Spider-Man":"amazing spider man spiderman andrew garfield orgimchak odam","The Amazing Spider-Man 2":"amazing spider man 2 spiderman andrew garfield orgimchak odam 2","Loki":"season 1 season 2 1-mavsum 2-mavsum 1 mavsum 2 mavsum 1-fasl 2-fasl 1 fasl 2 fasl","Marvel's Daredevil":"daredevil dardevil dayrdevil mardonavor charlie cox netflix season 1 season 2 season 3 1-fasl 2-fasl 3-fasl 1-mavsum 2-mavsum 3-mavsum","Daredevil: Born Again":"daredevil born again qayta tugilish season 1 1-fasl 1-mavsum"};
+var SEARCH_EXTRA={"Venom: The Last Dance":"venom 3 oxirgi raqs last dance tom hardy","Hawkeye":"xoukey hawkeye lochin koz clint barton","Venom":"venom veno tom hardy","Venom: Let There Be Carnage":"venom 2 karnaj carnage tom hardy","Logan":"logan loygan vulverin xyu jekman","The Wolverine":"wolverine vulverin rosomaha rosomaxa xyu jekman","Morbius":"morbius morbiyus jared leto","Spider-Man":"spider man spiderman orgimchak odam toby maguire","Spider-Man 2":"spider man 2 spiderman orgimchak odam toby maguire","Spider-Man 3":"spider man 3 spiderman orgimchak odam toby maguire","The Amazing Spider-Man":"amazing spider man spiderman andrew garfield orgimchak odam","The Amazing Spider-Man 2":"amazing spider man 2 spiderman andrew garfield orgimchak odam 2","Loki":"season 1 season 2 1-mavsum 2-mavsum 1 mavsum 2 mavsum 1-fasl 2-fasl 1 fasl 2 fasl","I Am Groot":"i am groot men grutman groot grut baby groot","Marvel's Daredevil":"daredevil dardevil dayrdevil mardonavor charlie cox netflix season 1 season 2 season 3 1-fasl 2-fasl 3-fasl 1-mavsum 2-mavsum 3-mavsum","Daredevil: Born Again":"daredevil born again qayta tugilish season 1 1-fasl 1-mavsum"};
 function renderSearch(){
   var q=normalizeSearch(movieSearch.value);
   searchResults.innerHTML="";
@@ -3201,7 +3203,7 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-18.2";
+var SITE_VERSION="2026-12-19.1";
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 function myuUpdate(){
   try{toast("Yangilanmoqda…")}catch(e){}
@@ -3617,7 +3619,7 @@ function sourceNotice(box,name){
   n.textContent=name+" havolasi yoʻq";box.appendChild(n);
 }
 /* Sifat tanlash: 89 = Avengers: Doomsday (chapda 720P, o'ngda 1080P) */
-var QUALITY={89:[["720P",MYU_BOT+"841"],["1080P",MYU_BOT+"842"]]};
+var QUALITY={};
 function qualityPick(id){
   var q=QUALITY[id];if(!q)return;
   var old=document.getElementById("qpOv");if(old)old.remove();
