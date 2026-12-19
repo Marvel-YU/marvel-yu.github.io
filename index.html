@@ -3203,7 +3203,7 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-19.1";
+var SITE_VERSION="2026-12-19.2";
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 function myuUpdate(){
   try{toast("Yangilanmoqda…")}catch(e){}
@@ -3618,8 +3618,8 @@ function sourceNotice(box,name){
   var n=document.createElement("span");n.className="source-notice";
   n.textContent=name+" havolasi yoʻq";box.appendChild(n);
 }
-/* Sifat tanlash: 89 = Avengers: Doomsday (chapda 720P, o'ngda 1080P) */
-var QUALITY={};
+/* Sifat tanlash: 89 = Avengers: Doomsday (chapda 720P = 842, o'ngda 1080P = 856) */
+var QUALITY={89:[["720P",MYU_BOT+"842"],["1080P",MYU_BOT+"856"]]};
 function qualityPick(id){
   var q=QUALITY[id];if(!q)return;
   var old=document.getElementById("qpOv");if(old)old.remove();
