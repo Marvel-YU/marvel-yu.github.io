@@ -3570,6 +3570,187 @@ var last=0;try{last=Number(localStorage.getItem(KEY))||0}catch(e){}
  }catch(e){}
 })();
 </script>
+<style id="kino-olamlari">
+.world-row{display:flex;gap:12px;overflow-x:auto;padding:6px max(18px,calc((100vw - 680px)/2)) 16px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.world-row::-webkit-scrollbar{display:none}
+.world-card{all:unset;box-sizing:border-box;position:relative;flex:0 0 min(82vw,340px);height:128px;display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:26px;scroll-snap-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,rgba(214,47,61,.22),rgba(26,22,24,.96) 62%);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .15s}
+.world-card:active{transform:scale(.98)}
+.world-fan{position:relative;flex:0 0 96px;height:100px}
+.world-fan img{position:absolute;top:6px;width:62px;height:92px;object-fit:cover;border-radius:12px;background:#1c1c20;box-shadow:0 6px 16px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12)}
+.world-fan img:nth-child(1){left:0;transform:rotate(-9deg);filter:brightness(.7)}
+.world-fan img:nth-child(2){left:17px;z-index:2;top:0;height:98px;width:66px}
+.world-fan img:nth-child(3){left:34px;transform:rotate(9deg);filter:brightness(.7)}
+.world-info{min-width:0}
+.world-info b{display:flex;align-items:center;gap:9px;font:800 21px/1.15 var(--bd);color:#fff}
+.wi{width:24px;height:24px;flex:none;stroke:#ff5560;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.world-info>span{display:block;margin-top:8px;color:#c9aeb0;font:600 15px/1.3 var(--bd)}
+.ser-ov.world-ov{z-index:150}
+.wo-chips{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+.wo-chips:empty{display:none}
+.wo-chips button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.08);color:#ddd;font:700 13px var(--bd);border:1px solid rgba(255,255,255,.1)}
+.wo-chips button.wo-go{background:transparent;color:#ff7b84;border-color:#c9252d}
+.wo-chips button.on{background:#c9252d;color:#fff;border-color:#c9252d}
+.wo-note{display:flex;align-items:center;gap:9px;margin:2px 0 16px;padding:11px 14px;border-radius:16px;background:rgba(201,37,45,.14);border:1px solid rgba(239,131,140,.28);color:#ffd9dc;font:700 13px/1.35 var(--bd)}
+.wo-note:empty{display:none}
+.world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+@media(min-width:700px){.world-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.wg-card{all:unset;box-sizing:border-box;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.wg-card .wg-img{position:relative;display:block;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:#1c1c20;border:1px solid rgba(255,255,255,.08);transition:transform .12s}
+.wg-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wg-card em{position:absolute;left:6px;top:6px;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font:800 9px var(--bd);font-style:normal;letter-spacing:.08em}
+.wg-card .wg-num{position:absolute;right:6px;top:6px;z-index:2;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border-radius:999px;background:#c9252d;color:#fff;font:800 13px var(--bd);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.wg-card .wg-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;color:#f3e9ea;font:700 12px/1.25 var(--bd)}
+.wg-card .wg-s{display:block;margin-top:2px;color:#a99;font:600 11px var(--bd)}
+.wg-card:active .wg-img{transform:scale(.97)}
+</style>
+<script>
+(function(){
+try{
+ if(!window.L)return;
+ var anchorRow=[].slice.call(document.querySelectorAll(".catalog-row")).pop();
+ if(!anchorRow)return;
+ function kindOf(x){return x[3]==="f"?"f":"s"}
+ /* X-Odamlar olami: xronologik tartib (ichki hikoya ketma-ketligi) */
+ var X_ORDER=[54,55,80,81,82,52,53,56,70,57,58,83,69,44];
+ var BB=88;
+ var ICONS={
+  shield:'<path d="M12 3 4.5 6v5.5c0 4.5 3.1 8 7.5 9.5 4.4-1.5 7.5-5 7.5-9.5V6z"/><path d="m12 8.5 1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z"/>',
+  dna:'<path d="M7 3c0 4 10 5 10 9s-10 5-10 9M17 3c0 4-10 5-10 9s10 5 10 9"/><path d="M8.6 7h6.8M8.6 17h6.8"/>',
+  flask:'<path d="M9.5 3h5M10.5 3v6L5 19.2a1.6 1.6 0 0 0 1.4 2.3h11.2a1.6 1.6 0 0 0 1.4-2.3L13.5 9V3"/><path d="M7.6 15h8.8"/>'
+ };
+ var all=L.map(function(x,i){return i+1});
+ var worlds=[
+  {key:"marvel",title:"Marvel olami",icon:"shield",ids:all.filter(function(id){return X_ORDER.indexOf(id)<0&&id!==BB&&id!==76&&id!==77}),fan:["Iron Man","Avengers: Endgame","Spider-Man: No Way Home"],sub:function(w){return w.ids.length+" ta film va serial  ›"}},
+  {key:"x",title:"X-Odamlar olami",icon:"dna",ids:X_ORDER.slice(),ordered:true,numbered:true,fan:["X-Men","X-Men: Days of Future Past","Logan"],note:"Xronologik tartib: raqamlar koʻrish ketma-ketligini bildiradi",sub:function(w){return w.ids.length+" ta film · xronologik tartib  ›"}},
+  {key:"bb",title:"Mashaqqatlar Sari",icon:"flask",seasons:true,ids:[BB],sub:function(){var n=(window.SER&&SER[BB]&&SER[BB].seasons||[]).length||5;return n+" ta mavsum  ›"}}
+ ];
+ function idByName(n,pool){for(var i=0;i<pool.length;i++){if(L[pool[i]-1][0]===n)return pool[i]}return pool[0]}
+ function order(ids){
+  var first=(typeof HOME_FIRST!=="undefined"?HOME_FIRST:[]).filter(function(v){return ids.indexOf(v)>-1});
+  return first.concat(ids.filter(function(v){return first.indexOf(v)<0}));
+ }
+ function loadInto(im,x){
+  var id=L.indexOf(x)+1;
+  function ok(){im.style.visibility="visible"}
+  if(typeof CUSTOM_POSTER!=="undefined"&&CUSTOM_POSTER[id]){im.onload=ok;im.src=CUSTOM_POSTER[id];return}
+  if(!window.loadPoster)return;
+  loadPoster(null,x,function(path){im.onload=ok;im.onerror=function(){im.style.display="none"};im.src="https://image.tmdb.org/t/p/w342"+path});
+ }
+ /* Mavsum posteri (TMDB), topilmasa serial posteri */
+ function seasonPoster(n,done){
+  var cache={};try{cache=JSON.parse(localStorage.getItem("myu-bbseasons")||"{}")}catch(e){}
+  if(cache["s"+n]){done(cache["s"+n]);return}
+  function fb(){if(window.loadPoster)loadPoster(null,L[BB-1],done)}
+  try{
+   if(typeof tmdbGet==="function"&&typeof TMDB_KEY!=="undefined"&&TMDB_KEY){
+    tmdbGet("/tv/1396/season/"+n).then(function(r){
+     if(r&&r.poster_path){cache["s"+n]=r.poster_path;try{localStorage.setItem("myu-bbseasons",JSON.stringify(cache))}catch(e){}done(r.poster_path)}else fb()
+    }).catch(fb);return;
+   }
+  }catch(e){}
+  fb();
+ }
+ function seasonLoad(im,n){
+  seasonPoster(n,function(path){im.onload=function(){im.style.visibility="visible"};im.onerror=function(){im.style.display="none"};im.src="https://image.tmdb.org/t/p/w342"+path});
+ }
+ var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target._go()})},{rootMargin:"300px"}):null;
+ function lazy(im,fn){im._go=fn;if(io)io.observe(im);else fn()}
+ function img(id){
+  var im=document.createElement("img");im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.style.visibility="hidden";
+  lazy(im,function(){loadInto(im,L[id-1])});return im;
+ }
+ function simg(n){
+  var im=document.createElement("img");im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.style.visibility="hidden";
+  lazy(im,function(){seasonLoad(im,n)});return im;
+ }
+ /* Bosh sahifadagi bo'lim */
+ var head=document.createElement("div");head.className="featured-heading";head.innerHTML='<div><b>Kategoriyalar</b><span class="catalog-count">Olamlar va alohida toʻplamlar</span></div>';
+ var row=document.createElement("div");row.className="world-row";row.setAttribute("aria-label","Kategoriyalar");
+ anchorRow.parentNode.insertBefore(head,anchorRow.nextSibling);
+ anchorRow.parentNode.insertBefore(row,head.nextSibling);
+ worlds.forEach(function(w){
+  var b=document.createElement("button");b.type="button";b.className="world-card";
+  var fan=document.createElement("div");fan.className="world-fan";
+  if(w.seasons){[1,3,5].forEach(function(n){fan.appendChild(simg(n))})}
+  else w.fan.forEach(function(n){fan.appendChild(img(idByName(n,w.ids)))});
+  var info=document.createElement("div");info.className="world-info";
+  info.innerHTML='<b></b><span></span>';
+  info.children[0].innerHTML='<svg class="wi" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[w.icon]+'</svg><span></span>';
+  info.children[0].lastChild.textContent=w.title;
+  info.children[1].textContent=w.sub(w);
+  b.setAttribute("aria-label",w.title+" — "+info.children[1].textContent.replace(/\s*›$/,""));
+  b.append(fan,info);b.onclick=function(){openWorld(w)};row.appendChild(b);
+ });
+ /* Kategoriya sahifasi */
+ var ov=null,cur=null,filter="all";
+ function render(){
+  var g=ov.querySelector(".world-grid");g.innerHTML="";
+  if(cur.seasons){
+   var ss=(window.SER&&SER[BB]&&SER[BB].seasons)||[];
+   ss.forEach(function(se,i){
+    var c=document.createElement("button");c.type="button";c.className="wg-card";c.setAttribute("aria-label","Mashaqqatlar Sari — "+se.name);
+    var w=document.createElement("span");w.className="wg-img";
+    var e=document.createElement("em");e.textContent="SERIAL";
+    w.append(simg(i+1),e);
+    var t=document.createElement("span");t.className="wg-t";t.textContent=se.name;
+    var sb=document.createElement("span");sb.className="wg-s";sb.textContent=(se.eps||[]).length+" ta qism";
+    c.append(w,t,sb);c.onclick=function(){if(window.openMovie)window.openMovie(BB,undefined,i)};
+    g.appendChild(c);
+   });
+   return;
+  }
+  var ids=cur.ordered?cur.ids.slice():order(cur.ids);
+  ids=ids.filter(function(id){return filter==="all"||kindOf(L[id-1])===filter});
+  ids.forEach(function(id,k){
+   var x=L[id-1],f=kindOf(x)==="f";
+   var c=document.createElement("button");c.type="button";c.className="wg-card";c.setAttribute("aria-label",(cur.numbered?(k+1)+". ":"")+x[1]);
+   var w=document.createElement("span");w.className="wg-img";
+   var e=document.createElement("em");e.textContent=f?"FILM":"SERIAL";
+   w.append(img(id),e);
+   if(cur.numbered){var n=document.createElement("b");n.className="wg-num";n.textContent=String(k+1);w.appendChild(n)}
+   var t=document.createElement("span");t.className="wg-t";t.textContent=x[1];
+   c.append(w,t);c.onclick=function(){if(window.openMovie)window.openMovie(id)};
+   g.appendChild(c);
+  });
+ }
+ function openWorld(w){
+  cur=w;filter="all";
+  if(!ov){
+   ov=document.createElement("div");ov.className="ser-ov world-ov";ov.hidden=true;
+   ov.innerHTML='<div class="top"><div class="cat-head"><button class="cat-back" type="button" aria-label="Orqaga">‹</button><div><h1></h1><p></p></div></div></div><div class="pg"><div class="wo-note"></div><div class="wo-chips"></div><div class="world-grid"></div></div>';
+   document.body.appendChild(ov);
+   ov.querySelector(".cat-back").onclick=closeWorld;
+   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov&&!ov.hidden&&!document.querySelector(".mv-ov:not([hidden])"))closeWorld()});
+  }
+  ov.querySelector("h1").textContent=cur.title;
+  var ch=ov.querySelector(".wo-chips");ch.innerHTML="";
+  ov.querySelector(".wo-note").textContent=cur.note||"";
+  if(cur.seasons){
+   var n=((window.SER&&SER[BB]&&SER[BB].seasons)||[]).length;
+   ov.querySelector(".cat-head p").textContent="Breaking Bad · "+n+" ta mavsum";
+  }else{
+   var nf=cur.ids.filter(function(id){return kindOf(L[id-1])==="f"}).length,ns=cur.ids.length-nf;
+   ov.querySelector(".cat-head p").textContent=cur.ids.length+(cur.numbered?" ta film":" ta film va serial");
+   if(!cur.ordered)[["all","Hammasi · "+cur.ids.length],["f","Filmlar · "+nf],["s","Seriallar · "+ns]].forEach(function(a){
+    if((a[0]==="f"&&!nf)||(a[0]==="s"&&!ns))return;
+    var b=document.createElement("button");b.type="button";b.textContent=a[1];if(a[0]==="all")b.className="on";
+    b.onclick=function(){filter=a[0];[].forEach.call(ch.children,function(x){x.classList.toggle("on",x===b)});render();ov.scrollTop=0};
+    ch.appendChild(b);
+   });
+   if(cur.key==="marvel"){
+    var gb=document.createElement("button");gb.type="button";gb.className="wo-go";
+    gb.textContent="Xronologik tartib · "+(typeof LN!=="undefined"?LN:51)+"  ›";
+    gb.onclick=function(){closeWorld();if(typeof go==="function")go(1);else{var t=document.querySelector('[data-go="1"]');if(t)t.click()}};
+    ch.appendChild(gb);
+   }
+  }
+  render();
+  ov.hidden=false;document.body.style.overflow="hidden";ov.scrollTop=0;
+ }
+ function closeWorld(){if(ov)ov.hidden=true;document.body.style.overflow=""}
+}catch(e){}
+})();
+</script>
 <script>
 (function(){
 try{
@@ -3744,10 +3925,10 @@ function reviews(id){
   }
   load();
 }
-function open(id,preferredSource){
+function open(id,preferredSource,startSeason){
   var x=L[id-1];if(!x)return;
   if(!ov)mk();
-  cur=id;favChanged=false;mvSeason=0;
+  cur=id;favChanged=false;mvSeason=(typeof startSeason==="number"&&startSeason>=0)?startSeason:0;
   $(".mv-title").textContent=x[1];
   $(".mv-orig").textContent=x[0];
   var src=sources(id),isS=x[3]==="s";
