@@ -3241,9 +3241,12 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-23.2";
+var SITE_VERSION="2026-12-23.3";
+function verNewer(a,b){var x=String(a).split(/[.\-]/).map(Number),y=String(b).split(/[.\-]/).map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
+function updSeen(v){try{if(v)localStorage.setItem("myu_upd_seen",v)}catch(e){}}
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 function myuUpdate(){
+  updSeen(window.__srvVer);
   try{toast("Yangilanmoqda…")}catch(e){}
   var jobs=[];
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
@@ -3255,13 +3258,13 @@ function myuCheckUpdate(){
   if(!/^https?:$/.test(location.protocol)||!navigator.onLine)return;
   fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
     var m=/var SITE_VERSION="([^"]+)"/.exec(t||"");
-    if(m&&m[1]!==SITE_VERSION){var p=document.getElementById("updPill");if(p&&!p.dataset.x)p.hidden=false;var v=document.getElementById("sxVer");if(v)v.textContent="Yangi versiya bor — bosing"}
+    if(m&&verNewer(m[1],SITE_VERSION)){window.__srvVer=m[1];var seen="";try{seen=localStorage.getItem("myu_upd_seen")||""}catch(e){}if(seen===m[1])return;var p=document.getElementById("updPill");if(p&&!p.dataset.x)p.hidden=false;var v=document.getElementById("sxVer");if(v)v.textContent="Yangi versiya bor — bosing"}
   }).catch(function(){})}
 (function(){
   var v=document.getElementById("sxVer");if(v)v.textContent="Eng yangi versiyani yuklash · v"+SITE_VERSION;
   document.getElementById("sxUpdate").onclick=myuUpdate;
   document.getElementById("updGo").onclick=myuUpdate;
-  document.getElementById("updX").onclick=function(){var p=document.getElementById("updPill");p.hidden=true;p.dataset.x="1"};
+  document.getElementById("updX").onclick=function(){var p=document.getElementById("updPill");p.hidden=true;p.dataset.x="1";updSeen(window.__srvVer)};
   setTimeout(myuCheckUpdate,3000);
   var last=Date.now();
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();myuCheckUpdate()}});
