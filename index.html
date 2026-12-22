@@ -3241,7 +3241,7 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-23.1";
+var SITE_VERSION="2026-12-23.2";
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 function myuUpdate(){
   try{toast("Yangilanmoqda…")}catch(e){}
@@ -3969,6 +3969,7 @@ function open(id,preferredSource,startSeason){
   cur=id;favChanged=false;mvSeason=(typeof startSeason==="number"&&startSeason>=0)?startSeason:0;
   $(".mv-title").textContent=x[1];
   $(".mv-orig").textContent=x[0];
+  var fvb=$("#mvFav");if(fvb){fvb.classList.toggle("on",!!favorites[id]);fvb.setAttribute("aria-pressed",favorites[id]?"true":"false")}
   var src=sources(id),isS=x[3]==="s";
   mvSrc=(preferredSource&&src.some(function(s){return s.k===preferredSource}))?preferredSource:(src.length?src[0].k:"");
   // rasm
