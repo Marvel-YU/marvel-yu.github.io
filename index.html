@@ -1332,7 +1332,16 @@ for(var id in H){var p=c[H[id]]||window.TMDB_SEED[H[id]];if(p)pre("https://image
 <style>.poster::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);background-size:200% 100%;animation:myuShim 1.3s linear infinite}@keyframes myuShim{from{background-position:200% 0}to{background-position:-200% 0}}</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>(function(){try{var w=window.Telegram&&Telegram.WebApp;if(!w)return;var c="#09090b";w.ready();w.expand();
+try{if(w.disableVerticalSwipes)w.disableVerticalSwipes()}catch(e){}
+
 if(w.setHeaderColor)w.setHeaderColor(c);if(w.setBackgroundColor)w.setBackgroundColor(c);if(w.setBottomBarColor)w.setBottomBarColor(c)}catch(e){}})();</script>
+<style id="overlayBleedFix">
+/* Ichki oyna ochiq bo‘lsa, orqadagi sahifa ko‘rinmaydi (scroll joyi saqlanadi) */
+body:has(>.ser-ov:not([hidden]),>.mv-ov:not([hidden]))>:is(section.tab,nav,#helpFab,#helpTip,.menu-trigger){visibility:hidden!important}
+body:has(>.mv-ov:not([hidden]))>.ser-ov{visibility:hidden}
+html:has(body>.doom-ov:not([hidden])),body:has(>.doom-ov:not([hidden])){background:#0b140e!important}
+.ser-ov,.mv-ov{overscroll-behavior:contain}
+</style>
 </head>
 <body>
 <style>
