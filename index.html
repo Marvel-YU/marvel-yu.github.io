@@ -821,6 +821,7 @@ nav button.sopen b{background:linear-gradient(145deg,#ff4650,#c81f2b)!important;
 .a2hs-sub{margin-bottom:16px!important}
 @media(prefers-reduced-motion:reduce){.g-tap,.g-add .ok{animation:none!important}.g-phone[data-s="4"] .g-ico.me{animation:none!important;transform:none}}
 </style>
+<style id="noZoomCss">#helpOverlay{box-shadow:0 0 0 100vmax #09090b}@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px!important}}</style>
 <style id="helpCss">
 #drawerInbox[hidden],.hp-badge[hidden]{display:none}
 .hp-badge{display:inline-block;margin-left:6px;min-width:18px;padding:1px 6px;border-radius:9px;background:#ef838c;color:#1a0f10;font-size:11px;font-weight:800;text-align:center}
@@ -872,6 +873,10 @@ nav button.sopen b{background:linear-gradient(145deg,#ff4650,#c81f2b)!important;
 .ac-btn{all:unset;display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border-radius:14px;background:#c9252d;color:#fff;font-weight:800;text-align:center;cursor:pointer}
 .ac-btn.ghost{background:rgba(255,255,255,.1)}.ac-btn[disabled]{opacity:.55}
 .ac-msg{display:block;min-height:16px;margin-top:8px;color:#ef838c;font-size:13px}.ac-msg.ok{color:#8fe0a7}
+.ac-forgot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%;margin-top:10px;padding:10px 4px;border:0;background:none;color:#fff;font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.ac-forgot[hidden]{display:none}.ac-forgot span{grid-column:1;font-weight:400;font-size:13px;color:#9d9da6}
+.ac-forgot i{grid-column:2;grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e23642}
+.ac-forgot svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ac-note{margin:10px 2px 0;font-size:12px;color:#9d9da6;line-height:1.45}
 
 #updPill{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:990;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:#c9252d;color:#fff;font:700 13.5px/1 -apple-system,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw}
@@ -1805,7 +1810,7 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
     <div class="sx-card"><div class="sx-t"><b>Ismingiz</b><small>Profilda ko‘rinadi</small></div>
       <div class="pf-edit"><input id="pfInput" type="text" maxlength="40" placeholder="Ismingizni yozing" autocomplete="off"><button type="button" id="pfSave">Saqlash</button></div></div>
     <div class="sx-sec">Hisob</div>
-    <div class="sx-card"><button type="button" class="sx-row" id="sxAccount"><span class="sx-t"><b id="sxAccT">Hisobni saqlash</b><small id="sxAccS">Parol qo‘ying: ma‘lumotlar yo‘qolmaydi</small></span><i>›</i></button></div>
+    <div class="sx-card"><button type="button" class="sx-row" id="sxAccount"><span class="sx-t"><b id="sxAccT">Yangi hisob yaratish</b><small id="sxAccS">Parol qo‘ying: ma‘lumotlar yo‘qolmaydi</small></span><i>›</i></button></div>
     <div class="sx-sec">Ko‘rinish</div>
     <div class="sx-card">
       <label class="sx-row"><span class="sx-t"><b>Ilova dizayni</b><small>Bezakli ko‘rinish</small></span><input id="greenSetting" class="sx-sw" type="checkbox" checked></label>
@@ -1846,15 +1851,16 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
 <div id="updPill" hidden><span>Yangi versiya bor</span><button type="button" id="updGo">Yangilash</button><button type="button" id="updX" aria-label="Yopish">✕</button></div>
 <div id="acSheet" class="sx-sheet" hidden role="dialog" aria-modal="true" aria-label="Hisob">
   <div class="sx-grab"></div>
-  <b class="sx-sh-t" id="acTitle">Hisobni saqlash</b>
-  <p class="sx-sh-p" id="acLead">Parol qo‘ysangiz, ma‘lumotlaringiz yo‘qolmaydi: sevimlilar, baholar, fikrlar va yordam yozishmalari.</p>
+  <b class="sx-sh-t" id="acTitle">Yangi hisob yaratish</b>
+  <p class="sx-sh-p" id="acLead">Hisob nomi va parol tanlang. Sevimlilar, baholar, fikrlar va yordam yozishmalari saqlanadi.</p>
   <div id="acOut">
-    <div class="ac-tabs"><button type="button" id="acTabNew" class="on">Hisobni saqlash</button><button type="button" id="acTabIn">Menda hisob bor</button></div>
+    <div class="ac-tabs"><button type="button" id="acTabNew" class="on">Yangi hisob yaratish</button><button type="button" id="acTabIn">Menda hisob bor</button></div>
     <input id="acLogin" class="ac-in" type="text" placeholder="Hisob nomi (lotin harfi, raqam)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24">
     <input id="acPass" class="ac-in" type="password" placeholder="Parol (kamida 8 ta, 1 ta raqam)" autocomplete="current-password" maxlength="72">
     <small id="acMsg" class="ac-msg"></small>
-    <button type="button" id="acGo" class="ac-btn">Saqlash</button>
-    <p class="ac-note">Parol kamida 8 ta belgi bo‘lsin va ichida kamida 1 ta raqam bo‘lsin (masalan: anvar2026). Hisob ochish majburiy emas — u faqat ma‘lumotlaringizni saqlash va noqulayliklar bo‘lmasligi uchun. Agar hisobingiz bo‘lsa, «Menda hisob bor» bo‘limiga bosing. Parolni unutsangiz, hisobni tiklab bo‘lmaydi. Boshqa joyda ishlatmaydigan oddiy parol tanlang.</p>
+    <button type="button" id="acGo" class="ac-btn">Hisob yaratish</button>
+    <button type="button" id="acForgot" class="ac-forgot" hidden>Parolni unutdingizmi?<span>Yordam bo‘limiga murojaat qiling</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="12.5" width="4" height="6.5" rx="1.8"/><rect x="17" y="12.5" width="4" height="6.5" rx="1.8"/></svg></i></button>
+    <p class="ac-note" id="acNote">Parol kamida 8 ta belgi va 1 ta raqamdan iborat bo‘lsin (masalan: anvar2026). Hisob ochish majburiy emas. Boshqa joyda ishlatmaydigan parol tanlang.</p>
   </div>
   <div id="acIn" hidden>
     <div class="sx-ab"><div><b id="acWho">Hisob</b><small>Ma‘lumotlar avtomatik saqlanib boriladi.</small></div></div>
@@ -2869,7 +2875,7 @@ function helpOpen(profile){
   OWN_TH=null;hEl("helpBar").hidden=false;hEl("helpText").placeholder="Savolingizni yozing...";ownerHdr("Yordam",null);
   if(INB_PASS){ownerList();return}
   helpLoad(true)}
-function helpClose(){ownerLock();hEl("helpOverlay").hidden=true;hEl("helpFab").hidden=false;document.body.style.overflow=""}
+function helpClose(){hEl("helpOverlay").style.zIndex="";ownerLock();hEl("helpOverlay").hidden=true;hEl("helpFab").hidden=false;document.body.style.overflow=""}
 function helpSend(){
   if(INB_PASS&&OWN_TH){ownerSend();return}
   var msg=hEl("helpMsg"),box=hEl("helpText"),txt=box.value.trim(),btn=hEl("helpSend");
@@ -2882,6 +2888,16 @@ function helpSend(){
     else if(d&&d.status==="rate")msg.textContent="Juda tez-tez yubordingiz. Birozdan keyin urinib ko‘ring.";
     else msg.textContent="Yuborilmadi. Qayta urinib ko‘ring."
   }).catch(function(e){btn.disabled=false;var m=String(e&&e.message||"");msg.textContent=/HTTP \d+/.test(m)?"Yuborilmadi ("+m.replace("HTTP ","xato ")+"). Keyinroq urinib ko‘ring.":"Yuborilmadi. Internetni tekshiring."})}
+/* Klaviatura chiqqanda chat ko‘rinib turgan joyga moslashadi */
+(function(){var v=window.visualViewport;if(!v)return;
+  var o=hEl("helpOverlay");
+  function fit(){
+    if(o.hidden||v.scale>1.01||window.innerHeight-v.height<120){o.style.top=o.style.height=o.style.bottom=o.style.paddingBottom="";return}
+    o.style.top=v.offsetTop+"px";o.style.height=v.height+"px";o.style.bottom="auto";o.style.paddingBottom="0px";
+    var t=hEl("helpThread");if(!t.classList.contains("ow-mode"))t.scrollTop=t.scrollHeight}
+  v.addEventListener("resize",fit);v.addEventListener("scroll",fit);
+  o.addEventListener("focusin",function(){setTimeout(fit,300)});
+  o.addEventListener("focusout",function(){setTimeout(fit,300)})})();
 hEl("helpFab").onclick=function(){helpOpen(false)};
 hEl("helpTip").onclick=function(){helpOpen(false)};
 hEl("helpClose").onclick=function(){if(INB_PASS&&OWN_TH){OWN_TH=null;ownerList()}else helpClose()};
@@ -2920,9 +2936,42 @@ function ownerFillCard(card,t,msgs){
   var qs=ownerQs(msgs),last=qs.slice(-2);
   card.querySelector(".ow-body").textContent=last.length?last.map(function(m){return m.body}).join("\n\n"):String(t.last_body||"");
   if(qs.length)card.querySelector(".ow-top small").textContent=hTime(qs[qs.length-1].created_at)}
+/* ----- Egasi: parol tiklash ----- */
+function pwResetBtn(){var b=document.createElement("button");b.type="button";b.className="st-btn";b.textContent="Parol tiklash";b.style.margin="10px 14px";b.onclick=pwResetOpen;return b}
+function pwResetOpen(){
+  var code=INB_PASS;if(!code)return;
+  function el(tag,text,css){var e=document.createElement(tag);if(text)e.textContent=text;if(css)e.style.cssText=css;return e}
+  var ov=el("div","","position:fixed;inset:0;z-index:990;overflow-y:auto;background:#09090b;color:#fff;font-family:-apple-system,system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 40px");
+  var x=el("button","Yopish");x.type="button";x.className="st-btn";x.onclick=function(){ov.remove()};
+  var q=el("input","","display:block;box-sizing:border-box;width:100%;margin:10px 0;padding:12px;border-radius:12px;border:1px solid #34343a;background:#141417;color:#fff;font-size:16px");
+  q.placeholder="Ism yoki hisob nomi";
+  var go=el("button","Qidirish");go.type="button";go.className="st-btn";
+  var out=el("div");
+  function fail(d){out.textContent=d&&d.status==="locked"?"Juda ko‘p xato urinish. 10 daqiqadan keyin urinib ko‘ring.":"Bajarilmadi. Internet va admin kodini tekshiring."}
+  function find(){
+    out.textContent="Qidirilmoqda…";
+    sb("rpc/admin_find_accounts",{p_pass:code,p_query:q.value.trim()}).then(function(d){
+      if(!d||!d.ok){fail(d);return}
+      out.textContent=d.accounts.length?"":"Bunday hisob topilmadi.";
+      d.accounts.forEach(function(a){
+        var c=el("div","","margin-top:10px;padding:12px;border-radius:14px;background:#141417");
+        c.appendChild(el("b",a.name||"Ismsiz"));
+        c.appendChild(el("div","Hisob nomi: "+a.login,"margin:4px 0 8px;opacity:.75"));
+        var r=el("button","Yangi parol berish");r.type="button";r.className="st-btn";
+        var res=el("div","","margin-top:8px;font-size:17px;user-select:all;-webkit-user-select:all");
+        r.onclick=function(){
+          if(r.dataset.ok!=="1"){r.dataset.ok="1";r.textContent="Tasdiqlash: eski parol o‘chadi";return}
+          r.disabled=true;
+          sb("rpc/admin_reset_password",{p_pass:code,p_login:a.login}).then(function(n){
+            if(n&&n.ok){r.hidden=true;res.textContent="Vaqtinchalik parol: "+n.pass}else{r.disabled=false;res.textContent="Bajarilmadi."}
+          }).catch(function(){r.disabled=false;res.textContent="Internetni tekshiring."})};
+        c.appendChild(r);c.appendChild(res);out.appendChild(c)})
+    }).catch(function(){fail()})}
+  go.onclick=find;q.addEventListener("keydown",function(e){if(e.key==="Enter")find()});
+  [x,q,go,out].forEach(function(e){ov.appendChild(e)});document.body.appendChild(ov)}
 function ownerRenderList(threads){
   var box=hEl("helpThread"),st=box.scrollTop;
-  box.innerHTML="";
+  box.innerHTML="";box.appendChild(pwResetBtn());
   if(!threads||!threads.length){box.classList.remove("ow-mode");var e=document.createElement("small");e.textContent="Hozircha savol yo‘q.";box.appendChild(e);return}
   box.classList.add("ow-mode");
   var grid=document.createElement("div");grid.className="ow-grid";
@@ -2996,7 +3045,7 @@ function inbRender(threads){
     var p=document.createElement("div");p.className="mod-text";p.textContent=String(t.last_body||"").slice(0,120);
     box.appendChild(n);box.appendChild(m);box.appendChild(p);box.onclick=function(){inbOpen(t)};body.appendChild(box)});
   var row=document.createElement("div");row.className="st-row";
-  row.appendChild(inbBtn("Yangilash",inbRefresh));row.appendChild(inbBtn("Chiqish",inbLock));body.appendChild(row);
+  row.appendChild(inbBtn("Parol tiklash",pwResetOpen));row.appendChild(inbBtn("Yangilash",inbRefresh));row.appendChild(inbBtn("Chiqish",inbLock));body.appendChild(row);
   hEl("inbLogin").hidden=true;body.hidden=false}
 function inbRefresh(){
   sb("rpc/admin_support_list",{p_pass:INB_PASS}).then(function(d){if(d&&d.ok)inbRender(d.threads);else inbFail(d)}).catch(inbNet)}
@@ -3150,17 +3199,33 @@ function accSoon(){clearTimeout(accTm);accTm=setTimeout(function(){accPush(false
 function accRow(){
   var t=document.getElementById("sxAccT"),s2=document.getElementById("sxAccS");if(!t)return;
   if(ACC){t.textContent="Hisob: "+ACC.login;s2.textContent="Ma‘lumotlar avtomatik saqlanadi"}
-  else{t.textContent="Hisobni saqlash";s2.textContent="Parol qo‘ying: ma‘lumotlar yo‘qolmaydi"}}
+  else{t.textContent="Yangi hisob yaratish";s2.textContent="Parol qo‘ying: ma‘lumotlar yo‘qolmaydi"}}
 var acMode="new";
 function acMsg(id,txt,ok){var m=document.getElementById(id);m.textContent=txt||"";m.className="ac-msg"+(ok?" ok":"")}
 function acSetMode(m){
   acMode=m;
   document.getElementById("acTabNew").className=m==="new"?"on":"";
   document.getElementById("acTabIn").className=m==="login"?"on":"";
-  document.getElementById("acGo").textContent=m==="new"?"Saqlash":"Kirish";
+  document.getElementById("acGo").textContent=m==="new"?"Hisob yaratish":"Kirish";
   document.getElementById("acPass").setAttribute("autocomplete",m==="new"?"new-password":"current-password");
   document.getElementById("acPass").placeholder=m==="new"?"Parol (kamida 8 ta, 1 ta raqam)":"Parol";
+  document.getElementById("acForgot").hidden=m!=="login";
+  document.getElementById("acNote").hidden=m==="login";
   acMsg("acMsg","")}
+function acForgotGo(){
+  var ov=hEl("helpOverlay"),w=hEl("helpWelcome"),lg=document.getElementById("acLogin").value.trim();
+  ov.style.zIndex=970;w.style.zIndex=980;
+  helpOpen(false);
+  var h=w.querySelector("h3"),t=w.querySelector("p"),skip=hEl("helpWSkip"),save=hEl("helpWSave"),name=hEl("helpWName");
+  h.textContent="Parolni tiklash";
+  t.textContent="Parolni tiklash uchun hisobdagi ismingiz kerak. Shu ism orqali hisobingizni topishga yordam beramiz.";
+  save.textContent="Davom etish";skip.textContent="Bekor qilish";
+  name.placeholder="Hisobdagi ismingiz";name.value=hGetName();w.hidden=false;
+  save.onclick=function(){
+    var n=name.value.trim().slice(0,40);if(!n){name.focus();return}
+    hSetName(n);w.hidden=true;
+    hEl("helpText").value="Parolimni unutdim. Hisobdagi ismim: "+n+(lg?". Hisob nomim: "+lg:"")};
+  skip.onclick=function(){w.hidden=true;helpClose()}}
 function openAccount(mode){
   var out=document.getElementById("acOut"),inn=document.getElementById("acIn");
   if(ACC){
@@ -3171,8 +3236,8 @@ function openAccount(mode){
     document.getElementById("acNewPass").value="";acMsg("acMsg2","");
   }else{
     out.hidden=false;inn.hidden=true;
-    document.getElementById("acTitle").textContent=mode==="login"?"Hisobga kirish":"Hisobni saqlash";
-    document.getElementById("acLead").textContent=mode==="login"?"Eski hisob nomi va parolingizni yozing. Ma‘lumotlaringiz qaytadi.":"Parol qo‘ysangiz, ma‘lumotlaringiz yo‘qolmaydi: sevimlilar, baholar, fikrlar va yordam yozishmalari.";
+    document.getElementById("acTitle").textContent=mode==="login"?"Hisobga kirish":"Yangi hisob yaratish";
+    document.getElementById("acLead").textContent=mode==="login"?"Hisob nomi va parolingizni yozing. Ma‘lumotlaringiz qaytadi.":"Hisob nomi va parol tanlang. Sevimlilar, baholar, fikrlar va yordam yozishmalari saqlanadi.";
     acSetMode(mode==="login"?"login":"new");
     document.getElementById("acPass").value="";
   }
@@ -3218,6 +3283,7 @@ function acBind(){
   document.getElementById("acTabNew").onclick=function(){acSetMode("new")};
   document.getElementById("acTabIn").onclick=function(){acSetMode("login")};
   document.getElementById("acGo").onclick=acGo;
+  document.getElementById("acForgot").onclick=acForgotGo;
   document.getElementById("acPass").addEventListener("keydown",function(e){if(e.key==="Enter")acGo()});
   document.getElementById("acNow").onclick=function(){accPush(true);acMsg("acMsg2","Saqlandi.",true)};
   document.getElementById("acPassGo").onclick=function(){
