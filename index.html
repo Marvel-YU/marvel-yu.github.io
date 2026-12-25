@@ -2054,7 +2054,7 @@ LINK[54]=MYU_BOT+"585";LINK[55]=MYU_BOT+"586";LINK[80]=MYU_BOT+"593";LINK[81]=MY
 // Sony/Marvel filmlari (Morbius, Venom, Spider-Man, Kraven, Spider-Verse): postlar 646–657
 LINK[71]=MYU_BOT+"646";LINK[67]=MYU_BOT+"647";LINK[68]=MYU_BOT+"648";LINK[75]=MYU_BOT+"649";LINK[72]=MYU_BOT+"650";LINK[73]=MYU_BOT+"651";LINK[74]=MYU_BOT+"652";LINK[65]=MYU_BOT+"653";LINK[66]=MYU_BOT+"654";LINK[86]=MYU_BOT+"655";LINK[87]=MYU_BOT+"656";LINK[85]=MYU_BOT+"657";
 // Seriallar: "Ko'rish" qism tanlash oynasini ochadi (havola kerak emas)
-LINK[24]="#";LINK[25]="#";LINK[76]="#";LINK[77]=MYU_BOT+"834";LINK[89]=MYU_BOT+"856";
+LINK[24]="#";LINK[25]="#";LINK[76]="#";LINK[77]=MYU_BOT+"834";LINK[89]=MYU_BOT+"842";
 LINK[59]="#";
 // ===== Seriallar: "Koʻrish" bosilsa fasl/qismlar oynasi ochiladi =====
 // Har bir qism uchun kanaldagi POST RAQAMI yoziladi (qism tartibi = royxat tartibi).
@@ -2101,7 +2101,7 @@ SER[42]={seasons:[{name:"1-fasl",eps:[451,452,453,454,455,456,457,458,459]},{nam
 // Daredevil (2015–2025): 13 qism, botdagi postlar 179–191
 SER[43]={seasons:[{name:"1-fasl",eps:[875,876,877,878,879]}]};
 SER[46]={seasons:[{name:"1-fasl (2025)",eps:[638,639,640,641,642,643,644,645,874]},{name:"2-fasl (2026)",eps:[862,863,864,865,866,867,868,869]}]};
-SER[91]={seasons:[{name:"1-fasl",eps:[["1-qism","https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/5413987222375421712.mp4"],858,859,860,861]}]};
+SER[91]={seasons:[{name:"1-fasl",eps:[857,858,859,860,861]}]};
 SER[90]={seasons:[{name:"1-fasl (2015)",eps:[612,613,614,615,616,617,618,619,620,621,622,623,624]},{name:"2-fasl (2016)",eps:[625,626,627,628,629,630,631,632,633,634,635,636,637]},{name:"3-fasl (2018)",eps:[843,844,845,846,847,848,849,850,851,852,853,854,855]}]};
 // Hawkeye (Lochin ko'z): 1-fasl, Telegram qismlari
 SER[31]={seasons:[{name:"1-fasl",eps:[695,696,697,698,699,700]}]};
@@ -2164,11 +2164,12 @@ function renderSeries(){
   function sourceButton(name,available,active,handler){
     var b=document.createElement("button");b.type="button";b.textContent=name;b.className=active?"on":"";
     b.onclick=available?handler:function(){
-      var msg=name==="Telegram"?"Telegramda yoʻq, yaqin orada qoʻshiladi":name==="VK Video"?"VK Video havolasi yaqin orada qoʻshiladi":"MovieGo havolasi yaqin orada qoʻshiladi";
+      var msg=name==="Sayt ichida"?"Saytda koʻrish hozircha imkonsiz, tez orada qoʻshiladi":name==="Telegram"?"Telegramda yoʻq, yaqin orada qoʻshiladi":name==="VK Video"?"VK Video havolasi yaqin orada qoʻshiladi":"MovieGo havolasi yaqin orada qoʻshiladi";
       var old=sources.querySelector(".source-notice");if(old)old.remove();
       var n=document.createElement("span");n.className="source-notice";n.textContent=msg;sources.appendChild(n);
     };sources.appendChild(b);
   }
+  sourceButton("Sayt ichida",!!(window.SITE_SRC&&window.SITE_SRC[serCur]),false,function(){var sid=serCur;closeSeries();window.openMovie(sid,"site")});
   sourceButton("Telegram",hasTG,!serVK&&!serMG,function(){serVK=false;serMG=false;serS=0;renderSeries()});
   sourceButton("VK Video",hasVK,serVK,function(){serVK=true;serMG=false;serS=0;renderSeries()});
   sourceButton("MovieGo",hasMG,serMG,function(){serMG=true;serVK=false;serS=0;renderSeries()});
@@ -3934,8 +3935,14 @@ function mk(){
 }
 function close(){if(!ov||ov.hidden)return;try{stopInline()}catch(e){}ov.hidden=true;cur=0;document.body.style.overflow="";if(favChanged){favChanged=false;try{build();stat()}catch(e){}}}
 function mgNorm(a){return a.map(function(s){var e=s.eps||[];return(e.length===1&&Array.isArray(e[0]))?{name:s.name,eps:[["Tomosha qilish",e[0][1]]]}:s})}
+/* Sayt ichidagi videolar: ID:"video.mp4". Seriallar uchun: ID:[{name:"1-fasl",eps:[["1-qism","video.mp4"]]}] */
+var SITE_SRC={91:[{name:"1-fasl",eps:[["1-qism","https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/5413987222375421712.mp4"],["2-qism","site-soon"],["3-qism","site-soon"],["4-qism","site-soon"],["5-qism","site-soon"]]}],89:"https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/3248612869432468866.MP4"};
+window.SITE_SRC=SITE_SRC;
 function sources(id){
   var d=SER[id],l=LINK[id],o=[];
+  var w=SITE_SRC[id];
+  o.push(Array.isArray(w)?{k:"site",n:"Sayt ichida",seasons:w,available:true}:
+    (w?{k:"site",n:"Sayt ichida",url:w,available:true}:{k:"site",n:"Sayt ichida",available:false}));
   o.push(d&&d.seasons?{k:"tg",n:"Telegram",seasons:d.seasons,available:true}:
     (l&&l!=="#"?{k:"tg",n:"Telegram",url:l,available:true}:{k:"tg",n:"Telegram",available:false}));
   o.push(VKSER[id]?{k:"vk",n:"VK Video",seasons:VKSER[id],available:true}:
@@ -3947,28 +3954,7 @@ function sources(id){
 function sourceNotice(box,name){
   var old=box.querySelector(".source-notice");if(old)old.remove();
   var n=document.createElement("span");n.className="source-notice";
-  n.textContent=name+" havolasi yoʻq";box.appendChild(n);
-}
-/* Sifat tanlash: 89 = Avengers: Doomsday (chapda 720P = 842, o'ngda 1080P = 856) */
-var QUALITY={89:[["720P",MYU_BOT+"842"],["1080P",MYU_BOT+"872"]]};
-function qualityPick(id){
-  var q=QUALITY[id];if(!q)return;
-  var old=document.getElementById("qpOv");if(old)old.remove();
-  var o=document.createElement("div");o.id="qpOv";o.className="qp-ov";
-  o.innerHTML='<div class="qp-sheet" role="dialog" aria-modal="true" aria-label="Sifatni tanlang"><h3>Sifatni tanlang</h3><div class="qp-row"></div><button type="button" class="qp-x">Bekor qilish</button></div>';
-  var row=o.querySelector(".qp-row");
-  q.forEach(function(it){
-    var b=document.createElement("button");b.type="button";b.className="qp-btn";
-    b.innerHTML="<b>"+it[0]+"</b><span>"+(it[0]==="1080P"?"Full HD":"HD")+"</span>";
-    b.onclick=function(){close();myuOpen(it[1]);try{track("watch",id)}catch(e){}};
-    row.appendChild(b);
-  });
-  function close(){o.remove();document.removeEventListener("keydown",key,true)}
-  function key(e){if(e.key==="Escape"){e.stopPropagation();close()}}
-  o.addEventListener("click",function(e){if(e.target===o)close()});
-  o.querySelector(".qp-x").onclick=close;
-  document.addEventListener("keydown",key,true);
-  document.body.appendChild(o);
+  n.textContent=name==="Sayt ichida"?"Saytda koʻrish hozircha imkonsiz, tez orada qoʻshiladi":name+" havolasi yoʻq";box.appendChild(n);
 }
 var BD_CACHE={};
 function bdGet(x,cb){
@@ -4014,6 +4000,7 @@ function renderEps(id,src){
     var a=document.createElement("a");a.className="mv-ep";a.href=epHref(post);a.target="_blank";a.rel="noopener";
     if(/\.(mp4|webm|m3u8|mov)(\?|#|$)/i.test(String(post))){a.removeAttribute("target");a.addEventListener("click",function(ev){ev.preventDefault();playInline(String(post))})}if(String(post)==="soon"){a.removeAttribute("href");a.removeAttribute("target");a.style.opacity=".55";a.style.pointerEvents="none";a.setAttribute("aria-disabled","true")}
     a.addEventListener("click",function(){try{track("watch",id)}catch(x){}});
+    if(String(post)==="site-soon"){a.href="#";a.removeAttribute("target");a.style.opacity=".55";a.addEventListener("click",function(ev){ev.preventDefault();toast("Saytda koʻrish hozircha imkonsiz, tez orada qoʻshiladi")})}
     var em=document.createElement("em");if(named)em.innerHTML=PLAY;else em.textContent=String(k+1);
     var b=document.createElement("b");b.textContent=label;
     var i=document.createElement("i");i.textContent="›";
@@ -4118,7 +4105,7 @@ function open(id,preferredSource,startSeason){
   $(".mv-orig").textContent=x[0];
   var fvb=$("#mvFav");if(fvb){fvb.classList.toggle("on",!!favorites[id]);fvb.setAttribute("aria-pressed",favorites[id]?"true":"false")}
   var src=sources(id),isS=x[3]==="s";
-  mvSrc=(preferredSource&&src.some(function(s){return s.k===preferredSource}))?preferredSource:(src.length?src[0].k:"");
+  mvSrc=(preferredSource&&src.some(function(s){return s.k===preferredSource}))?preferredSource:((src.filter(function(s){return s.available})[0]||src[0]||{k:""}).k);
   // rasm
   var im=$(".mv-hero img");im.style.visibility="hidden";im.removeAttribute("src");
   function put(path){
@@ -4166,7 +4153,7 @@ function open(id,preferredSource,startSeason){
     var updPlay=function(){play.innerHTML=PLAY+(oneLink()?"Tomosha qilish":"Qismlar")};
     play.onclick=function(){
       var current=cs(),ol=oneLink();
-      if(ol){myuOpen(ol);try{track("watch",id)}catch(e){};return}
+      if(ol){if(mvSrc==="site"){playInline(ol);return}myuOpen(ol);try{track("watch",id)}catch(e){};return}
       if(!current||!current.available){sourceNotice(srcBox,(current||{n:"Tanlangan manba"}).n);return}
       tabs.firstChild&&tabs.firstChild.click();tabs.scrollIntoView({behavior:"smooth",block:"start"});
     };
@@ -4215,7 +4202,7 @@ function open(id,preferredSource,startSeason){
     playOne.onclick=function(){
       var current=src.filter(function(s){return s.k===mvSrc&&s.available&&s.url})[0];
       if(!current){sourceNotice(srcBox,(src.filter(function(s){return s.k===mvSrc})[0]||{n:"Tanlangan manba"}).n);return}
-      if(QUALITY[id]&&current.k==="tg"){qualityPick(id);return}
+      if(current.k==="site"){playInline(current.url);return}
       myuOpen(current.url);try{track("watch",id)}catch(e){}
     };
     acts.appendChild(playOne);
