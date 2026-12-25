@@ -1353,9 +1353,10 @@ if(w.setHeaderColor)w.setHeaderColor(c);if(w.setBackgroundColor)w.setBackgroundC
 /* To‘liq ekran: rasm eng tepagacha chiqadi, matn va tugmalar Telegram tugmalari ostida qoladi */
 html.tg-full{padding-top:0!important}
 html.tg-full body::before{background:linear-gradient(180deg,rgba(9,9,11,.6),rgba(9,9,11,0))!important;pointer-events:none}
-html.tg-full .tab:not(#t0){padding-top:var(--myu-top)}
+html.tg-full .tab:not(#t0):not(:has(>.top)){padding-top:var(--myu-top)}
 html.tg-full .drawer{padding-top:var(--myu-top)!important}
-html.tg-full :is(.ser-ov,.doom-ov){padding-top:var(--myu-top)}
+/* sarlavha foni eng tepagacha yaxlit: yangilik, premyera, profil, xronologiya, kategoriyalar */
+html.tg-full :is(.tab:not(#t0),.ser-ov,.doom-ov)>.top{padding-top:calc(var(--myu-top) + 14px)!important;border-top:0!important}
 html.tg-full{--myu-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
 /* Ichki oyna ochiq bo‘lsa, orqadagi sahifa ko‘rinmaydi (scroll joyi saqlanadi) */
 body:has(>.ser-ov:not([hidden]),>.mv-ov:not([hidden]))>:is(section.tab,nav,#helpFab,#helpTip,.menu-trigger){visibility:hidden!important}
