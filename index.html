@@ -1350,9 +1350,13 @@ try{if(w.disableVerticalSwipes)w.disableVerticalSwipes()}catch(e){}
 
 if(w.setHeaderColor)w.setHeaderColor(c);if(w.setBackgroundColor)w.setBackgroundColor(c);if(w.setBottomBarColor)w.setBottomBarColor(c)}catch(e){}})();</script>
 <style id="overlayBleedFix">
+/* aylantirganda matn telefon soati va Telegram tugmalari ostida qorong‘ilashadi */
+html.tg-full body::before{background:linear-gradient(180deg,#09090b 35%,rgba(9,9,11,0))!important;z-index:25}
+html.tg-full .ser-ov::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--myu-top);z-index:25;pointer-events:none;background:linear-gradient(180deg,#09090b 55%,rgba(9,9,11,0))}
+html.tg-full .doom-ov::before{background:linear-gradient(180deg,#06100a 55%,rgba(6,16,10,0))}
 /* To‘liq ekran: rasm eng tepagacha chiqadi, matn va tugmalar Telegram tugmalari ostida qoladi */
 html.tg-full{padding-top:0!important}
-html.tg-full body::before{background:linear-gradient(180deg,rgba(9,9,11,.6),rgba(9,9,11,0))!important;pointer-events:none}
+html.tg-full body::before{pointer-events:none}
 html.tg-full .tab:not(#t0):not(:has(>.top)){padding-top:var(--myu-top)}
 html.tg-full .drawer{padding-top:var(--myu-top)!important}
 /* sarlavha foni eng tepagacha yaxlit: yangilik, premyera, profil, xronologiya, kategoriyalar */
@@ -2235,6 +2239,8 @@ function saveFavorites(){try{localStorage.setItem("myu-favorites",JSON.stringify
 function renderFavorites(){var box=document.getElementById("favoriteItems");if(!box)return;box.innerHTML="";var ids=Object.keys(favorites).filter(function(id){return favorites[id]&&L[Number(id)-1]});if(!ids.length){box.textContent="Hozircha sevimli kino yoʻq.";return}ids.forEach(function(id){var b=document.createElement("button");b.type="button";b.textContent=L[Number(id)-1][1];b.onclick=function(){closeDrawer();go(1);var target=Array.from(document.querySelectorAll("#l1 .it")).find(function(li){return li.querySelector(".n").textContent===id});if(target)target.scrollIntoView({behavior:"smooth",block:"center"})};box.appendChild(b)})}
 try{seen=JSON.parse(localStorage.getItem("myu2")||"{}")}catch(e){}
 function save(){try{localStorage.setItem("myu2",JSON.stringify(seen))}catch(e){}}
+var seenD={};try{seenD=JSON.parse(localStorage.getItem("myu2-doom")||"{}")}catch(e){}
+function saveD(){try{localStorage.setItem("myu2-doom",JSON.stringify(seenD))}catch(e){}}
 function days(x){var n=new Date();n=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((new Date(x[2],x[3],x[4])-n)/864e5)}
 /* ===== Keyin ko'raman + Ulashish ===== */
 var later=lsGet("myu-later",{});
@@ -2444,11 +2450,13 @@ var MG_PLAY="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" style=\"fill:none;s
 function build(){buildInto(ol,L.slice(0,LN).map(function(x,i){return i+1}),true)}
 window.buildInto=buildInto;
 function buildInto(ol,ids,numbered){
+  /* Doomsday ro‘yxatining belgilari xronologik tartibdan alohida saqlanadi */
+  var isDoom=ol.id==="doomList",S=isDoom?seenD:seen,sv=isDoom?saveD:save;
   ol.innerHTML="";
   ids.forEach(function(id){
     var x=L[id-1];
     var li=document.createElement("li");
-    li.className="it"+(seen[id]?" done":"");li.dataset.id=id;
+    li.className="it"+(S[id]?" done":"");li.dataset.id=id;
     li.dataset.k=x[3];
     li.innerHTML='<span class="n"></span><div class="entry pcard"><div class="pc"><div class="pimg"></div></div><div class="pi"><button type="button" class="tb"><span class="t"></span></button><div class="chips2"></div><div class="pa"></div></div></div>';
     li.children[0].textContent=numbered?id:"";
@@ -2463,11 +2471,11 @@ function buildInto(ol,ids,numbered){
     var c1=document.createElement("span");c1.className="chip";c1.textContent=x[2];var c2=document.createElement("span");c2.className="chip";c2.textContent=x[5]==="anim"?(x[3]==="f"?"Animatsion film":"Animatsion serial"):(x[3]=="f"?"Film":"Serial");chips2.appendChild(c1);chips2.appendChild(c2);
     var HEART="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.6 4.5 6.8 4.5c2 0 3.5 1 5.2 3 1.7-2 3.2-3 5.2-3 3.2 0 5.2 3.1 4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'/></svg>";
     var fav=document.createElement("button");fav.type="button";fav.className="fav-btn"+(favorites[id]?" active":"");fav.innerHTML=HEART;fav.setAttribute("aria-label","Sevimlilarga qoʻshish");fav.setAttribute("aria-pressed",favorites[id]?"true":"false");fav.onclick=function(e){e.stopPropagation();if(favorites[id])delete favorites[id];else favorites[id]=1;saveFavorites();fav.classList.toggle("active",!!favorites[id]);fav.setAttribute("aria-pressed",favorites[id]?"true":"false")};
-    b.setAttribute("aria-pressed",seen[id]?"true":"false");
+    b.setAttribute("aria-pressed",S[id]?"true":"false");
     // Faqat «Koʻrish» tugmasi havolani ochadi; nom va poster bosilganda hech narsa bo‘lmaydi.
     if(SER[id]){pimg.classList.add("clk");pimg.onclick=function(e){if(e.target.closest&&e.target.closest(".ck"))return;if(pimg.closest(".vk")){if(VKSER[id]){openSeries(id,"vk")}else{var vm=document.getElementById("watchNotice");if(vm){vm.textContent="VK Video havolasi tez orada qo‘shiladi.";vm.classList.add("show");setTimeout(function(){vm.classList.remove("show")},2600)}}return}var mgm=!!pimg.closest(".mg");if(mgm&&!MGSER[id]){var msg=document.getElementById("watchNotice");if(msg){msg.textContent="MovieGo havolasi tez orada qo‘shiladi.";msg.classList.add("show");setTimeout(function(){msg.classList.remove("show")},2600)}return}openSeries(id,mgm)}}
     var ck=document.createElement("span");ck.className="ck";ck.textContent="✓";pimg.appendChild(ck);
-    ck.setAttribute("role","button");ck.setAttribute("tabindex","0");ck.setAttribute("aria-label","Ko‘rilgan deb belgilash");ck.onclick=function(e){e.stopPropagation();if(seen[id]){delete seen[id]}else{seen[id]=1}save();li.classList.toggle("done");b.setAttribute("aria-pressed",seen[id]?"true":"false");stat()};ck.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ck.click()}};
+    ck.setAttribute("role","button");ck.setAttribute("tabindex","0");ck.setAttribute("aria-label","Ko‘rilgan deb belgilash");ck.onclick=function(e){e.stopPropagation();if(S[id]){delete S[id]}else{S[id]=1}sv();li.classList.toggle("done");b.setAttribute("aria-pressed",S[id]?"true":"false");stat()};ck.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ck.click()}};
     var a=document.createElement("button");a.type="button";a.className="w timeline-watch";
     a.dataset.movieId=String(id);
     a.onclick=function(ev){
