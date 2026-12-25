@@ -1351,7 +1351,6 @@ try{if(w.disableVerticalSwipes)w.disableVerticalSwipes()}catch(e){}
 if(w.setHeaderColor)w.setHeaderColor(c);if(w.setBackgroundColor)w.setBackgroundColor(c);if(w.setBottomBarColor)w.setBottomBarColor(c)}catch(e){}})();</script>
 <style id="overlayBleedFix">
 html.tg-full{--myu-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
-html.tg-full body{padding-top:var(--myu-top)}
 /* Ichki oyna ochiq bo‘lsa, orqadagi sahifa ko‘rinmaydi (scroll joyi saqlanadi) */
 body:has(>.ser-ov:not([hidden]),>.mv-ov:not([hidden]))>:is(section.tab,nav,#helpFab,#helpTip,.menu-trigger){visibility:hidden!important}
 body:has(>.mv-ov:not([hidden]))>.ser-ov{visibility:hidden}
@@ -2017,6 +2016,8 @@ function myuMini(url){
 }
 function myuOpen(url){if(myuInMini()&&myuMini(url))return;if(myuStandalone()&&myuTg(url))return;window.open(url,"_blank","noopener")}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
+  /* sayt ichidagi pleerda ochiladigan video: tashqariga chiqarilmaydi */
+  if(a.classList.contains("mv-ep")&&/\.(mp4|webm|m3u8|mov)(\?|#|$)/i.test(h))return;
   if(myuInMini()){if(/^https?:\/\//.test(h)&&h.indexOf(location.origin)!==0&&myuMini(h))e.preventDefault();return}
   if(!myuStandalone())return;if(/^https:\/\/t\.me\//.test(h)&&myuTg(h))e.preventDefault()},true);
 // Marvel_YU boti (kod = kanaldagi post raqami)
@@ -4435,7 +4436,7 @@ document.addEventListener("click",function(e){
   var box=document.getElementById("ytBox"),v=box&&box.querySelector("video");if(!v)return;
   var c=document.createElement("button");c.type="button";c.setAttribute("aria-label","Treylerni ijro etish");
   c.style.cssText="position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;overflow:hidden;background:linear-gradient(135deg,#0f2a1c,#09090b);cursor:pointer;z-index:3";
-  c.innerHTML='<img alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.5);transform:scale(1.15);display:none"><img alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;display:none"><span style="position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font:20px/52px sans-serif">&#9654;&#xFE0E;</span>';
+  c.innerHTML='<img alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.5);transform:scale(1.15);display:none"><img alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;display:none"><span style="position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font:20px/52px sans-serif">&#9654;&#xFE0E;</span>';
   box.appendChild(c);
   var bg=c.children[0],fg=c.children[1],wide=false;
   function show(el,u){el.src=u;el.style.display="block"}
