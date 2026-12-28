@@ -1101,6 +1101,8 @@ nav button b svg{width:26px!important;height:26px!important}
 .mv-rev .rt{background:rgba(255,255,255,.12)!important;color:#fff!important}
 button.mv-ep{box-sizing:border-box;width:100%;text-align:left;color:#fff;font-family:var(--bd);cursor:pointer}
 button.mv-ep.sel{border:2px solid #fff!important}
+.mv-play.mv-blink{animation:mvBlink .8s ease-in-out .35s 2!important}
+@keyframes mvBlink{0%,100%{outline:3px solid transparent;outline-offset:2px}50%{outline:3px solid #fff;outline-offset:2px;filter:drop-shadow(0 0 9px rgba(255,255,255,.8))}}
 .mv-acts .mv-play{border-radius:14px!important}
 .mv-vx{border-radius:12px!important}
 .mv-src{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}
@@ -2025,10 +2027,20 @@ L.push(["Marvel's Daredevil","Daredevil","2015–2018","s"]); // ID 90
 L.push(["I Am Groot","Men Grutman","2022","s",null,"anim"]); // ID 91
 L.push(["Avengers: Endgame Encore","Qasoskorlar: Intiho (Encore)","2026","f"]); // ID 92
 L[83][5]="anim";L[85][5]="anim";L[86][5]="anim"; // animatsion filmlar: Oʻrgimchak Olami, Olamlar Aro
+L.push(["Blade","Bleyd","1998","f"]); // ID 93
+L.push(["Blade II","Bleyd 2","2002","f"]); // ID 94
+L.push(["Blade: Trinity","Bleyd: Uchlik","2004","f"]); // ID 95
+L.push(["Hulk","Xalk","2003","f"]); // ID 96
+L.push(["Fantastic Four","Fantastik Toʻrtlik","2005","f"]); // ID 97
+L.push(["Fantastic Four: Rise of the Silver Surfer","Fantastik Toʻrtlik 2: Kumush Chavandoz","2007","f"]); // ID 98
+L.push(["Elektra","Elektra","2005","f"]); // ID 99
+L.push(["Ghost Rider","Arvoh Poygachi","2007","f"]); // ID 100
+L.push(["Ghost Rider: Spirit of Vengeance","Arvoh Poygachi 2","2011","f"]); // ID 101
+L.push(["Madame Web","Oʻrgimchak Xonim","2024","f"]); // ID 102
 var LN=51;
 /* QOIDA (sayt egasi talabi): bosh sahifadagi "Filmlar" qatorida YANGI qo‘shilgan filmlar har doim BOSHIDA turadi.
    Yangi film qo‘shilganda uning id raqami shu ro‘yxatning ENG BOSHIGA yoziladi (eng yangi partiya birinchi). */
-var HOME_FIRST=[92,91,90,89,84,79,78,85,86,87,80,81,82,83,58,67,68,75,57,44,51,69,70,52,71,72,73,74,65,66];
+var HOME_FIRST=[93,94,95,96,97,98,99,100,101,102,92,91,90,89,84,79,78,85,86,87,80,81,82,83,58,67,68,75,57,44,51,69,70,52,71,72,73,74,65,66];
 var MO=["yan","fev","mar","apr","may","iyun","iyul","avg","sen","okt","noy","dek"];
 var F=[["Avengers: Doomsday","Qasoskorlar: Qiyomat kuni",2027,0,7],["Avengers: Secret Wars","Qasoskorlar: Maxfiy urushlar",2027,11,17]];
 var NEWS=[
@@ -2076,7 +2088,7 @@ LINK[63]=MYU_BOT+"719";
 // Yangi: kanal postlari (kod = post raqami), Marvel_YU boti orqali
 
 // Xronologik tartib 1–23: kanal postlari ketma-ket (362 = Birinchi qasoskor ... 384 = Qasoskorlar: Intiho)
-LINK[1]=MYU_BOT+"362";LINK[2]=MYU_BOT+"363";LINK[4]=MYU_BOT+"365";LINK[5]=MYU_BOT+"366";LINK[6]=MYU_BOT+"367";LINK[10]=MYU_BOT+"371";LINK[11]=MYU_BOT+"372";LINK[12]=MYU_BOT+"373";LINK[13]=MYU_BOT+"374";LINK[14]=MYU_BOT+"375";LINK[15]=MYU_BOT+"376";LINK[16]=MYU_BOT+"377";LINK[17]=MYU_BOT+"378";LINK[18]=MYU_BOT+"732";LINK[19]=MYU_BOT+"380";LINK[20]=MYU_BOT+"873";LINK[21]=MYU_BOT+"382";LINK[22]=MYU_BOT+"383";LINK[23]=MYU_BOT+"384";
+LINK[1]=MYU_BOT+"362";LINK[2]=MYU_BOT+"363";LINK[4]=MYU_BOT+"365";LINK[5]=MYU_BOT+"366";LINK[6]=MYU_BOT+"367";LINK[10]=MYU_BOT+"371";LINK[11]=MYU_BOT+"372";LINK[12]=MYU_BOT+"373";LINK[13]=MYU_BOT+"374";LINK[14]=MYU_BOT+"375";LINK[15]=MYU_BOT+"376";LINK[16]=MYU_BOT+"377";LINK[17]=MYU_BOT+"378";LINK[18]=MYU_BOT+"732";LINK[19]=MYU_BOT+"380";LINK[20]=MYU_BOT+"924";LINK[21]=MYU_BOT+"382";LINK[22]=MYU_BOT+"383";LINK[23]=MYU_BOT+"384";
 // Yangi post raqamlari (kanal): Temir odam 2008, Shang-Chi va xronologik tartibdagi filmlar
 LINK[3]=MYU_BOT+"331";LINK[26]=MYU_BOT+"411";LINK[28]=MYU_BOT+"730";LINK[29]=MYU_BOT+"414";LINK[30]=MYU_BOT+"729";LINK[33]=MYU_BOT+"415";LINK[35]=MYU_BOT+"417";LINK[36]=MYU_BOT+"416";LINK[38]=MYU_BOT+"419";LINK[39]=MYU_BOT+"420";LINK[40]=MYU_BOT+"418";LINK[47]=MYU_BOT+"421";LINK[48]=MYU_BOT+"422";LINK[49]=MYU_BOT+"423";
 // Yangilash: Deadpool, Yangi kun; 8 va 9 havolalari almashtirildi
@@ -2086,6 +2098,7 @@ LINK[57]=MYU_BOT+"515";LINK[58]=MYU_BOT+"516";
 LINK[54]=MYU_BOT+"585";LINK[55]=MYU_BOT+"586";LINK[80]=MYU_BOT+"593";LINK[81]=MYU_BOT+"588";LINK[82]=MYU_BOT+"589";LINK[52]=MYU_BOT+"590";LINK[53]=MYU_BOT+"728";LINK[56]=MYU_BOT+"727";LINK[70]=MYU_BOT+"587";LINK[83]=MYU_BOT+"594";LINK[69]=MYU_BOT+"595";
 // Sony/Marvel filmlari (Morbius, Venom, Spider-Man, Kraven, Spider-Verse): postlar 646–657
 LINK[71]=MYU_BOT+"646";LINK[67]=MYU_BOT+"647";LINK[68]=MYU_BOT+"648";LINK[75]=MYU_BOT+"649";LINK[72]=MYU_BOT+"650";LINK[73]=MYU_BOT+"651";LINK[74]=MYU_BOT+"652";LINK[65]=MYU_BOT+"653";LINK[66]=MYU_BOT+"654";LINK[86]=MYU_BOT+"655";LINK[87]=MYU_BOT+"656";LINK[85]=MYU_BOT+"657";
+LINK[93]=MYU_BOT+"907";LINK[94]=MYU_BOT+"908";LINK[95]=MYU_BOT+"909";LINK[96]=MYU_BOT+"910";LINK[97]=MYU_BOT+"911";LINK[98]=MYU_BOT+"913";LINK[99]=MYU_BOT+"914";LINK[100]=MYU_BOT+"918";LINK[101]=MYU_BOT+"919";LINK[102]=MYU_BOT+"922";
 // Seriallar: "Ko'rish" qism tanlash oynasini ochadi (havola kerak emas)
 LINK[24]="#";LINK[25]="#";LINK[89]=MYU_BOT+"842";
 LINK[59]="#";
@@ -2120,7 +2133,7 @@ SER[62]={seasons:[{name:"1-fasl",eps:[489,490,491,492,493,494,495,496,497,498,49
 // Marvel Zombilari (Marvel Zombies): 1-fasl, 4 qism (Telegram postlari 477–480).
 SER[84]={seasons:[{name:"1-fasl",eps:[608,609,610,611]}]};
 SER[78]={seasons:[{name:"1-fasl",eps:[481,482,483,484,485,486,487,488]}]};
-SER[79]={seasons:[{name:"1-fasl",eps:[562,519,520,521,522,523,524,525,526,527,528,529,530,531,532,533,534,535,536,537,538,539]},{name:"2-fasl",eps:[540,541,542,543,544,545,546,547,548,549,550,551,552,553,554,555,556,557,558,559,560,561]},{name:"3-fasl",eps:[562,563,564,565,566,567,568,569,570,571,572,573,574,575,576,577,578,579,580,581,582,583]}]};
+SER[79]={seasons:[{name:"1-fasl",eps:[940,941,942,943,944,945,946,947,948,949,950,951,952,953,954,955,956,957,958,959,960,961]},{name:"2-fasl",eps:[540,541,542,543,544,545,546,547,548,549,550,551,552,553,554,555,556,557,558,559,560,561]},{name:"3-fasl",eps:[562,563,564,565,566,567,568,569,570,571,572,573,574,575,576,577,578,579,580,581,582,583]}]};
 SER[64]={seasons:[{name:"1-fasl",eps:[477,478,479,480]}]};
 // Spider-Noir: 1-fasl, 8 qism (kanal postlari 308–315)
 SER[59]={seasons:[{name:"1-fasl",eps:[702,703,704,705,706,707,708,709]}]};
@@ -2130,17 +2143,17 @@ SER[41]={seasons:[{name:"1-fasl",eps:[435,436,437,438,439,440]}]};
 SER[42]={seasons:[{name:"1-fasl",eps:[451,452,453,454,455,456,457,458,459]},{name:"2-fasl",eps:[460,461,462,463,464,465,466,467,468]},{name:"3-fasl",eps:[469,470,471,472,473,474,475,476]}]};
 // Daredevil (2015–2025): 13 qism, botdagi postlar 179–191
 SER[43]={seasons:[{name:"1-fasl",eps:[875,876,877,878,879]}]};
-SER[46]={seasons:[{name:"1-fasl (2025)",eps:[638,639,640,641,642,643,644,645,874]},{name:"2-fasl (2026)",eps:[862,863,864,865,866,867,868,869]}]};
+SER[46]={seasons:[{name:"1-fasl (2025)",eps:[986,987,988,989,990,991,992,993,994]},{name:"2-fasl (2026)",eps:[862,863,864,865,866,867,868,869]}]};
 SER[91]={seasons:[{name:"1-fasl",eps:[857,858,859,860,861]}]};
 SER[90]={seasons:[{name:"1-fasl (2015)",eps:[612,613,614,615,616,617,618,619,620,621,622,623,624]},{name:"2-fasl (2016)",eps:[625,626,627,628,629,630,631,632,633,634,635,636,637]},{name:"3-fasl (2018)",eps:[843,844,845,846,847,848,849,850,851,852,853,854,855]}]};
 // Hawkeye (Lochin ko'z): 1-fasl, Telegram qismlari
 SER[31]={seasons:[{name:"1-fasl",eps:[695,696,697,698,699,700]}]};
 // Oy ritsari: 1-fasl, Telegram qismlari
-SER[32]={seasons:[{name:"1-fasl",eps:[445,446,447,448,449,450]}]};
+SER[32]={seasons:[{name:"1-fasl",eps:[963,964,965,966,967,968]}]};
 // Ms. Marvel: 1-fasl, Telegram qismlari
 SER[34]={seasons:[{name:"1-fasl",eps:[602,603,604,605,606,607]}]};
 // Agata hammasida aybdor: 1-fasl, Telegram qismlari
-SER[45]={seasons:[{name:"1-fasl",eps:[["1-qism",823],["2-qism",824],["3-qism",820],["4-qism",822],["5-qism",828],["6-qism",829],["7-qism",831],["8-qism",832],["9-qism · FINAL",833]]}]};
+SER[45]={seasons:[{name:"1-fasl",eps:[["1-qism",977],["2-qism",978],["3-qism",979],["4-qism",980],["5-qism",981],["6-qism",982],["7-qism",983],["8-qism",984],["9-qism · FINAL",985]]}]};
 // Temir yurak: 1-fasl, yangi bo'lim
 SER[60]={seasons:[{name:"1-fasl",eps:[596,597,598,599,600,601]}]};
 
@@ -2335,7 +2348,7 @@ var CUSTOM_POSTER={92:"https://lumiere-a.akamaihd.net/v1/images/encore_8af1b118.
    Kalitni shu yerga yozing yoki saytni ?tmdb=KALIT bilan bir marta oching (brauzerda saqlanadi). */
 var TMDB_KEY="dd8c296bd656c423d190a0b327505a5a";
 try{var _q=new URLSearchParams(location.search).get("tmdb");if(_q){localStorage.setItem("myu-tmdbkey",_q)}if(!TMDB_KEY)TMDB_KEY=localStorage.getItem("myu-tmdbkey")||""}catch(e){}
-var TMDB_IDS={"Venom: The Last Dance":["m",912649],"Venom":["m",335983],"Venom: Let There Be Carnage":["m",580489],"Logan":["m",263115],"The Wolverine":["m",76170],"Morbius":["m",526896],"Spider-Man":["m",557],"Spider-Man 2":["m",558],"Spider-Man 3":["m",559],"The Amazing Spider-Man":["m",1930],"The Amazing Spider-Man 2":["m",102382],"Interstellar":["m",157336],"Captain America: The First Avenger":["m",1771],"Captain Marvel":["m",299537],"Iron Man":["m",1726],"Iron Man 2":["m",10138],"The Incredible Hulk":["m",1724],"Thor":["m",10195],"The Avengers":["m",24428],"Iron Man 3":["m",68721],"Thor: The Dark World":["m",76338],"Captain America: The Winter Soldier":["m",100402],"Guardians of the Galaxy":["m",118340],"Guardians of the Galaxy Vol. 2":["m",283995],"Avengers: Age of Ultron":["m",99861],"Ant-Man":["m",102899],"Captain America: Civil War":["m",271110],"Black Widow":["m",497698],"Black Panther":["m",284054],"Spider-Man: Homecoming":["m",315635],"Doctor Strange":["m",284052],"Thor: Ragnarok":["m",284053],"Ant-Man and the Wasp":["m",363088],"Avengers: Infinity War":["m",299536],"Avengers: Endgame":["m",299534],"Loki":["t",84958],"WandaVision":["t",85271],"The Falcon and the Winter Soldier":["t",88396],"Shang-Chi and the Legend of the Ten Rings":["m",566525],"Spider-Man: No Way Home":["m",634649],"Hawkeye":["t",88329],"Moon Knight":["t",92749],"Doctor Strange in the Multiverse of Madness":["m",453395],"Ms. Marvel":["t",92782],"Thor: Love and Thunder":["m",616037],"Black Panther: Wakanda Forever":["m",505642],"Guardians of the Galaxy Vol. 3":["m",447365],"The Marvels":["m",609681],"Ant-Man and the Wasp: Quantumania":["m",640146],"Secret Invasion":["t",114472],"What If…?":["t",91363],"Echo":["t",122226],"Deadpool & Wolverine":["m",533535],"Agatha All Along":["t",138502],"Daredevil: Born Again":["t",202555],"Captain America: Brave New World":["m",822119],"Thunderbolts*":["m",986056],"The Fantastic Four: First Steps":["m",617126],"VisionQuest":["t",213375],"X-Men":["m",36657],"X2: X-Men United":["m",36658],"X-Men: First Class":["m",49538],"X-Men: Days of Future Past":["m",127585],"X-Men: The Last Stand":["m",36668],"Deadpool":["m",293660],"Deadpool 2":["m",383498],"She-Hulk: Attorney at Law":["t",92783],"The Punisher":["t",61889],"Werewolf by Night":["m",894205],"Marvel Zombies":["t",138505],"Avengers: Doomsday":["m",1003596]};
+var TMDB_IDS={"Blade":["m",36647],"Blade II":["m",36586],"Blade: Trinity":["m",36648],"Hulk":["m",1927],"Fantastic Four":["m",9738],"Fantastic Four: Rise of the Silver Surfer":["m",1979],"Elektra":["m",9947],"Ghost Rider":["m",1250],"Ghost Rider: Spirit of Vengeance":["m",71676],"Madame Web":["m",634492],"Venom: The Last Dance":["m",912649],"Venom":["m",335983],"Venom: Let There Be Carnage":["m",580489],"Logan":["m",263115],"The Wolverine":["m",76170],"Morbius":["m",526896],"Spider-Man":["m",557],"Spider-Man 2":["m",558],"Spider-Man 3":["m",559],"The Amazing Spider-Man":["m",1930],"The Amazing Spider-Man 2":["m",102382],"Interstellar":["m",157336],"Captain America: The First Avenger":["m",1771],"Captain Marvel":["m",299537],"Iron Man":["m",1726],"Iron Man 2":["m",10138],"The Incredible Hulk":["m",1724],"Thor":["m",10195],"The Avengers":["m",24428],"Iron Man 3":["m",68721],"Thor: The Dark World":["m",76338],"Captain America: The Winter Soldier":["m",100402],"Guardians of the Galaxy":["m",118340],"Guardians of the Galaxy Vol. 2":["m",283995],"Avengers: Age of Ultron":["m",99861],"Ant-Man":["m",102899],"Captain America: Civil War":["m",271110],"Black Widow":["m",497698],"Black Panther":["m",284054],"Spider-Man: Homecoming":["m",315635],"Doctor Strange":["m",284052],"Thor: Ragnarok":["m",284053],"Ant-Man and the Wasp":["m",363088],"Avengers: Infinity War":["m",299536],"Avengers: Endgame":["m",299534],"Loki":["t",84958],"WandaVision":["t",85271],"The Falcon and the Winter Soldier":["t",88396],"Shang-Chi and the Legend of the Ten Rings":["m",566525],"Spider-Man: No Way Home":["m",634649],"Hawkeye":["t",88329],"Moon Knight":["t",92749],"Doctor Strange in the Multiverse of Madness":["m",453395],"Ms. Marvel":["t",92782],"Thor: Love and Thunder":["m",616037],"Black Panther: Wakanda Forever":["m",505642],"Guardians of the Galaxy Vol. 3":["m",447365],"The Marvels":["m",609681],"Ant-Man and the Wasp: Quantumania":["m",640146],"Secret Invasion":["t",114472],"What If…?":["t",91363],"Echo":["t",122226],"Deadpool & Wolverine":["m",533535],"Agatha All Along":["t",138502],"Daredevil: Born Again":["t",202555],"Captain America: Brave New World":["m",822119],"Thunderbolts*":["m",986056],"The Fantastic Four: First Steps":["m",617126],"VisionQuest":["t",213375],"X-Men":["m",36657],"X2: X-Men United":["m",36658],"X-Men: First Class":["m",49538],"X-Men: Days of Future Past":["m",127585],"X-Men: The Last Stand":["m",36668],"Deadpool":["m",293660],"Deadpool 2":["m",383498],"She-Hulk: Attorney at Law":["t",92783],"The Punisher":["t",61889],"Werewolf by Night":["m",894205],"Marvel Zombies":["t",138505],"Avengers: Doomsday":["m",1003596]};
 var TMDB_CACHE={};try{TMDB_CACHE=JSON.parse(localStorage.getItem("myu-tmdb2")||"{}")}catch(e){}
 for(var _k in window.TMDB_SEED)if(!TMDB_CACHE[_k])TMDB_CACHE[_k]=window.TMDB_SEED[_k];
 function tmdbGet(path){
@@ -3881,7 +3894,15 @@ try{
  var all=L.map(function(x,i){return i+1});
  var worlds=[
   {key:"marvel",title:"Marvel olami",icon:"shield",ids:all.filter(function(id){return X_ORDER.indexOf(id)<0}),fan:["Iron Man","Avengers: Endgame","Spider-Man: No Way Home"],sub:function(w){return w.ids.length+" ta film va serial  ›"}},
-  {key:"x",title:"X-Odamlar olami",icon:"dna",ids:X_ORDER.slice(),ordered:true,numbered:true,fan:["X-Men","X-Men: Days of Future Past","Logan"],note:"Xronologik tartib: raqamlar koʻrish ketma-ketligini bildiradi",sub:function(w){return w.ids.length+" ta film · xronologik tartib  ›"}}
+  {key:"x",title:"X-Odamlar olami",icon:"dna",ids:X_ORDER.slice(),ordered:true,numbered:true,fan:["X-Men","X-Men: Days of Future Past","Logan"],note:"Xronologik tartib: raqamlar koʻrish ketma-ketligini bildiradi",sub:function(w){return w.ids.length+" ta film · xronologik tartib  ›"}},
+  {key:"blade",title:"Bleyd",icon:"shield",ids:[93, 94, 95],ordered:true,fan:[L[92][0],L[93][0],L[94][0]],sub:function(w){return w.ids.length+" ta film  ›"}},
+  {key:"ff",title:"Fantastik Toʻrtlik",icon:"shield",ids:[97, 98, 49],ordered:true,fan:[L[96][0],L[97][0],L[48][0]],sub:function(w){return w.ids.length+" ta film  ›"}},
+  {key:"ghost",title:"Arvoh Poygachi",icon:"shield",ids:[100, 101],ordered:true,fan:[L[99][0],L[100][0]],sub:function(w){return w.ids.length+" ta film  ›"}},
+  {key:"tobey",title:"Oʻrgimchak-Odam: Tobey",icon:"shield",ids:[72, 73, 74],ordered:true,fan:[L[71][0],L[72][0],L[73][0]],sub:function(w){return w.ids.length+" ta film  ›"}},
+  {key:"andrew",title:"Oʻrgimchak-Odam: Andrew",icon:"shield",ids:[65, 66],ordered:true,fan:[L[64][0],L[65][0]],sub:function(w){return w.ids.length+" ta film  ›"}},
+  {key:"tom",title:"Oʻrgimchak-Odam: Tom",icon:"shield",ids:[18, 28, 30, 50],ordered:true,fan:[L[17][0],L[27][0],L[29][0]],sub:function(w){return w.ids.length+" ta film  ›"}},
+  {key:"verse",title:"Olamlar Aro",icon:"shield",ids:[86, 87],ordered:true,fan:[L[85][0],L[86][0]],sub:function(w){return w.ids.length+" ta film  ›"}},
+  {key:"venom",title:"Venom",icon:"shield",ids:[67, 68, 75],ordered:true,fan:[L[66][0],L[67][0],L[74][0]],sub:function(w){return w.ids.length+" ta film  ›"}}
  ];
  function idByName(n,pool){for(var i=0;i<pool.length;i++){if(L[pool[i]-1][0]===n)return pool[i]}return pool[0]}
  function order(ids){
@@ -4170,9 +4191,8 @@ function epHref(post){var t=String(post);return /^https?:\/\//.test(t)?t:SER_BOT
 function flashWatch(){
   if(!ov)return;
   try{ov.scrollTo({top:0,behavior:"smooth"})}catch(e){ov.scrollTop=0}
-  var el=ov.querySelector(".mv-opts")||ov.querySelector(".mv-acts .mv-play");if(!el||!el.animate)return;
-  if(!el.style.borderRadius)el.style.borderRadius="14px";
-  el.animate([{boxShadow:"0 0 0 0 rgba(255,255,255,0)"},{boxShadow:"0 0 0 4px #fff,0 0 22px 6px rgba(255,255,255,.55)",offset:.35},{boxShadow:"0 0 0 0 rgba(255,255,255,0)"}],{duration:1100,delay:350,easing:"ease-in-out"});
+  var el=ov.querySelector(".mv-acts .mv-play");if(!el)return;
+  el.classList.remove("mv-blink");void el.offsetWidth;el.classList.add("mv-blink");
 }
 /* tanlangan qism havolasi (manbaga qarab); yo‘q bo‘lsa bo‘sh */
 function pickedPost(){
@@ -4193,6 +4213,7 @@ function renderEps(id,src){
   box.innerHTML="";
   var w=document.createElement("div");w.className="mv-eps";
   if(!eps.length){w.innerHTML='<div class="mv-empty">Hozircha qismlar mavjud emas</div>';box.appendChild(w);return}
+  if(mvSrc==="tg")addSendAll(w,eps,id);
   eps.forEach(function(e,k){
     var named=Array.isArray(e),post=String(named?e[1]:e),label=named?e[0]:(k+1)+"-qism";
     var a=document.createElement("button");a.type="button";a.className="mv-ep"+(k===mvEp?" sel":"");
@@ -4200,7 +4221,7 @@ function renderEps(id,src){
     if(post==="soon"||post==="site-soon"){a.disabled=true;a.style.opacity=".45";a.style.cursor="default"}
     a.onclick=function(){
       mvEp=k;
-      Array.prototype.forEach.call(w.children,function(c){c.classList.toggle("sel",c===a);c.setAttribute("aria-pressed",c===a)});
+      Array.prototype.forEach.call(w.querySelectorAll(".mv-ep:not(.mv-all)"),function(c){c.classList.toggle("sel",c===a);c.setAttribute("aria-pressed",c===a)});
       flashWatch();
     };
     var t=document.createElement("b");t.textContent=label;
@@ -4208,6 +4229,26 @@ function renderEps(id,src){
     a.appendChild(t);a.appendChild(i);w.appendChild(a);
   });
   box.appendChild(w);
+}
+/* Telegram: bot "831-840" ko‘rinishidagi oraliqni qabul qiladi (831-postdan 840-gacha).
+   Postlar ketma-ket bo‘lmasa, har bir ketma-ket bo‘lak uchun alohida tugma chiqadi. */
+function addSendAll(w,eps,id){
+  var parts=[],r=null,total=0;
+  eps.forEach(function(e,k){
+    var post=String(Array.isArray(e)?e[1]:e);
+    if(!/^\d+$/.test(post)){r=null;return}
+    var n=Number(post);total++;
+    if(r&&n===r.b+1){r.b=n;r.to=k+1}
+    else{r={a:n,b:n,from:k+1,to:k+1};parts.push(r)}
+  });
+  if(total<2)return;
+  parts.forEach(function(q){
+    var a=document.createElement("button");a.type="button";a.className="mv-ep mv-all";
+    var t=document.createElement("b");t.textContent=parts.length===1?"Hamma qismni botga yuborish":(q.from===q.to?q.from+"-qismni":q.from+"–"+q.to+"-qismlarni")+" botga yuborish";
+    var i=document.createElement("i");i.textContent="›";
+    a.onclick=function(){myuOpen(SER_BOT+(q.a===q.b?q.a:q.a+"-"+q.b));try{track("watch",id)}catch(e){}};
+    a.appendChild(t);a.appendChild(i);w.appendChild(a);
+  });
 }
 var rs=null,rsId=0,rsRate=0,rsDone=null,rsVM=null,rsVMo="";
 var RS_STAR="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4L2.8 9.6l6.4-.9z'/></svg>";
@@ -4354,6 +4395,7 @@ function open(id,preferredSource,startSeason){
     var oneLink=function(){var c=cs();if(!c||!c.available)return "";if(c.url&&!c.seasons)return c.url;var s=(c.seasons||[])[mvSeason],e=s&&s.eps;return(e&&e.length===1&&Array.isArray(e[0])&&e[0][0]==="Tomosha qilish")?String(e[0][1]):""};
     var updPlay=function(){play.innerHTML=PLAY+"Koʻrish"};
     play.onclick=function(){
+      play.classList.remove("mv-blink");
       var current=cs(),ol=oneLink();
       var pp=pickedPost();if(pp){openPicked(pp);return}
       if(ol){if(mvSrc==="site"){playInline(ol);return}myuOpen(ol);try{track("watch",id)}catch(e){};return}
@@ -4362,7 +4404,7 @@ function open(id,preferredSource,startSeason){
     };
     var wrap=document.createElement("div");wrap.className="mv-sel";var sel=document.createElement("select");sel.setAttribute("aria-label","Fasl");wrap.appendChild(sel);
     var fillSel=function(){var current=cs(),seasons=seasonsFor(current);sel.innerHTML="";seasons.forEach(function(s,j){var o=document.createElement("option");o.value=j;o.textContent=s.name;sel.appendChild(o)});sel.style.display=seasons.length?"":"none";sel.value=String(Math.min(mvSeason,Math.max(0,seasons.length-1)));if(wrap._rb)wrap._rb()};
-    sel.onchange=function(){mvSeason=Number(sel.value)||0;mvEp=-1;updPlay();showEps()};
+    sel.onchange=function(){mvSeason=Number(sel.value)||0;mvEp=-1;play.classList.remove("mv-blink");updPlay();showEps()};
     var mbtn=document.createElement("button");mbtn.type="button";mbtn.className="mv-sel-btn";mbtn.setAttribute("aria-haspopup","listbox");mbtn.setAttribute("aria-expanded","false");mbtn.setAttribute("aria-label","Fasl");
     var mmenu=document.createElement("div");mmenu.className="mv-menu";mmenu.setAttribute("role","listbox");mmenu.hidden=true;
     wrap.appendChild(mbtn);wrap.appendChild(mmenu);
@@ -4405,9 +4447,9 @@ function open(id,preferredSource,startSeason){
       };
       srcBox.appendChild(b);
     });
-    tab("Qismlar",showEps,false);tabs.firstChild.style.display="none";
-    tab("Sharhlar",function(){reviews(id)},true);
-    reviews(id);
+    tab("Qismlar",showEps,true);
+    tab("Sharhlar",function(){reviews(id)},false);
+    showEps();
   }else{
     var one=src.filter(function(s){return s.available&&s.url});
     var chosen=one.filter(function(s){return s.k===mvSrc})[0]||(!preferredSource?one[0]:null)||null;
