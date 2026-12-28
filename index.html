@@ -1400,6 +1400,15 @@ html:has(body>.doom-ov:not([hidden])),body:has(>.doom-ov:not([hidden])){backgrou
 </style>
 </head>
 <body>
+<div id="appSplash" aria-hidden="true"><style>
+#appSplash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#121214;animation:spOut .4s ease 1.3s forwards}
+#appSplash svg{width:112px;height:112px;filter:drop-shadow(0 12px 32px rgba(230,36,41,.45));animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
+#appSplash i{width:120px;height:3px;border-radius:3px;background:#2c2c30;overflow:hidden}
+#appSplash i::after{content:"";display:block;height:100%;background:#e62429;transform-origin:left;animation:spBar 1.2s ease-out both}
+@keyframes spIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+</style><svg viewBox="0 0 512 512"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset="1" stop-color="#a30f16"/></linearGradient></defs><rect x="32" y="32" width="448" height="448" rx="108" fill="url(#spG)"/><path fill="#fff" d="M124 370H188V246L256 338L324 246V370H388V142H326L256 240L186 142H124z"/></svg><i></i></div>
 <style>
 #myuEntryGate{position:fixed;inset:0;z-index:99999;background:#121214}
 #myuEntryGate[hidden]{display:none!important}
@@ -4757,6 +4766,25 @@ html body .drawer .drawer-brand{border-bottom:2px solid #fff!important}
 html body .pf-edit button,html body #pfSave{background:#fff!important;color:#121214!important;border-radius:8px!important}
 html body .pf-edit input{border:1px solid #fff!important;border-radius:8px!important}
 </style>
+<script id="poster-preload">
+/* Sayt ochilishi bilan barcha posterlarni oldindan yuklash */
+(function(){
+  var keep=[],q=[],busy=0;
+  function eager(){document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading="eager"})}
+  function full(p){return /^(data:|https?:\/\/)/i.test(p)?p:"https://image.tmdb.org/t/p/w342"+p}
+  function pump(){while(busy<6&&q.length)one(q.shift())}
+  function one(x){
+    var id=L.indexOf(x)+1,done=false;busy++;
+    function end(){if(done)return;done=true;busy--;pump()}
+    function img(p){var i=new Image();i.referrerPolicy="no-referrer";i.onload=i.onerror=end;keep.push(i);i.src=full(p)}
+    var p=CUSTOM_POSTER[id]||POSTER[id]||TMDB_CACHE[x[0]];
+    setTimeout(end,8000);
+    try{if(p)img(p);else loadPoster(null,x,img)}catch(e){end()}
+  }
+  function start(){eager();q=L.slice();pump();setTimeout(eager,2000)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
 </body>
 </html>
 
