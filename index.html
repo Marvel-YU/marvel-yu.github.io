@@ -1402,7 +1402,7 @@ html:has(body>.doom-ov:not([hidden])),body:has(>.doom-ov:not([hidden])){backgrou
 <body>
 <div id="appSplash" aria-hidden="true"><style>
 #appSplash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#121214;animation:spOut .4s ease 1.3s forwards}
-#appSplash svg{width:98px;height:98px;border-radius:24px;box-shadow:0 12px 40px rgba(230,36,41,.4);animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
+#appSplash svg{width:98px;height:98px;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
 #appSplash i{width:120px;height:3px;border-radius:3px;background:#2c2c30;overflow:hidden}
 #appSplash i::after{content:"";display:block;height:100%;background:#e62429;transform-origin:left;animation:spBar 1.2s ease-out both}
 @keyframes spIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
@@ -1884,6 +1884,7 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
       <button type="button" class="sx-row" id="sxShare"><span class="sx-t"><b>Saytni ulashish</b><small>Do‘stlarga havola yuborish</small></span><i>›</i></button>
       <button type="button" class="sx-row" id="sxReset"><span class="sx-t"><b>Belgilarni tozalash</b><small>Ko‘rilgan belgilarni o‘chirish</small></span><i>›</i></button>
     </div>
+    <div class="sx-card" style="margin-top:18px"><button type="button" class="sx-row" id="sxExit"><span class="sx-t"><b style="color:#ff5a5f">Chiqish</b><small>Boshlang‘ich sahifaga qaytish</small></span><i>›</i></button></div>
   </div>
 </div>
 <div id="stOv" class="sx-ov" hidden role="dialog" aria-modal="true" aria-label="Statistika">
@@ -1926,6 +1927,7 @@ document.getElementById(&#x27;f&#x27;).addEventListener(&#x27;submit&#x27;,funct
   <div id="acIn" hidden>
     <div class="sx-ab"><div><b id="acWho">Hisob</b><small>Ma‘lumotlar avtomatik saqlanib boriladi.</small></div></div>
     <button type="button" id="acNow" class="ac-btn">Hozir saqlash</button>
+    <input id="acOldPass" class="ac-in" type="password" placeholder="Joriy parol" autocomplete="current-password" maxlength="72">
     <input id="acNewPass" class="ac-in" type="password" placeholder="Yangi parol (kamida 8 ta, 1 ta raqam)" autocomplete="new-password" maxlength="72">
     <button type="button" id="acPassGo" class="ac-btn ghost">Parolni o‘zgartirish</button>
     <small id="acMsg2" class="ac-msg"></small>
@@ -3310,7 +3312,7 @@ function openAccount(mode){
     document.getElementById("acTitle").textContent="Hisobingiz";
     document.getElementById("acLead").textContent="Ma‘lumotlaringiz shu hisobga saqlanib boriladi.";
     document.getElementById("acWho").textContent="Hisob nomi: "+ACC.login;
-    document.getElementById("acNewPass").value="";acMsg("acMsg2","");
+    document.getElementById("acOldPass").value="";document.getElementById("acNewPass").value="";acMsg("acMsg2","");
   }else{
     out.hidden=false;inn.hidden=true;
     document.getElementById("acTitle").textContent=mode==="login"?"Hisobga kirish":"Yangi hisob yaratish";
@@ -3367,13 +3369,21 @@ function acBind(){
   document.getElementById("acPass").addEventListener("keydown",function(e){if(e.key==="Enter")acGo()});
   document.getElementById("acNow").onclick=function(){accPush(true);acMsg("acMsg2","Saqlandi.",true)};
   document.getElementById("acPassGo").onclick=function(){
-    var p=document.getElementById("acNewPass").value;
-    if(!ACC)return;if(p.length<8||!/[0-9]/.test(p)){acMsg("acMsg2","Parol kamida 8 ta belgi bo‘lsin va ichida kamida 1 ta raqam bo‘lsin");return}
-    accChanging=true;
-    sb("rpc/account_change_pass",{p_token:ACC.token,p_pass:p}).then(function(r){
-      accChanging=false;
-      if(r&&r.ok){if(r.token&&ACC){ACC={login:ACC.login,token:r.token};try{localStorage.setItem("myu-acc",JSON.stringify(ACC))}catch(e){}accLast="";accPush(false)}document.getElementById("acNewPass").value="";acMsg("acMsg2","Parol o‘zgartirildi.",true)}else acMsg("acMsg2",accErr(r&&r.status))
-    }).catch(function(){accChanging=false;acMsg("acMsg2","Internetni tekshiring.")})};
+    var oldEl=document.getElementById("acOldPass"),newEl=document.getElementById("acNewPass"),btn=this,o=oldEl.value,p=newEl.value;
+    if(!ACC)return;
+    if(!o){acMsg("acMsg2","Avval joriy parolni yozing.");oldEl.focus();return}
+    if(p.length<8||!/[0-9]/.test(p)){acMsg("acMsg2",accErr("pass"));return}
+    function done(t,ok){accChanging=false;btn.disabled=false;acMsg("acMsg2",t,ok)}
+    function keep(tok){ACC={login:ACC.login,token:tok};try{localStorage.setItem("myu-acc",JSON.stringify(ACC))}catch(e){}}
+    accChanging=true;btn.disabled=true;acMsg("acMsg2","");
+    sb("rpc/account_login",{p_login:ACC.login,p_pass:o}).then(function(c){
+      if(!c||!c.ok){done(c&&c.status==="locked"?accErr("locked"):"Joriy parol noto‘g‘ri.");return}
+      if(c.token)keep(c.token);
+      return sb("rpc/account_change_pass",{p_token:ACC.token,p_pass:p}).then(function(r){
+        if(!r||!r.ok){done(accErr(r&&r.status));return}
+        if(r.token){keep(r.token);accLast="";accPush(false)}
+        oldEl.value="";newEl.value="";done("Parol o‘zgartirildi.",true)})
+    }).catch(function(){done("Internetni tekshiring.")})};
   document.getElementById("acLogout").onclick=function(){
     if(!confirm("Hisobdan chiqilsinmi? Ma‘lumotlar shu telefonda qoladi."))return;
     accPush(true);try{localStorage.removeItem("myu-acc")}catch(e){}ACC=null;accRow();toast("Hisobdan chiqildi");closeSupport()};
@@ -3398,7 +3408,7 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-25.3";
+var SITE_VERSION="2026-12-28.1";
 function verNewer(a,b){var x=String(a).split(/[.\-]/).map(Number),y=String(b).split(/[.\-]/).map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 function updSeen(v){try{if(v)localStorage.setItem("myu_upd_seen",v)}catch(e){}}
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
@@ -3436,6 +3446,12 @@ document.getElementById("sxInstall").onclick=function(){
 };
 document.getElementById("sxShare").onclick=function(){document.getElementById("drawerShare").click()};
 document.getElementById("sxReset").onclick=function(){document.getElementById("rs").click()};
+document.getElementById("sxExit").onclick=function(){
+  if(!confirm("Chiqilsinmi? Boshlang‘ich sahifa ochiladi."))return;
+  var gone=false;
+  function go(){if(gone)return;gone=true;ACC=null;try{localStorage.removeItem("myu-acc");localStorage.removeItem("myu")}catch(e){}location.replace(location.pathname+location.search)}
+  try{Promise.resolve(accPush(true)).then(go,go)}catch(e){go()}
+  setTimeout(go,2000)};
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var sh=document.getElementById("spSheet"),ab=document.getElementById("abSheet"),sn=document.getElementById("snSheet");if(!sh.hidden||!ab.hidden||!sn.hidden||!document.getElementById("acSheet").hidden)closeSupport();else if(!document.getElementById("sxOv").hidden)closeSettings()});
 renderFavorites();
 function renderProfile(){
