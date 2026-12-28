@@ -2242,7 +2242,7 @@ var DEV=(function(){try{var d=localStorage.getItem("myu-device");if(!d){d=(windo
 function lsGet(k,def){try{return JSON.parse(localStorage.getItem(k)||"null")||def}catch(e){return def}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var stats=ONLINE?{}:lsGet("myu-localstats",{}),myVote=lsGet("myu-myvote",{}),myRate=lsGet("myu-myrate",{}),commentStore=lsGet("myu2_comments",{});
-function sb(path,body){return fetch(SB_URL+"/rest/v1/"+path,{method:body?"POST":"GET",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){return t?JSON.parse(t):null})}
+function sb(path,body){var c=window.AbortController?new AbortController():null,tm=c&&setTimeout(function(){c.abort()},15000);return fetch(SB_URL+"/rest/v1/"+path,{signal:c?c.signal:undefined,method:body?"POST":"GET",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){return t?JSON.parse(t):null}).finally(function(){clearTimeout(tm)})}
 /* ===== Statistika ===== */
 var GC_CODE="marvel-yu"; /* GoatCounter kodi: goatcounter.com da royxatdan otgach shu yerga yoziladi */
 var SITE_HOST="marvel-yu.github.io"; /* statistika faqat shu manzildagi haqiqiy saytdan sanaladi (fayl, preview, localhost sanalmaydi) */
@@ -2778,7 +2778,7 @@ function admRender(d){
     sb("rpc/reset_movie_stats",{p_pass:ADM_MEM}).then(function(r){
       if(r&&r.ok){toast("Kinolar statistikasi 0 ga tushirildi");admLoad(ADM_MEM,false)}
       else toast("Kod noto‘g‘ri yoki tushirib bo‘lmadi.")
-    }).catch(function(){toast("Bazada bu funksiya hali yo‘q. Avval SQL ishga tushiring.")})};
+    }).catch(function(e){toast(e&&e.message==="HTTP 404"?"Bazada bu funksiya hali yo‘q. Avval SQL ishga tushiring.":"Bajarilmadi. Internetni tekshirib, qayta urinib ko‘ring.")})};
   document.getElementById("statsOut").onclick=function(){ADM_MEM="";admSet(ADM_PW,null);document.getElementById("drawerStats").hidden=true;body.hidden=true;body.innerHTML="";document.getElementById("statsLogin").hidden=false;document.getElementById("statsPass").value="";closeStatsWin()};
   document.getElementById("statsLogin").hidden=true;body.hidden=false;
 }
@@ -3205,16 +3205,22 @@ var ACC_KEYS=["myu","myu-help-name","myu2","myu-favorites","myu-later","myu-loca
 var ACC=(function(){try{return JSON.parse(localStorage.getItem("myu-acc")||"null")}catch(e){return null}})();
 var accLast="",accTm=0;
 function accCollect(){var o={};ACC_KEYS.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)o[k]=v}catch(e){}});return o}
-var accReady=false;
+var accReady=false,accChanging=false;
+function accExpired(tok){
+  if(!ACC||accChanging||ACC.token!==tok)return;
+  try{var n=JSON.parse(localStorage.getItem("myu-acc")||"null");if(n&&n.token!==tok){ACC=n;accLast="";return}
+    localStorage.setItem("myu-acc-expired",ACC.login);localStorage.removeItem("myu-acc")}catch(e){}
+  ACC=null;accRow();toast("Parol o‘zgargan. Hisobga qayta kiring.")}
 function accSnapSave(d){try{localStorage.setItem("myu-acc-snap",JSON.stringify(d))}catch(e){}}
 function accPush(force){
-  if(!ACC||!ONLINE)return Promise.resolve();
+  if(!ACC||!ONLINE||accChanging)return Promise.resolve();
   if(!accReady&&!force)return Promise.resolve();
   var d=accCollect(),str=JSON.stringify(d);
   if(!force&&str===accLast)return Promise.resolve();
   accLast=str;
+  var tok=ACC.token;
   return sb("rpc/account_save",{p_token:ACC.token,p_data:d}).then(function(r){
-    if(r&&r.status==="nope"){try{localStorage.removeItem("myu-acc")}catch(e){}ACC=null;accRow()}
+    if(r&&r.status==="nope")accExpired(tok)
     else if(r&&r.ok)accSnapSave(d)
   }).catch(function(){accLast=""})}
 /* Boshqa qurilma/ilovadagi o'zgarishlarni olib, ustidan yozib yubormasdan birlashtirish */
@@ -3332,7 +3338,10 @@ function acGo(){
         try{
           localStorage.setItem("myu-device",r.device);
           if(r.help)localStorage.setItem("myu-help-token",r.help);
-          ACC_KEYS.forEach(function(k){if(r.data&&r.data[k]!=null)localStorage.setItem(k,r.data[k]);else localStorage.removeItem(k)});
+          var srv=r.data||{},loc=accCollect(),keep=localStorage.getItem("myu-acc-expired")===r.login,snap={};
+          if(keep)try{snap=JSON.parse(localStorage.getItem("myu-acc-snap")||"{}")||{}}catch(e){}
+          ACC_KEYS.forEach(function(k){var v=keep&&loc[k]!=null&&loc[k]!==snap[k]?accMergeKey(k,loc[k],srv[k]):srv[k];if(v!=null)localStorage.setItem(k,v);else localStorage.removeItem(k)});
+          accSnapSave(srv);localStorage.removeItem("myu-acc-expired");
           ["myu-ren28","myu-ren28ffh","myu-ren36","myu-ren39"].forEach(function(k){localStorage.setItem(k,"1")});
           localStorage.setItem("myu-acc",JSON.stringify({login:r.login,token:r.token}));
         }catch(e){}
@@ -3351,9 +3360,11 @@ function acBind(){
   document.getElementById("acPassGo").onclick=function(){
     var p=document.getElementById("acNewPass").value;
     if(!ACC)return;if(p.length<8||!/[0-9]/.test(p)){acMsg("acMsg2","Parol kamida 8 ta belgi bo‘lsin va ichida kamida 1 ta raqam bo‘lsin");return}
+    accChanging=true;
     sb("rpc/account_change_pass",{p_token:ACC.token,p_pass:p}).then(function(r){
-      if(r&&r.ok){document.getElementById("acNewPass").value="";acMsg("acMsg2","Parol o‘zgartirildi.",true)}else acMsg("acMsg2",accErr(r&&r.status))
-    }).catch(function(){acMsg("acMsg2","Internetni tekshiring.")})};
+      accChanging=false;
+      if(r&&r.ok){if(r.token&&ACC){ACC={login:ACC.login,token:r.token};try{localStorage.setItem("myu-acc",JSON.stringify(ACC))}catch(e){}accLast="";accPush(false)}document.getElementById("acNewPass").value="";acMsg("acMsg2","Parol o‘zgartirildi.",true)}else acMsg("acMsg2",accErr(r&&r.status))
+    }).catch(function(){accChanging=false;acMsg("acMsg2","Internetni tekshiring.")})};
   document.getElementById("acLogout").onclick=function(){
     if(!confirm("Hisobdan chiqilsinmi? Ma‘lumotlar shu telefonda qoladi."))return;
     accPush(true);try{localStorage.removeItem("myu-acc")}catch(e){}ACC=null;accRow();toast("Hisobdan chiqildi");closeSupport()};
