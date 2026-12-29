@@ -4712,7 +4712,22 @@ document.addEventListener("click",function(e){
   function fromCard(){if(!wide&&card&&/^(https?:|data:)/.test(card.getAttribute("src")||"")){show(fg,card.src)}}
   if(card){fromCard();card.addEventListener("load",fromCard);new MutationObserver(fromCard).observe(card,{attributes:true,attributeFilter:["src"]})}
   /* 2) keng (16:9) rasm kelsa, o'shani to'liq qo'yamiz */
-  function fromWide(){try{bdGet(["Avengers: Doomsday"],function(u){if(!u)return;var t=new Image();t.onload=function(){wide=true;bg.style.display="none";fg.style.objectPosition="center";show(fg,u)};t.src=u})}catch(e){}}
+  function fromWide(){try{
+    var n="Avengers: Doomsday";
+    function load(path,size,isWide){
+      if(!path||(wide&&!isWide))return;
+      var u="https://image.tmdb.org/t/p/"+size+path,t=new Image();
+      t.referrerPolicy="no-referrer";
+      t.onload=function(){if(wide&&!isWide)return;if(isWide){wide=true;bg.style.display="none";fg.style.objectPosition="center"}show(fg,u)};
+      t.src=u;
+    }
+    /* avval vertikal poster, keyin keng rasm */
+    loadPoster(null,L[88],function(p){load(p,"w780",false)});
+    var id=TMDB_IDS[n];
+    (id?tmdbGet("/movie/"+id[1]):tmdbGet("/search/movie?query="+encodeURIComponent(n)).then(function(r){return (r.results||[])[0]||{}}))
+      .then(function(r){load(r.backdrop_path,"w780",true);load(r.poster_path,"w780",false)})
+      .catch(function(e){console.warn("Treyler posteri:",e)});
+  }catch(e){console.warn("Treyler posteri:",e)}}
   window.addEventListener("load",fromWide);
   c.onclick=function(){c.remove();var p=v.play();if(p&&p.catch)p.catch(function(){})};
   v.addEventListener("play",function(){c.remove()});
