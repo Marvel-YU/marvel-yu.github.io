@@ -3427,7 +3427,7 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-31.8";
+var SITE_VERSION="2026-12-31.9";
 function verNewer(a,b){var x=String(a).split(/[.\-]/).map(Number),y=String(b).split(/[.\-]/).map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 function updSeen(v){try{if(v)localStorage.setItem("myu_upd_seen",v)}catch(e){}}
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
@@ -4038,7 +4038,7 @@ function mk(){
 function close(){if(!ov||ov.hidden)return;try{stopInline()}catch(e){}ov.hidden=true;cur=0;document.body.style.overflow="";if(favChanged){favChanged=false;try{build();stat()}catch(e){}}}
 function mgNorm(a){return a.map(function(s){var e=s.eps||[];return(e.length===1&&Array.isArray(e[0]))?{name:s.name,eps:[["Tomosha qilish",e[0][1]]]}:s})}
 /* Sayt ichidagi videolar: ID:"video.mp4". Seriallar uchun: ID:[{name:"1-fasl",eps:[["1-qism","video.mp4"]]}] */
-var SITE_SRC={91:[{name:"1-fasl",eps:[["1-qism","https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/5413987222375421712.mp4"],["2-qism","site-soon"],["3-qism","site-soon"],["4-qism","site-soon"],["5-qism","site-soon"]]}],89:"https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/3248612869432468866.MP4",92:"https://pub-689bc3804e0144168beabf464f5c1bd0.r2.dev/kino.mp4"};
+var SITE_SRC={91:[{name:"1-fasl",eps:[["1-qism","https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/5413987222375421712.mp4"],["2-qism","site-soon"],["3-qism","site-soon"],["4-qism","site-soon"],["5-qism","site-soon"]]}],89:"https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/-4431832754900078245.MP4",92:"https://pub-689bc3804e0144168beabf464f5c1bd0.r2.dev/kino.mp4"};
 window.SITE_SRC=SITE_SRC;
 function sources(id){
   var d=SER[id],l=LINK[id],o=[];
