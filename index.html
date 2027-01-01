@@ -2497,7 +2497,7 @@ var VK={
 // VK Video seriallari: id -> fasllar va qismlar havolalari
 VK[27]="https://vkvideo.ru/video-229908696_456241274";VK[57]="https://vkvideo.ru/video-229908696_456241275";VK[58]="https://vkvideo.ru/video-229908696_456241276";VK[37]="https://vkvideo.ru/video-229908696_456241277";VK[56]="https://vkvideo.ru/video-229908696_456240446?pl=-229908696_64";VK[55]="https://vkvideo.ru/video-229908696_456240453?pl=-229908696_64";VK[54]="https://vkvideo.ru/video-229908696_456240450?pl=-229908696_64";
 VK[52]="https://vkvideo.ru/video-229908696_456240440?pl=-229908696_64";VK[53]="https://vkvideo.ru/video-229908696_456240442?pl=-229908696_64";
-VK[71]="https://vkvideo.ru/video-229908696_456241644";VK[104]="https://vkvideo.ru/video-229908696_456241640";VK[101]="https://vkvideo.ru/video-229908696_456241638";VK[100]="https://vkvideo.ru/video-229908696_456241637";VK[86]="https://vkvideo.ru/video-229908696_456241631";VK[80]="https://vkvideo.ru/video-229908696_456240447?pl=-229908696_64";VK[70]="https://vkvideo.ru/video-229908696_456240452?pl=-229908696_64";VK[81]="https://vkvideo.ru/video-229908696_456240455?pl=-229908696_64";VK[69]="https://vkvideo.ru/video-229908696_456240458?pl=-229908696_64";VK[65]="https://vkvideo.ru/video-229908696_456241211";VK[87]="https://vkvideo.ru/video-229908696_456239612";VK[66]="https://vkvideo.ru/video-229908696_456239163";
+VK[71]="https://vkvideo.ru/video-229908696_456241644";VK[104]="https://vkvideo.ru/video-229908696_456241640";VK[101]="https://vkvideo.ru/video-229908696_456241638";VK[100]="https://vkvideo.ru/video-229908696_456241637";VK[86]="https://vkvideo.ru/video-229908696_456241631";VK[89]="https://vkvideo.ru/video-243852400_456239023";VK[80]="https://vkvideo.ru/video-229908696_456240447?pl=-229908696_64";VK[70]="https://vkvideo.ru/video-229908696_456240452?pl=-229908696_64";VK[81]="https://vkvideo.ru/video-229908696_456240455?pl=-229908696_64";VK[69]="https://vkvideo.ru/video-229908696_456240458?pl=-229908696_64";VK[65]="https://vkvideo.ru/video-229908696_456241211";VK[87]="https://vkvideo.ru/video-229908696_456239612";VK[66]="https://vkvideo.ru/video-229908696_456239163";
 var VKSER={};
 VKSER[24]=[{name:"1-fasl",eps:["https://vkvideo.ru/video-229908696_456241229?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241230?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241231?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241232?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241233?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241234?pl=-229908696_85"]},{name:"2-fasl",eps:["https://vkvideo.ru/video-229908696_456241235?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241236?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241237?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241238?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241242?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241243?pl=-229908696_85&t=19s"]}];
 VKSER[25]=[{name:"1-fasl",eps:["https://vkvideo.ru/video-229908696_456241282", "https://vkvideo.ru/video-229908696_456241284", "https://vkvideo.ru/video-229908696_456241285", "https://vkvideo.ru/video-229908696_456241288", "https://vkvideo.ru/video-229908696_456241289", "https://vkvideo.ru/video-229908696_456241291", "https://vkvideo.ru/video-229908696_456241292", "https://vkvideo.ru/video-229908696_456241293", "https://vkvideo.ru/video-229908696_456241294"]}];
@@ -4084,7 +4084,8 @@ function stopInline(){
    "https://.../kino.mp4":[{n:"1-dublaj nomi",url:"https://.../kino.mp4"},{n:"2-dublaj nomi",url:"https://.../kino-2.mp4"}] */
 var DUBS={};
 /* Bitta video ichidagi audio treklar nomi, fayldagi tartibda */
-var TRACKS={"https://pub-689bc3804e0144168beabf464f5c1bd0.r2.dev/kino.mp4":["MY5","Frame","Yoshlar TV"],
+var TRACKS={"https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/-4431832754900078245.MP4":["Oʻzbekcha","Ruscha","Inglizcha"],
+"https://pub-689bc3804e0144168beabf464f5c1bd0.r2.dev/kino.mp4":["MY5","Frame","Yoshlar TV"],
 "https://pub-d146c3fff5d24e93a25ea8d89700fff0.r2.dev/3248612869432468866.MP4":["Oʻzbekcha","Ruscha","Inglizcha"]};
 /* Ochilganda oldindan tanlab turiladigan trek (0 = birinchisi) */
 var TRACK_DEF={"https://pub-689bc3804e0144168beabf464f5c1bd0.r2.dev/kino.mp4":2};
@@ -4454,7 +4455,7 @@ function open(id,preferredSource,startSeason){
       if(s.available&&s.k===mvSrc)b.className="on";
       b.onclick=function(){
         if(!s.available){sourceNotice(srcBox,s.n);return}
-        mvSrc=s.k;mvSeason=0;
+        mvSrc=s.k;if(s.k!=="site")stopInline();mvSeason=0;
         Array.prototype.forEach.call(srcBox.querySelectorAll("button"),function(c){c.classList.remove("on")});
         b.classList.add("on");fillSel();updPlay();
         if(tabs.firstChild.style.display!=="none"){tabs.firstChild.click()}
@@ -4484,7 +4485,7 @@ function open(id,preferredSource,startSeason){
       if(s.available&&chosen&&s.k===chosen.k)b.className="on";
       b.onclick=function(){
         if(!s.available){sourceNotice(srcBox,s.n);return}
-        mvSrc=s.k;
+        mvSrc=s.k;if(s.k!=="site")stopInline();
         Array.prototype.forEach.call(srcBox.querySelectorAll("button"),function(c){c.classList.remove("on")});
         b.classList.add("on");
         playOne.disabled=false;playOne.classList.remove("off");
