@@ -2451,6 +2451,7 @@ var MGSER={};
 MGSER[24]=[{name:"1-fasl",eps:[["1-fasl", "https://moviego.uz/series/loki-season-1"]]},{name:"2-fasl",eps:[["2-fasl", "https://moviego.uz/series/loki-season-2"]]}];
 MGSER[46]=[{name:"1-fasl",eps:[["1-fasl", "https://moviego.uz/series/daredevil-born-again-season-1"]]},{name:"2-fasl",eps:[["2-fasl", "https://moviego.uz/series/daredevil-born-again-season-2"]]}];
 MG[52]="https://moviego.uz/movies/x-men";MG[53]="https://moviego.uz/movies/x2-x-men-united";
+MG[89]="https://moviego.uz/movies/avengers-5-doomsday";
 MGSER[51]=[{name:"1-fasl",eps:[1,2,3,4,5,6,7,8].map(function(n){return "https://moviego.uz/series/visionquest?e="+n})}];
 // VK Video havolalari: id -> havola. Hozircha yo'qlari (25, 27, 31, 32, 34, 37, 41, 42, 43, 45, 46, 51): havola berilgach shu yerga "id":"havola" qo'shiladi.
 var VK={
@@ -2496,6 +2497,7 @@ var VK={
 // VK Video seriallari: id -> fasllar va qismlar havolalari
 VK[27]="https://vkvideo.ru/video-229908696_456241274";VK[57]="https://vkvideo.ru/video-229908696_456241275";VK[58]="https://vkvideo.ru/video-229908696_456241276";VK[37]="https://vkvideo.ru/video-229908696_456241277";VK[56]="https://vkvideo.ru/video-229908696_456240446?pl=-229908696_64";VK[55]="https://vkvideo.ru/video-229908696_456240453?pl=-229908696_64";VK[54]="https://vkvideo.ru/video-229908696_456240450?pl=-229908696_64";
 VK[52]="https://vkvideo.ru/video-229908696_456240440?pl=-229908696_64";VK[53]="https://vkvideo.ru/video-229908696_456240442?pl=-229908696_64";
+VK[71]="https://vkvideo.ru/video-229908696_456241644";VK[104]="https://vkvideo.ru/video-229908696_456241640";VK[101]="https://vkvideo.ru/video-229908696_456241638";VK[100]="https://vkvideo.ru/video-229908696_456241637";VK[86]="https://vkvideo.ru/video-229908696_456241631";VK[80]="https://vkvideo.ru/video-229908696_456240447?pl=-229908696_64";VK[70]="https://vkvideo.ru/video-229908696_456240452?pl=-229908696_64";VK[81]="https://vkvideo.ru/video-229908696_456240455?pl=-229908696_64";VK[69]="https://vkvideo.ru/video-229908696_456240458?pl=-229908696_64";VK[65]="https://vkvideo.ru/video-229908696_456241211";VK[87]="https://vkvideo.ru/video-229908696_456239612";VK[66]="https://vkvideo.ru/video-229908696_456239163";
 var VKSER={};
 VKSER[24]=[{name:"1-fasl",eps:["https://vkvideo.ru/video-229908696_456241229?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241230?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241231?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241232?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241233?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241234?pl=-229908696_85"]},{name:"2-fasl",eps:["https://vkvideo.ru/video-229908696_456241235?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241236?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241237?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241238?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241242?pl=-229908696_85", "https://vkvideo.ru/video-229908696_456241243?pl=-229908696_85&t=19s"]}];
 VKSER[25]=[{name:"1-fasl",eps:["https://vkvideo.ru/video-229908696_456241282", "https://vkvideo.ru/video-229908696_456241284", "https://vkvideo.ru/video-229908696_456241285", "https://vkvideo.ru/video-229908696_456241288", "https://vkvideo.ru/video-229908696_456241289", "https://vkvideo.ru/video-229908696_456241291", "https://vkvideo.ru/video-229908696_456241292", "https://vkvideo.ru/video-229908696_456241293", "https://vkvideo.ru/video-229908696_456241294"]}];
@@ -3427,7 +3429,7 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-31.9";
+var SITE_VERSION="2027-01-01.1";
 function verNewer(a,b){var x=String(a).split(/[.\-]/).map(Number),y=String(b).split(/[.\-]/).map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 function updSeen(v){try{if(v)localStorage.setItem("myu_upd_seen",v)}catch(e){}}
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
