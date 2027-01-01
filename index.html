@@ -2108,7 +2108,7 @@ LINK[104]=MYU_BOT+"1020";LINK[105]=MYU_BOT+"1019";LINK[106]=MYU_BOT+"1018";
 // Qasoskorlar: Intiho (Encore), 6 bo‘lak (postlar 1076–1081): bitta bosishda hammasi
 LINK[92]=MYU_BOT+"1076-1081";
 // Seriallar: "Ko'rish" qism tanlash oynasini ochadi (havola kerak emas)
-LINK[24]="#";LINK[25]="#";LINK[89]=MYU_BOT+"842";
+LINK[24]="#";LINK[25]="#";LINK[89]=MYU_BOT+"1082";
 LINK[59]="#";
 // ===== Seriallar: "Koʻrish" bosilsa fasl/qismlar oynasi ochiladi =====
 // Har bir qism uchun kanaldagi POST RAQAMI yoziladi (qism tartibi = royxat tartibi).
@@ -3427,7 +3427,7 @@ window.myuAutoAccount=function(name,pw){
   go(base)};
 
 /* ===== Yangilash: eng yangi versiyani yuklash ===== */
-var SITE_VERSION="2026-12-31.7";
+var SITE_VERSION="2026-12-31.8";
 function verNewer(a,b){var x=String(a).split(/[.\-]/).map(Number),y=String(b).split(/[.\-]/).map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 function updSeen(v){try{if(v)localStorage.setItem("myu_upd_seen",v)}catch(e){}}
 if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
